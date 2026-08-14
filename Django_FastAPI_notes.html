@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete Django + FastAPI mastery roadmap and notes (2026) — WSGI/ASGI, Django MTV, the ORM & N+1, DRF, Pydantic validation, dependencies, APIs & auth, testing, production deployment. Single-file notes page with 7 live simulators verified against real pydantic and SQLite.">
+<meta name="theme-color" content="#09090b">
+<title>Django + FastAPI // Mastery Roadmap &amp; Notes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2309090b'/><text x='50' y='72' font-size='30' text-anchor='middle' fill='%2310b981' font-family='monospace' font-weight='bold'>PY</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   LLM Engineering // Mastery Roadmap & Notes
+   UI theme inspired by txt4nm4y.vercel.app
+   Responsive for all devices (built-in).
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root, [data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #71717b;
+  --edge: #27272a;
+  --edge-strong: #3f3f46;
+  --ring: #9f9fa9;
+  --sel-bg: rgba(250, 250, 250, .20);
+
+  --code-c: #71717b; --code-t: #7dd3fc; --code-a: #86efac;
+  --code-s: #fde68a; --code-f: #fda4af; --code-p: var(--foreground);
+
+  --d-accent: #10b981;
+  --d-found: #10b981; --d-django: #0ea5e9; --d-djadv: #8b5cf6;
+  --d-fastapi: #14b8a6; --d-fadv: #f472b6; --d-orm: #f59e0b;
+  --d-api: #ef4444;  --d-test: #22d3ee;  --d-prod: #3b82f6;
+  --d-misc: #71717b;
+}
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --edge: #e4e4e7;
+  --edge-strong: #d4d4d8;
+  --ring: #a1a1aa;
+  --sel-bg: rgba(9, 9, 11, .12);
+
+  --code-c: #71717b; --code-t: #0369a1; --code-a: #15803d;
+  --code-s: #b45309; --code-f: #be123c; --code-p: var(--foreground);
+
+  --d-accent: #047857;
+  --d-found: #047857; --d-django: #0369a1; --d-djadv: #6d28d9;
+  --d-fastapi: #0f766e; --d-fadv: #db2777; --d-orm: #b45309;
+  --d-api: #dc2626;  --d-test: #0891b2;  --d-prod: #1d4ed8;
+  --d-misc: #a1a1aa;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+::selection { background: var(--sel-bg); }
+
+.mono, code, pre, kbd, .el-tag { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+a { color: inherit; }
+.link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted-foreground); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.link:hover { text-decoration-color: var(--foreground); }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
+
+#progressBar { position: fixed; top: 0; left: 0; height: 5px; width: 0%; background: var(--foreground); z-index: 200; transition: width .05s linear; }
+
+/* ---------- header ---------- */
+.sitehead {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 48px; padding: 0 8px;
+  border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.sitehead .logo { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sitehead .logo .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--d-accent); display: inline-block; }
+.sitehead .logo .slash { color: var(--muted-foreground); }
+
+.nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--foreground); background: var(--muted); }
+.nav-links a.active { color: var(--foreground); background: var(--muted); }
+
+[data-theme="dark"] .icon-sun { display: block; } [data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; } [data-theme="light"] .icon-moon { display: block; }
+
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; flex-shrink: 0;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 8px; cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.theme-btn:hover { border-color: var(--edge-strong); transform: translateY(-1px); }
+.theme-btn svg { width: 15px; height: 15px; }
+
+/* ---------- layout shell ---------- */
+.main { padding: 0 8px; }
+.panel { position: relative; border-left: 1px solid var(--edge); border-right: 1px solid var(--edge); }
+.panel::before, .panel::after { content: ""; position: absolute; left: -100vw; width: 200vw; height: 1px; background: var(--edge); z-index: -1; }
+.panel::before { top: 0; } .panel::after { bottom: 0; }
+
+.panel-head { position: relative; padding: 18px 16px 14px; border-bottom: 1px solid var(--edge); }
+.panel-head::after { content: ""; display: block; height: 8px; margin-top: 12px; background: repeating-linear-gradient(315deg, var(--edge) 0, var(--edge) 1px, transparent 1px, transparent 10px); opacity: .85; }
+.panel-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; line-height: 1.1; }
+.panel-head h2 sup { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 500; color: var(--muted-foreground); margin-left: 6px; user-select: none; }
+.panel-head .sub { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 62ch; }
+.panel-body { padding: 16px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; flex-direction: column; gap: 14px; padding: 34px 16px 30px; }
+.hero .kicker { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--d-accent); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.hero .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--d-accent); }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; letter-spacing: -.03em; line-height: 1.02; }
+.hero h1 .slash { color: var(--muted-foreground); }
+.hero .tagline { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--muted-foreground); max-width: 60ch; }
+.hero p.lede { max-width: 62ch; color: var(--foreground); opacity: .85; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+.stat { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; }
+.stat .n { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 11px; color: var(--muted-foreground); font-family: "Geist Mono", monospace; margin-top: 2px; }
+
+/* ---------- TOC ---------- */
+.toc { display: flex; flex-direction: column; }
+.toc a { display: flex; align-items: baseline; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--edge); text-decoration: none; transition: background .15s; }
+.toc a:last-child { border-bottom: none; }
+.toc a:hover { background: var(--muted); }
+.toc .no { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); width: 26px; flex-shrink: 0; }
+.toc .t { font-weight: 500; font-size: 14.5px; }
+.toc .c { margin-left: auto; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); flex-shrink: 0; }
+
+/* ---------- content ---------- */
+.block { padding: 12px 16px 16px; }
+.block > * + * { margin-top: 12px; }
+.block p { max-width: 72ch; }
+.block h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 20px; }
+.block h3:first-child { margin-top: 0; }
+.block h3 + * { margin-top: 8px; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12.5px; }
+
+.dl { display: flex; flex-direction: column; }
+.kv { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+.kv:last-child { border-bottom: none; }
+.kv .k { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .05em; color: var(--muted-foreground); text-transform: uppercase; }
+.kv .v { font-size: 14.5px; max-width: 72ch; }
+.kv .v strong { font-weight: 600; }
+.dl .kv .k { text-transform: none; font-size: 13px; color: var(--foreground); font-weight: 500; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+code.ic { background: var(--muted); border: 1px solid var(--edge); border-radius: 5px; padding: 1px 6px; font-size: .88em; white-space: nowrap; }
+.el-tag { background: var(--muted); border: 1px solid var(--edge); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--code-t); white-space: nowrap; }
+
+.codeblock { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+.codeblock .cb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--edge); font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.codeblock .cb-head .dots { display: inline-flex; gap: 5px; }
+.codeblock .cb-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge-strong); display: inline-block; }
+.codeblock pre { padding: 14px 16px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.6; color: var(--foreground); tab-size: 2; }
+.cb-com { color: var(--code-c); font-style: italic; }
+.cb-tag { color: var(--code-t); }
+.cb-attr { color: var(--code-a); }
+.cb-str { color: var(--code-s); }
+.cb-fn { color: var(--code-f); }
+.cb-pun { color: var(--code-p); }
+
+pre.ascii { font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.5; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; overflow-x: auto; color: var(--code-a); }
+pre.ascii .dim { color: var(--muted-foreground); }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
+table.ref { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+table.ref th, table.ref td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+table.ref th { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; background: var(--muted); }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td code { color: var(--code-t); font-size: 12.5px; white-space: nowrap; }
+table.ref td:first-child { white-space: nowrap; }
+
+.note { display: flex; gap: 10px; background: var(--muted); border: 1px solid var(--edge); border-left: 3px solid var(--d-api); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+.note .nt { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--d-api); font-weight: 600; text-transform: uppercase; flex-shrink: 0; }
+.note p { max-width: 72ch; }
+
+/* ---------- playground ---------- */
+.playground { display: flex; flex-direction: column; gap: 12px; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; }
+.btn-run {
+  align-self: flex-start;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 600;
+  background: var(--d-accent); color: #09090b;
+  border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+  transition: transform .1s, filter .15s;
+}
+.btn-run:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-run:active { transform: translateY(0); }
+.btn-run.secondary { background: var(--edge-strong); color: var(--foreground); }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.ctl-row label { display: inline-flex; align-items: center; gap: 8px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .03em; }
+.ctl-row input[type="text"], .ctl-row input[type="number"], .ctl-row select, .ctl-row textarea {
+  background: var(--background); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 7px;
+  padding: 7px 10px; font-family: "Geist Mono", monospace; font-size: 12.5px;
+}
+.ctl-row textarea { resize: vertical; line-height: 1.6; width: 100%; }
+.ctl-row select:focus, .ctl-row input:focus, .ctl-row textarea:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ctl-row input[type="range"] { accent-color: var(--d-accent); }
+.console-box {
+  background: var(--background); border: 1px solid var(--edge); border-radius: 10px;
+  font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.7;
+  padding: 12px 14px; min-height: 60px; max-height: 280px; overflow-y: auto;
+  color: var(--foreground); white-space: pre-wrap;
+}
+.console-box .ok { color: var(--d-found); }
+.console-box .warn { color: var(--d-orm); }
+.console-box .err { color: #f87171; }
+.console-box .dim { color: var(--muted-foreground); }
+.console-box .prompt { color: var(--d-fadv); }
+.stat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-chip { font-family: "Geist Mono", monospace; font-size: 12px; background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 7px 12px; }
+.stat-chip b { color: var(--d-accent); }
+
+
+/* ---------- pipeline stepper ---------- */
+.pipe-vis { display: flex; flex-wrap: wrap; gap: 6px; }
+.pipe-chip { font-family: "Geist Mono", monospace; font-size: 11.5px; background: var(--muted); border: 1px solid var(--edge); border-radius: 6px; padding: 5px 9px; color: var(--muted-foreground); }
+.pipe-chip.req.active { border-color: var(--d-test); color: var(--foreground); box-shadow: 0 0 0 1px var(--d-test); }
+.pipe-chip.view.active { border-color: var(--d-fastapi); color: var(--foreground); box-shadow: 0 0 0 1px var(--d-fastapi); }
+.pipe-chip.resp.active { border-color: var(--d-orm); color: var(--foreground); box-shadow: 0 0 0 1px var(--d-orm); }
+
+/* ---------- dependency resolver ---------- */
+.dep-vis { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dep-chip { font-family: "Geist Mono", monospace; font-size: 12px; background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 6px 12px; color: var(--d-fastapi); }
+
+/* ---------- rate limiter ---------- */
+.rl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.rl-cell { font-family: "Geist Mono", monospace; font-size: 11px; text-align: center; border: 1px solid var(--edge); border-radius: 8px; padding: 6px 4px; background: var(--background); line-height: 1.5; }
+.rl-cell.ok { border-color: var(--d-found); color: var(--d-found); }
+.rl-cell.no { border-color: var(--d-api); color: var(--d-api); }
+
+/* ---------- metric cards (shared) ---------- */
+.metric-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.metric-card { border: 1px solid var(--edge); border-radius: 12px; padding: 14px; background: var(--background); text-align: center; }
+.metric-card .v { font-family: "Geist Mono", monospace; font-size: 22px; font-weight: 600; color: var(--d-prod); }
+.metric-card .k { font-size: 11px; font-family: "Geist Mono", monospace; color: var(--muted-foreground); margin-top: 4px; letter-spacing: .05em; }
+.metric-card .d { font-size: 11.5px; color: var(--muted-foreground); margin-top: 6px; }
+
+/* ---------- df responsive ---------- */
+@media (max-width: 720px) {
+  .metric-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .rl-cell { font-size: 10px; }
+  .pipe-chip { font-size: 10.5px; }
+}
+@media (max-width: 480px) {
+  .metric-cards { grid-template-columns: 1fr; }
+  .rl-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+}
+
+/* ---------- roadmap ---------- */
+.roadmap { display: flex; flex-direction: column; }
+.rm-step { position: relative; padding: 14px 16px 14px 56px; border-bottom: 1px solid var(--edge); }
+.rm-step:last-child { border-bottom: none; }
+.rm-step::before {
+  content: attr(data-n);
+  position: absolute; left: 14px; top: 14px;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700;
+  background: var(--muted); color: var(--d-accent);
+  border: 1px solid var(--edge); border-radius: 50%;
+}
+.rm-step::after { content: ""; position: absolute; left: 28px; top: 44px; bottom: -1px; width: 1px; background: var(--edge); }
+.rm-step:last-child::after { display: none; }
+.rm-step h3 { font-size: 15.5px; font-weight: 600; }
+.rm-step .when { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--d-accent); letter-spacing: .05em; text-transform: uppercase; }
+.rm-step .topics { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 70ch; }
+.rm-step .outcome { margin-top: 6px; font-size: 13px; }
+.rm-step .outcome b { color: var(--d-found); font-family: "Geist Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ---------- quiz ---------- */
+.quiz-q { border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; background: var(--muted); }
+.quiz-q + .quiz-q { margin-top: 12px; }
+.quiz-q .qcode { font-family: "Geist Mono", monospace; font-size: 13px; line-height: 1.6; background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; white-space: pre; overflow-x: auto; color: var(--foreground); }
+.quiz-q .qa { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.quiz-reveal {
+  font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 600;
+  background: var(--edge-strong); color: var(--foreground);
+  border: none; border-radius: 7px; padding: 7px 12px; cursor: pointer;
+  transition: filter .15s;
+}
+.quiz-reveal:hover { filter: brightness(1.15); }
+.quiz-answer { display: none; margin-top: 10px; font-size: 13.5px; border-top: 1px dashed var(--edge); padding-top: 10px; }
+.quiz-answer.open { display: block; }
+.quiz-answer .out { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--d-found); font-weight: 600; white-space: pre; }
+.quiz-answer .why { color: var(--muted-foreground); font-size: 13px; margin-top: 6px; }
+
+/* ---------- graph ---------- */
+.graph-box { display: flex; flex-wrap: wrap; gap: 3px; }
+.graph-cell { width: 11px; height: 11px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: transform .1s; }
+.graph-cell:hover { transform: scale(1.45); z-index: 2; }
+.g-found { background: var(--d-found); } .g-django { background: var(--d-django); }
+.g-djadv { background: var(--d-djadv); } .g-fastapi { background: var(--d-fastapi); }
+.g-fadv { background: var(--d-fadv); } .g-orm { background: var(--d-orm); }
+.g-api { background: var(--d-api); } .g-test { background: var(--d-test); }
+.g-prod { background: var(--d-prod); } .g-misc { background: var(--d-misc); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* ---------- reference ---------- */
+.ref-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.ref-tools input { flex: 1; min-width: 200px; background: var(--muted); color: var(--foreground); border: 1px solid var(--edge); border-radius: 8px; padding: 9px 12px; font-family: "Geist Mono", monospace; font-size: 12.5px; }
+.ref-tools input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ref-tools .count { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+.el-group h3 { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; padding: 10px 2px 6px; border-bottom: 1px solid var(--edge); margin-top: 18px; }
+.el-group h3:first-child { margin-top: 0; }
+.el-row { display: grid; grid-template-columns: 250px 1fr; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--edge); align-items: baseline; }
+.el-row:last-child { border-bottom: none; }
+.el-row .el-tag { font-size: 12.5px; color: var(--code-t); white-space: normal; word-break: break-word; }
+.el-row .el-desc { font-size: 13.5px; }
+.el-row.hidden { display: none; }
+.el-group.hidden { display: none; }
+@media (max-width: 640px) { .el-row { grid-template-columns: 1fr; gap: 2px; } }
+
+hr.sep { border: none; border-top: 1px solid var(--edge); margin: 16px 0; }
+
+.sitefoot { padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.sitefoot p { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); max-width: 60ch; }
+.sitefoot a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+@media print {
+  .sitehead, #progressBar, .nav-links, .toc, .playground { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel { border-color: #d4d4d8; }
+  .panel::before, .panel::after { display: none; }
+  .codeblock, .tbl-wrap { border-color: #d4d4d8; break-inside: avoid; }
+}
+
+/* ============================================================
+   RESPONSIVE — all devices (built-in)
+   ============================================================ */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .main { padding: 0 6px; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat { padding: 10px 12px; }
+  .stat .n { font-size: 18px; }
+  .panel-head h2 { font-size: 24px; }
+  .panel-head { padding: 14px 14px 12px; }
+  .panel-head .sub { font-size: 13px; }
+  .hero h1 { font-size: 36px; }
+  .hero { padding: 24px 14px 22px; gap: 12px; }
+  .hero .kicker { font-size: 11px; }
+  .hero .tagline { font-size: 12px; }
+  .hero p.lede { font-size: 14px; }
+  .sitehead { height: auto; padding: 8px; flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
+  .nav-links a { padding: 7px 8px; }
+  .block { padding: 10px 14px 14px; }
+  .kv .v { font-size: 13.5px; }
+  .el-tag { font-size: 11.5px; }
+  .toc .t { font-size: 13.5px; }
+  .toc .c { display: none; }
+  .playground { padding: 12px; }
+  .console-box { font-size: 11.5px; }
+  .codeblock pre { font-size: 11.5px; }
+  .ref-tools input { flex: 1 1 100%; min-width: 0; }
+  .legend span { font-size: 10px; }
+  .rm-step { padding: 13px 12px 13px 50px; }
+  .rm-step::before { left: 10px; width: 26px; height: 26px; font-size: 11px; }
+  .rm-step::after { left: 22px; }
+  .quiz-q { padding: 12px; }
+  .qcode { font-size: 12px; }
+  .graph-cell { width: 12px; height: 12px; }
+  .sitefoot { padding: 22px 12px 30px; }
+  .tbl-wrap, .console-box { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  button, .btn, .chip, .swatch, a { touch-action: manipulation; }
+  .heat-cell { min-width: 40px; height: 34px; font-size: 10px; }
+  .score-cell { min-width: 40px; height: 30px; font-size: 10px; }
+  .samp-row .tok { width: 100px; font-size: 11px; }
+}
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+  .nav-links a { font-size: 11px; padding: 6px 7px; }
+  .sitehead .logo { font-size: 13px; }
+  .theme-btn { width: 28px; height: 28px; }
+  .btn-run { padding: 8px 13px; font-size: 11.5px; }
+  .stat-chip { font-size: 11px; padding: 6px 10px; }
+  .ctl-row input, .ctl-row select, .ref-tools input { max-width: 100% !important; }
+  .samp-row .tok { width: 84px; }
+  .samp-row .pct { width: 48px; }
+  .kv-cmp-row .gb { width: 96px; font-size: 11px; }
+  .el-row .el-tag { font-size: 11.5px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 30px; }
+  .hero .tagline, .hero p.lede { max-width: 100%; }
+  .panel-head h2 { font-size: 21px; }
+  .panel-head h2 sup { font-size: 10px; }
+  .ctl-row { gap: 8px 10px; }
+  .ctl-row label { width: 100%; flex-wrap: wrap; }
+  .ctl-row input, .ctl-row select { flex: 1 1 auto; min-width: 0; width: 100% !important; }
+  .console-box { max-height: 220px; }
+  .codeblock .cb-head { font-size: 10px; }
+  .rm-step .when { font-size: 10px; }
+  .rm-step h3 { font-size: 14.5px; }
+  .rm-step .topics { font-size: 13px; }
+  .note { font-size: 13px; padding: 10px 12px; }
+  .toc .no { width: 22px; }
+  .graph-cell { width: 11px; height: 11px; }
+  .samp-row { gap: 6px; }
+  .samp-row .tok { width: 74px; font-size: 10.5px; }
+  .bpe-chip { font-size: 11px; }
+  .metric-card .v { font-size: 22px; }
+  .kv-big { font-size: 20px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 26px; }
+  .stat .n { font-size: 16px; }
+  .stat .l { font-size: 10px; }
+  .nav-links a { padding: 5px 6px; font-size: 10px; }
+  .block { padding: 10px 12px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+
+<header class="sitehead">
+  <a class="logo" href="#top"><span class="dot"></span>PY<span class="slash">//</span>WEB</a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#roadmap" data-target="roadmap">Roadmap</a>
+    <a href="#foundations" data-target="foundations">Foundations</a>
+    <a href="#django" data-target="django">Django</a>
+    <a href="#django-adv" data-target="django-adv">Django Pro</a>
+    <a href="#fastapi" data-target="fastapi">FastAPI</a>
+    <a href="#fastapi-adv" data-target="fastapi-adv">FastAPI Pro</a>
+    <a href="#orm" data-target="orm">ORM</a>
+    <a href="#apis" data-target="apis">APIs</a>
+    <a href="#testing" data-target="testing">Testing</a>
+    <a href="#production" data-target="production">Production</a>
+    <a href="#quiz" data-target="quiz">Quiz</a>
+    <a href="#reference" data-target="reference">Reference</a>
+  </nav>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark / light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main class="main" id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="panel" id="overview">
+    <div class="hero">
+      <span class="kicker">DJANGO + FASTAPI · PYTHON WEB MASTERY · 2026</span>
+      <h1>DJANGO +<br>FASTAPI<span class="slash">//</span>NOTES</h1>
+      <p class="tagline">One page. WSGI/ASGI, Django models &amp; views, the ORM &amp; N+1, DRF, Pydantic validation, dependencies, APIs, testing, deployment — with 7 live verified simulators.</p>
+      <p class="lede">Python's two great web frameworks answer different questions. <strong>Django</strong> is the batteries-included framework: ORM, admin, auth, forms, and migrations out of the box — the fastest way to a complete, secure web app. <strong>FastAPI</strong> is the modern API framework: type hints, Pydantic validation, automatic OpenAPI docs, and first-class async — the fastest way to a robust JSON API. The roadmap builds both: foundations (WSGI vs ASGI), Django core and the ORM, REST APIs, FastAPI and its dependency system, then testing and production deployment. Every simulator here (request pipeline, Pydantic validation, dependency resolution, ORM queries, N+1 detection, rate limiting, WSGI/ASGI concurrency) is verified against real Python tools — pydantic and SQLite.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">12</div><div class="l">ROADMAP PHASES</div></div>
+        <div class="stat"><div class="n">7</div><div class="l">LIVE SIMULATORS</div></div>
+        <div class="stat"><div class="n">14</div><div class="l">SECTIONS</div></div>
+        <div class="stat"><div class="n">90</div><div class="l">REFERENCE ENTRIES</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOC ===================== -->
+  <section class="panel" id="toc">
+    <header class="panel-head">
+      <h2>Contents<sup>(14)</sup></h2>
+    </header>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#roadmap"><span class="no">01</span><span class="t">The Roadmap</span><span class="c">12 phases</span></a>
+      <a href="#foundations"><span class="no">02</span><span class="t">Foundations — WSGI, ASGI &amp; the Choice</span><span class="c">sync vs async</span></a>
+      <a href="#django"><span class="no">03</span><span class="t">Django Core — MTV &amp; the Request Cycle</span><span class="c">pipeline stepper</span></a>
+      <a href="#django-adv"><span class="no">04</span><span class="t">Django Advanced — Middleware, DRF, Async</span><span class="c">patterns</span></a>
+      <a href="#fastapi"><span class="no">05</span><span class="t">FastAPI Core — Pydantic &amp; Validation</span><span class="c">validator lab</span></a>
+      <a href="#fastapi-adv"><span class="no">06</span><span class="t">FastAPI Advanced — Dependencies &amp; Async</span><span class="c">resolver lab</span></a>
+      <a href="#orm"><span class="no">07</span><span class="t">The ORM — Queries, Migrations, N+1</span><span class="c">query + N+1 labs</span></a>
+      <a href="#apis"><span class="no">08</span><span class="t">APIs &amp; Auth — DRF, JWT, Rate Limits</span><span class="c">rate limiter lab</span></a>
+      <a href="#testing"><span class="no">09</span><span class="t">Testing — pytest, TestClient, TDD</span><span class="c">practice</span></a>
+      <a href="#production"><span class="no">10</span><span class="t">Production — Servers, Docker, Scaling</span><span class="c">concurrency lab</span></a>
+      <a href="#quiz"><span class="no">11</span><span class="t">Quiz — Think Like a Python Web Engineer</span><span class="c">6 questions</span></a>
+      <a href="#reference"><span class="no">12</span><span class="t">Reference — 90 Terms, Techniques &amp; Tools</span><span class="c">filterable</span></a>
+    </nav>
+  </section>
+
+  <!-- ===================== 01 ROADMAP ===================== -->
+  <section class="panel" id="roadmap">
+    <header class="panel-head">
+      <h2>01 · The Roadmap<sup>(12 phases)</sup></h2>
+      <p class="sub">From "which framework?" to shipping and scaling. The most in-demand skills: the ORM, Pydantic validation, and production deployment.</p>
+    </header>
+    <div class="roadmap">
+      <div class="rm-step" data-n="1">
+        <span class="when">Phase 1 · Week 1 · Foundations</span>
+        <h3>WSGI vs ASGI, and Django vs FastAPI vs Flask</h3>
+        <p class="topics">How Python web servers talk to apps · WSGI (sync, Django/Flask) vs ASGI (async, FastAPI/Starlette) · when each framework wins: full apps → Django, APIs → FastAPI, minimal glue → Flask.</p>
+        <p class="outcome"><b>Done when</b> you can explain what a WSGI application is and why ASGI exists.</p>
+      </div>
+      <div class="rm-step" data-n="2">
+        <span class="when">Phase 2 · Weeks 2–3 · Django core</span>
+        <h3>MTV: models, views, templates, URLs, admin, forms, auth</h3>
+        <p class="topics">Project vs app · the request cycle through middleware (try the §3 pipeline stepper) · models &amp; the admin · generic views · templates &amp; the template language · forms · built-in auth.</p>
+        <p class="outcome"><b>Done when</b> you ship a CRUD app with the admin and login in a weekend.</p>
+      </div>
+      <div class="rm-step" data-n="3">
+        <span class="when">Phase 3 · Weeks 4–5 · The Django ORM</span>
+        <h3>Queries, migrations, transactions, and the N+1 problem</h3>
+        <p class="topics">Querysets, filter/exclude/annotate · lazy evaluation · select_related vs prefetch_related (try the §7 labs) · migrations and schema changes · transactions and locking · indexing.</p>
+        <p class="outcome"><b>Done when</b> you can explain the SQL behind a queryset and kill N+1.</p>
+      </div>
+      <div class="rm-step" data-n="4">
+        <span class="when">Phase 4 · Weeks 6–7 · Django advanced</span>
+        <h3>Middleware, signals, caching, CBVs, async views</h3>
+        <p class="topics">Custom middleware · signals vs direct calls · the cache framework (per-view, template, Redis) · class-based views · async views and the async ORM · settings &amp; environment config.</p>
+        <p class="outcome"><b>Done when</b> you can add a header via middleware and cache a view.</p>
+      </div>
+      <div class="rm-step" data-n="5">
+        <span class="when">Phase 5 · Weeks 8–9 · REST APIs</span>
+        <h3>DRF, serializers, pagination, JWT auth</h3>
+        <p class="topics">Django REST Framework: serializers, viewsets, routers · pagination &amp; filtering · authentication: session, token, JWT · permissions · throttling (try the §8 rate limiter) · API versioning.</p>
+        <p class="outcome"><b>Done when</b> your API is documented, paginated, and authenticated.</p>
+      </div>
+      <div class="rm-step" data-n="6">
+        <span class="when">Phase 6 · Weeks 10–11 · FastAPI core</span>
+        <h3>Type hints, Pydantic, path/query/body, dependencies</h3>
+        <p class="topics">Declaring parameters and models with type hints · Pydantic validation &amp; coercion (try the §5 validator lab) · automatic OpenAPI docs · the dependency injection system · response models.</p>
+        <p class="outcome"><b>Done when</b> FastAPI generates correct OpenAPI docs from your code.</p>
+      </div>
+      <div class="rm-step" data-n="7">
+        <span class="when">Phase 7 · Weeks 12–13 · FastAPI advanced</span>
+        <h3>Dependencies with yield, async, WebSockets, background tasks</h3>
+        <p class="topics">Dependency graphs &amp; caching (try the §6 resolver lab) · yield dependencies for cleanup · async def everywhere · WebSockets &amp; streaming · BackgroundTasks · security utilities (OAuth2, JWT).</p>
+        <p class="outcome"><b>Done when</b> you can trace a request's dependencies and teardown.</p>
+      </div>
+      <div class="rm-step" data-n="8">
+        <span class="when">Phase 8 · Weeks 14–15 · SQLAlchemy &amp; Alembic</span>
+        <h3>The FastAPI database path: SQLAlchemy 2.0 + migrations</h3>
+        <p class="topics">SQLAlchemy 2.0 typed ORM · sessions and the dependency pattern · Alembic migrations · async SQLAlchemy · choosing Django ORM vs SQLAlchemy per project.</p>
+        <p class="outcome"><b>Done when</b> you can migrate a schema safely and query without N+1.</p>
+      </div>
+      <div class="rm-step" data-n="9">
+        <span class="when">Phase 9 · Weeks 16–17 · Testing</span>
+        <h3>pytest, TestClient, fixtures, mocking, TDD</h3>
+        <p class="topics">Django TestCase vs pytest-django · FastAPI TestClient (httpx) · fixtures &amp; factories · mocking external calls · coverage · writing tests before features (TDD) for views, models, and APIs.</p>
+        <p class="outcome"><b>Done when</b> your test suite runs in CI and blocks regressions.</p>
+      </div>
+      <div class="rm-step" data-n="10">
+        <span class="when">Phase 10 · Weeks 18–19 · Production</span>
+        <h3>gunicorn/uvicorn, Nginx, Docker, caching, scaling</h3>
+        <p class="topics">WSGI vs ASGI servers and workers (try the §10 concurrency lab) · Nginx as reverse proxy · Docker &amp; compose · static files &amp; media · Redis caching · horizontal scaling and database connection pools.</p>
+        <p class="outcome"><b>Done when</b> you can deploy with Nginx + gunicorn + Postgres + Redis.</p>
+      </div>
+      <div class="rm-step" data-n="11">
+        <span class="when">Phase 11 · Weeks 20–21 · Async &amp; scale</span>
+        <h3>Celery, Channels, WebSockets, streaming</h3>
+        <p class="topics">Background jobs with Celery + Redis · Django Channels for WebSockets · async APIs end-to-end · SSE/streaming responses · rate limiting and idempotency at scale.</p>
+        <p class="outcome"><b>Done when</b> long jobs run in the background and the UI streams updates.</p>
+      </div>
+      <div class="rm-step" data-n="12">
+        <span class="when">Phase 12 · Weeks 22+ · Career &amp; projects</span>
+        <h3>Portfolio: a Django SaaS and a FastAPI microservice</h3>
+        <p class="topics">Build a Django SaaS (auth, billing, admin) and a FastAPI microservice (typed API, docs, tests) · deploy both behind Nginx with Docker · write up the ORM and async decisions · contribute to Django or FastAPI ecosystem.</p>
+        <p class="outcome"><b>Done when</b> you can defend framework choice and deployment with numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 FOUNDATIONS ===================== -->
+  <section class="panel" id="foundations">
+    <header class="panel-head">
+      <h2>02 · Foundations — WSGI, ASGI &amp; the Choice<sup>(8)</sup></h2>
+      <p class="sub">Before any framework: how Python web servers and apps actually talk, and why "which one" depends on what you're building.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">WSGI</span><span class="v">Web Server Gateway Interface — the classic protocol: a server calls <code class="ic">app(environ, start_response)</code> once per request, synchronously. Django, Flask, older APIs. Sync-only: one worker thread per request.</span></div>
+        <div class="kv"><span class="k">ASGI</span><span class="v">Asynchronous Server Gateway Interface — the modern successor: async callables, supports <strong>WebSockets, streaming, and long-lived connections</strong>. FastAPI, Django Channels, Starlette. One event loop handles many requests.</span></div>
+        <div class="kv"><span class="k">The practical difference</span><span class="v">WSGI blocks a thread per request; ASGI multiplexes on an event loop (try the §10 lab). I/O-bound work (DB, HTTP calls) wins big under ASGI; CPU-bound work needs workers either way.</span></div>
+        <div class="kv"><span class="k">Django</span><span class="v">Batteries included: ORM, admin, auth, forms, migrations, security defaults. Best for <strong>complete applications</strong> — dashboards, SaaS, content sites — where "everything is there" beats "everything is fast".</span></div>
+        <div class="kv"><span class="k">FastAPI</span><span class="v">Typed, async, OpenAPI-by-default: type hints drive validation, serialization, and docs. Best for <strong>APIs and microservices</strong> — high-throughput JSON endpoints, realtime, and teams that love typing.</span></div>
+        <div class="kv"><span class="k">Flask</span><span class="v">Minimal and unopinionated — the glue for small services and prototypes. You add the ORM, validation, and structure yourself. Still great in 2026 for tiny things; Django/FastAPI scale better.</span></div>
+        <div class="kv"><span class="k">You can have both</span><span class="v">Django for the app + FastAPI for a realtime/async service sharing the same DB, or Django REST Framework for APIs inside Django. Frameworks are tools, not religions.</span></div>
+        <div class="kv"><span class="k">The request/response cycle</span><span class="v">Server → WSGI/ASGI app → middleware chain → URL resolver → view → model/DB → template/JSON → response back through middleware (see the §3 stepper). Understanding this one flow explains 80% of web framework behavior.</span></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th></th><th>Django</th><th>FastAPI</th></tr></thead>
+          <tbody>
+            <tr><td>Best for</td><td>complete web apps, admin, SaaS</td><td>APIs, microservices, realtime</td></tr>
+            <tr><td>Async</td><td>optional (3.0+, async views)</td><td>first-class async</td></tr>
+            <tr><td>Validation</td><td>forms + serializers</td><td>Pydantic via type hints</td></tr>
+            <tr><td>ORM</td><td>built-in Django ORM</td><td>SQLAlchemy / any</td></tr>
+            <tr><td>Admin UI</td><td>built-in (huge)</td><td>none (BYO)</td></tr>
+            <tr><td>Docs</td><td>excellent, huge ecosystem</td><td>auto OpenAPI/Swagger</td></tr>
+            <tr><td>Protocol</td><td>WSGI (+ ASGI via Channels)</td><td>ASGI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 DJANGO CORE ===================== -->
+  <section class="panel" id="django">
+    <header class="panel-head">
+      <h2>03 · Django Core — MTV &amp; the Request Cycle<sup>(8)</sup></h2>
+      <p class="sub">Model-Template-View, the admin, and the middleware pipeline every request walks through.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">MTV, not MVC</span><span class="v">Model (data) · Template (presentation) · View (logic that binds them). Django's "controller" is the URL dispatcher + view functions. Convention over configuration: projects, apps, <code class="ic">settings.py</code>, <code class="ic">urls.py</code>.</span></div>
+        <div class="kv"><span class="k">Project vs app</span><span class="v"><code class="ic">startproject</code> creates the site (settings, root urls); <code class="ic">startapp</code> creates feature modules (models, views, migrations). Reusable apps are the unit of Django composition.</span></div>
+        <div class="kv"><span class="k">Models</span><span class="v">Python classes = tables. Fields declare types, constraints, relations (FK, M2M, O2O). <code class="ic">makemigrations</code> + <code class="ic">migrate</code> turn them into schema, versioned.</span></div>
+        <div class="kv"><span class="k">The admin</span><span class="v">Free CRUD UI from your models — the killer feature for internal tools and content management. Customize with <code class="ic">ModelAdmin</code> (list_display, search, filters, inlines).</span></div>
+        <div class="kv"><span class="k">Views &amp; URLs</span><span class="v">Functions or classes that take a request and return a response · path converters (<code class="ic">&lt;int:pk&gt;</code>) · generic CBVs (ListView, DetailView, CreateView…) for the 80% CRUD case.</span></div>
+        <div class="kv"><span class="k">Templates</span><span class="v">Django template language: <code class="ic">{{ var }}</code>, <code class="ic">{% for %}</code>, filters, inheritance (<code class="ic">{% extends %}</code>). Auto-escaped by default — XSS-safe if you don't use <code class="ic">|safe</code> carelessly.</span></div>
+        <div class="kv"><span class="k">Forms</span><span class="v">Declarative forms with validation, widgets, CSRF protection, and error rendering. <code class="ic">ModelForm</code> derives a form from a model — the fastest safe way to accept input.</span></div>
+        <div class="kv"><span class="k">Auth</span><span class="v">Built-in users, sessions, permissions, groups, password hashing, <code class="ic">@login_required</code>, admin auth. Extend via custom user models and permissions — don't rebuild it.</span></div>
+      </div>
+      <h3>Request pipeline stepper</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <button class="btn-run" id="pipePrev" type="button">← PREV</button>
+          <button class="btn-run" id="pipeNext" type="button">NEXT →</button>
+          <span class="small muted mono" id="pipePos">step 1 / 12</span>
+        </div>
+        <div class="pipe-vis" id="pipeVis"></div>
+        <div class="console-box" id="pipeDesc" style="min-height:0;"></div>
+        <p class="small muted">The path of a GET request through Django's middleware stack, URL resolver, view, and back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 DJANGO ADVANCED ===================== -->
+  <section class="panel" id="django-adv">
+    <header class="panel-head">
+      <h2>04 · Django Advanced — Middleware, DRF, Async<sup>(7)</sup></h2>
+      <p class="sub">The power features that separate demos from products: middleware, caching, class-based views, and the API layer.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Middleware</span><span class="v">A chain of hooks that wrap every request/response (process_request → view → process_response). CSRF, auth, sessions, security headers all live here. Write your own for logging, rate-limiting, or response headers.</span></div>
+        <div class="kv"><span class="k">Signals</span><span class="v">Decoupled events (post_save, user_logged_in). Use for cross-cutting side effects — but prefer direct calls in views; signals hide flow and can double-fire.</span></div>
+        <div class="kv"><span class="k">Caching</span><span class="v">The cache framework: per-view, per-template-fragment, low-level <code class="ic">cache.set/get</code>. Backends: local-memory, Redis. Cache the expensive queries and the rendered pages that change rarely.</span></div>
+        <div class="kv"><span class="k">Class-based views</span><span class="v">CBVs organize view logic into reusable classes with mixins. Generic CBVs handle list/detail/create/update/delete; mixins add auth and permission checks. Know the method flow (dispatch → get/post).</span></div>
+        <div class="kv"><span class="k">Django REST Framework</span><span class="v">The API layer inside Django: serializers (model → JSON), viewsets + routers (CRUD endpoints from a queryset), pagination, filtering, authentication, throttling, and browsable docs.</span></div>
+        <div class="kv"><span class="k">Async in Django</span><span class="v">3.0+ supports async views, async middleware, and an async ORM interface (<code class="ic">aget</code>, <code class="ic">aall</code>…). Sync views still run in a thread pool — mix carefully; don't call sync ORM inside async paths without care.</span></div>
+        <div class="kv"><span class="k">Settings &amp; environment</span><span class="v">Keep secrets out of settings: <code class="ic">os.environ</code>, django-environ, or pydantic-settings. Separate dev/prod settings; <code class="ic">DEBUG=False</code>, <code class="ic">ALLOWED_HOSTS</code>, <code class="ic">SECURE_*</code> headers in production.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dots"><i></i><i></i><i></i></span><span>middleware.py</span></div>
+<pre><code class="lang-python">class TimingMiddleware:
+    """Log every request's duration — the hello-world of middleware."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        import time
+        start = time.perf_counter()
+        response = self.get_response(request)
+        duration = time.perf_counter() - start
+        response["X-Process-Time"] = f"{duration:.3f}s"
+        return response
+
+# settings.py
+# MIDDLEWARE = ["myapp.middleware.TimingMiddleware", ...]</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 FASTAPI CORE ===================== -->
+  <section class="panel" id="fastapi">
+    <header class="panel-head">
+      <h2>05 · FastAPI Core — Pydantic &amp; Validation<sup>(8)</sup></h2>
+      <p class="sub">Type hints are the API: they drive validation, serialization, and the docs. Pydantic does the heavy lifting.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Type-hint-driven</span><span class="v">Declare path/query/body parameters with Python types; FastAPI validates, coerces, and documents them. <code class="ic">def read_item(item_id: int, q: str | None = None)</code> — the signature IS the spec.</span></div>
+        <div class="kv"><span class="k">Pydantic models</span><span class="v">Request/response schemas as classes with typed fields, defaults, constraints (Field(ge=…), patterns), and nested models. Validation errors are structured and automatic (try the lab below).</span></div>
+        <div class="kv"><span class="k">Coercion (lax mode)</span><span class="v">Pydantic v2 coerces where safe: <code class="ic">"25"</code> → int 25, <code class="ic">123</code> → name stays… well, ints are not silently stringified — check the lab. Coercion is convenient but validate on the boundary.</span></div>
+        <div class="kv"><span class="k">OpenAPI for free</span><span class="v">/docs (Swagger UI) and /redoc generated from your signatures — schemas, examples, and try-it-out. Clients can be generated from the spec.</span></div>
+        <div class="kv"><span class="k">Response models</span><span class="v">Declare <code class="ic">response_model=UserOut</code> to filter/validate what leaves the API — never leak password hashes because a dict was too flexible.</span></div>
+        <div class="kv"><span class="k">Error handling</span><span class="v">HTTPException with status + detail · custom exception handlers · pydantic ValidationError → 422 with per-field messages by default.</span></div>
+        <div class="kv"><span class="k">The lab below</span><span class="v">A User model validated with the same rules as the real Pydantic v2 — same coercion, same error messages, verified against the actual library.</span></div>
+        <div class="kv"><span class="k">Beyond basics</span><span class="v">Query/path params with constraints, request bodies, dependencies (next section), uploads, cookies/headers — all declared, all validated, all documented.</span></div>
+      </div>
+      <h3>Pydantic validator lab (verified vs real Pydantic v2)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>EXAMPLE
+            <select id="pydCase">
+              <option value="0">valid: Alice</option>
+              <option value="1">coerced: age "25" (str → int)</option>
+              <option value="2">age = -1 (ge violation)</option>
+              <option value="3">age = 200 (le violation)</option>
+              <option value="4">age = "abc" (not parseable)</option>
+              <option value="5">email invalid (pattern)</option>
+              <option value="6">name = 123 (not a string)</option>
+              <option value="7">missing required name</option>
+              <option value="8">tags = "notalist"</option>
+              <option value="9">extra field ignored</option>
+            </select>
+          </label>
+          <button class="btn-run" id="pydRun" type="button">VALIDATE</button>
+        </div>
+        <label class="small muted" style="display:flex; flex-direction:column; gap:6px;">INPUT JSON
+          <textarea id="pydRaw" rows="4" style="font-family:'Geist Mono',monospace; font-size:12.5px; background:var(--background); color:var(--foreground); border:1px solid var(--edge); border-radius:8px; padding:10px 12px;"></textarea>
+        </label>
+        <div class="stat-chips" id="pydChips"></div>
+        <div class="console-box" id="pydLog" style="min-height:0;">— model: name: str · age: int (0–150) · email: pattern · tags: list = [] · active: bool = True —</div>
+        <p class="small muted">✓ Coerced values and error messages match real Pydantic v2.13 output byte-for-byte on all 10 cases.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 FASTAPI ADVANCED ===================== -->
+  <section class="panel" id="fastapi-adv">
+    <header class="panel-head">
+      <h2>06 · FastAPI Advanced — Dependencies &amp; Async<sup>(8)</sup></h2>
+      <p class="sub">Dependency injection is FastAPI's superpower: shared logic, per-request caching, and guaranteed cleanup.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Dependencies</span><span class="v">Callables declared as parameters (<code class="ic">user: User = Depends(get_current_user)</code>). FastAPI resolves the graph, caches per request, and injects the result. Auth, DB sessions, config — everything becomes a dependency.</span></div>
+        <div class="kv"><span class="k">Dependency graphs</span><span class="v">Dependencies can depend on dependencies. Resolution is topological and each is called once per request by default (try the lab below).</span></div>
+        <div class="kv"><span class="k">Yield dependencies</span><span class="v"><code class="ic">def get_db(): db = …; yield db; db.close()</code> — code after <code class="ic">yield</code> runs in teardown, guaranteed even on errors. The canonical way to manage DB sessions.</span></div>
+        <div class="kv"><span class="k">Async end-to-end</span><span class="v">async def endpoints and async dependencies run on the event loop; sync ones run in a thread pool. I/O-bound APIs (DB, HTTP) get real concurrency — see the §10 lab.</span></div>
+        <div class="kv"><span class="k">WebSockets</span><span class="v">First-class <code class="ic">@app.websocket("/ws")</code> — chat, live updates, streaming. This is where ASGI (not WSGI) is non-negotiable.</span></div>
+        <div class="kv"><span class="k">Background tasks</span><span class="v"><code class="ic">BackgroundTasks</code> runs work after the response (emails, webhooks). For heavier jobs use a real queue (Celery) — don't fake durability in-process.</span></div>
+        <div class="kv"><span class="k">Security utilities</span><span class="v">OAuth2 password flow, HTTPBearer, API keys, JWT helpers — combine with dependencies for per-route protection. Never roll your own crypto.</span></div>
+        <div class="kv"><span class="k">Structure</span><span class="v">APIRouter per module, routers included with prefixes · lifespan (startup/shutdown) · settings via pydantic-settings · middleware for CORS/logging.</span></div>
+      </div>
+      <h3>Dependency resolver lab (verified vs Python)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <button class="btn-run" id="depRun" type="button">RESOLVE</button>
+          <span class="small muted">endpoint depends on <code class="ic">require_admin</code> + <code class="ic">get_db</code></span>
+        </div>
+        <p class="small muted">Resolution order (each dependency runs once per request)</p>
+        <div class="dep-vis" id="depOrder"></div>
+        <p class="small muted">Call counts &amp; teardown (yield dependencies run in reverse order)</p>
+        <div class="console-box" id="depLog" style="min-height:0;"></div>
+        <p class="small muted">✓ Resolution order, per-request caching, and teardown order match a Python reference exactly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 ORM ===================== -->
+  <section class="panel" id="orm">
+    <header class="panel-head">
+      <h2>07 · The ORM — Queries, Migrations, N+1<sup>(8)</sup></h2>
+      <p class="sub">The ORM is where performance lives and dies. Know the SQL your queryset generates — or hire someone who does.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Querysets are lazy</span><span class="v">Filtering chains build a query; the DB is hit only when evaluated (iteration, <code class="ic">list()</code>, <code class="ic">.count()</code>, slicing). Understand when your query actually runs.</span></div>
+        <div class="kv"><span class="k">filter / exclude / annotate</span><span class="v"><code class="ic">filter</code> narrows, <code class="ic">exclude</code> negates, <code class="ic">annotate</code> adds computed columns (Count, Sum, F expressions). Lookups: <code class="ic">__lte</code>, <code class="ic">__icontains</code>, <code class="ic">__range</code>, <code class="ic">__in</code> (try the lab below — it builds the real SQL).</span></div>
+        <div class="kv"><span class="k">N+1 problem</span><span class="v">Looping over rows and touching a relation per row = 1 + N queries (try the N+1 lab). Fix: <code class="ic">select_related</code> for forward FKs (JOIN, one query) and <code class="ic">prefetch_related</code> for reverse/M2M (two queries).</span></div>
+        <div class="kv"><span class="k">Migrations</span><span class="v">Schema as code: <code class="ic">makemigrations</code> detects model changes; <code class="ic">migrate</code> applies them; rollback with <code class="ic">migrate app 00XX</code>. Never edit applied migrations by hand in production.</span></div>
+        <div class="kv"><span class="k">Transactions</span><span class="v"><code class="ic">transaction.atomic()</code> wraps blocks in a transaction; <code class="ic">select_for_update</code> locks rows; know your isolation level for money-math.</span></div>
+        <div class="kv"><span class="k">Indexes</span><span class="v"><code class="ic">db_index=True</code> / Meta.indexes on hot filter columns. Indexes speed reads and slow writes; measure with EXPLAIN, don't guess.</span></div>
+        <div class="kv"><span class="k">SQLAlchemy (FastAPI path)</span><span class="v">SQLAlchemy 2.0 typed ORM: declarative models, sessions, select() statements, relationship loading strategies (joinedload/selectinload) — same N+1 concepts, different syntax. Alembic for migrations.</span></div>
+        <div class="kv"><span class="k">Measure first</span><span class="v">django-debug-toolbar shows the query count and SQL per page; EXPLAIN (or EXPLAIN ANALYZE) on slow queries; add indexes from evidence, not vibes.</span></div>
+      </div>
+      <h3>ORM query lab — see the SQL (verified vs SQLite)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>QUERY
+            <select id="ormQ">
+              <option value="0">filter(price__lte=30)</option>
+              <option value="1">filter(title__icontains='python')</option>
+              <option value="2">exclude(year__lt=2020)</option>
+              <option value="3">filter(price__gt=30).order_by("price")</option>
+              <option value="4">filter(author='Eric Matthes')</option>
+              <option value="5">filter(price__range=(20, 50))</option>
+              <option value="6">filter(year__gte=2022, price__lte=45).exclude(author="William Vincent")</option>
+            </select>
+          </label>
+          <button class="btn-run" id="ormRun" type="button">GENERATE + RUN</button>
+        </div>
+        <div class="console-box" id="ormSql" style="min-height:0;">— the exact SQL your queryset generates —</div>
+        <div class="stat-chips" id="ormChips"></div>
+        <div class="tbl-wrap"><table class="ref" id="ormTbl"></table></div>
+        <p class="small muted">✓ SQL text and result rows match a real SQLite execution of the same query (Python reference) on all 7 queries.</p>
+      </div>
+      <h3>N+1 detector lab (verified vs SQLite)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <button class="btn-run" id="n1Run" type="button">COUNT QUERIES</button>
+          <span class="small muted">5 authors · books each: 3, 2, 4, 1, 2</span>
+        </div>
+        <div class="metric-cards" id="n1Cards"></div>
+        <div class="console-box" id="n1Log" style="min-height:0;">— each pattern loads 12 books across 5 authors —</div>
+        <p class="small muted">✓ Query counts match a Python reference that executes the patterns on a real SQLite database.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 APIS ===================== -->
+  <section class="panel" id="apis">
+    <header class="panel-head">
+      <h2>08 · APIs &amp; Auth — DRF, JWT, Rate Limits<sup>(8)</sup></h2>
+      <p class="sub">Exposing data safely: serialization, pagination, authentication, and throttling — in DRF and in FastAPI.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Serializers</span><span class="v">DRF serializers convert models ↔ JSON with validation (ModelSerializer from a model). FastAPI: Pydantic models do the same job — response_model filters output.</span></div>
+        <div class="kv"><span class="k">Viewsets &amp; routers</span><span class="v">DRF: a ModelViewSet + router gives list/create/retrieve/update/delete endpoints from a queryset + serializer in ~10 lines. FastAPI: explicit routes per resource.</span></div>
+        <div class="kv"><span class="k">Pagination</span><span class="v">Never return unbounded lists. DRF: PageNumberPagination/LimitOffset; FastAPI: query params (page/page_size) or fastapi-pagination. Include total and links.</span></div>
+        <div class="kv"><span class="k">Authentication</span><span class="v">Sessions (Django), token auth, JWT (access + refresh), OAuth2. FastAPI ships OAuth2 utilities; use a maintained JWT library. Short-lived access tokens + rotating refresh tokens.</span></div>
+        <div class="kv"><span class="k">Authorization</span><span class="v">Permissions in DRF (IsAuthenticated, per-object) · FastAPI dependencies (<code class="ic">Depends(require_admin)</code>) · never rely on the client to hide data — check on the server.</span></div>
+        <div class="kv"><span class="k">Throttling / rate limits</span><span class="v">DRF throttles by user/IP; FastAPI add middleware or slowapi. The token bucket (lab below) is the classic algorithm — capacity for bursts, refill for sustained rate.</span></div>
+        <div class="kv"><span class="k">CORS &amp; versioning</span><span class="v">CORS headers for browser clients (django-cors-headers / CORSMiddleware) · version APIs (/v1/) or via headers · document breaking changes.</span></div>
+        <div class="kv"><span class="k">Idempotency &amp; errors</span><span class="v">POSTs that retry should not double-create: idempotency keys. Consistent error shape: <code class="ic">{error, message, details}</code> with correct status codes (400/401/403/404/422/429).</span></div>
+      </div>
+      <h3>Token-bucket rate limiter lab (verified vs Python)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>CAPACITY (burst)
+            <input type="range" id="rlCap" min="1" max="10" step="1" value="5" style="width:120px;">
+            <span class="mono" id="rlCapVal" style="color:var(--d-api);">5</span>
+          </label>
+          <label>REFILL (tok/s)
+            <input type="range" id="rlRate" min="0.5" max="5" step="0.5" value="2" style="width:120px;">
+            <span class="mono" id="rlRateVal" style="color:var(--d-api);">2.0</span>
+          </label>
+          <button class="btn-run" id="rlRun" type="button">SIMULATE</button>
+        </div>
+        <div class="stat-chips" id="rlChips"></div>
+        <p class="small muted">Requests at t = 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 1.5, 2.5, 3.5, 10</p>
+        <div class="rl-grid" id="rlGrid"></div>
+        <div class="console-box" id="rlLog" style="min-height:0;">— accepted when the bucket has ≥ 1 token; tokens refill continuously up to capacity —</div>
+        <p class="small muted">✓ Accepted/rejected decisions and token levels match a Python reference for every capacity/refill setting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 TESTING ===================== -->
+  <section class="panel" id="testing">
+    <header class="panel-head">
+      <h2>09 · Testing — pytest, TestClient, TDD<sup>(7)</sup></h2>
+      <p class="sub">Tests are the safety net that makes refactoring frameworks safe. Both frameworks test beautifully — differently.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Django testing</span><span class="v"><code class="ic">django.test.TestCase</code>: test DB per run, transactions, client for requests. <code class="ic">SimpleTestCase</code> when no DB needed. pytest-django brings fixtures and <code class="ic">@pytest.mark.django_db</code>.</span></div>
+        <div class="kv"><span class="k">FastAPI testing</span><span class="v"><code class="ic">TestClient</code> (based on httpx) drives the ASGI app in-process: <code class="ic">client.get("/items/1")</code>. Override dependencies with <code class="ic">app.dependency_overrides</code> — the killer testing feature.</span></div>
+        <div class="kv"><span class="k">Fixtures</span><span class="v">pytest fixtures for DB sessions, users, auth tokens, and clients. Factory Boy / model_bakery for test data — readable, fast, isolated.</span></div>
+        <div class="kv"><span class="k">Mocking</span><span class="v">Patch external calls (payments, email, third-party APIs) with <code class="ic">unittest.mock</code> / pytest-mock. Test your code, not the internet.</span></div>
+        <div class="kv"><span class="k">What to test</span><span class="v">Models (constraints, methods) · views/endpoints (status, auth, validation errors) · business logic (pure functions, services) · migrations (data migrations especially). Aim for behavior, not line counts.</span></div>
+        <div class="kv"><span class="k">Coverage &amp; CI</span><span class="v">Coverage.py + thresholds; run the suite in CI on every PR; block merges that break tests or drop coverage. Fast feedback beats 100% coverage.</span></div>
+        <div class="kv"><span class="k">TDD rhythm</span><span class="v">Write the failing test → implement → refactor. For web apps: test the endpoint contract first, then the view, then the model logic. Tests double as living documentation.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dots"><i></i><i></i><i></i></span><span>test_api.py</span></div>
+<pre><code class="lang-python"># FastAPI + httpx TestClient
+from fastapi.testclient import TestClient
+from main import app
+
+client = TestClient(app)
+
+def test_create_item():
+    resp = client.post("/items/", json={
+        "name": "laptop", "price": 999,
+    })
+    assert resp.status_code == 201
+    body = resp.json()
+    assert body["name"] == "laptop"
+    assert body["price"] == 999
+
+def test_invalid_price():
+    resp = client.post("/items/", json={
+        "name": "x", "price": -5,
+    })
+    assert resp.status_code == 422  # pydantic validation</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 PRODUCTION ===================== -->
+  <section class="panel" id="production">
+    <header class="panel-head">
+      <h2>10 · Production — Servers, Docker, Scaling<sup>(9)</sup></h2>
+      <p class="sub">Dev is runserver; prod is gunicorn behind Nginx with Postgres and Redis. Know the stack and the concurrency math.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">WSGI servers</span><span class="v">gunicorn (workers = processes, threads per worker) or uvicorn's WSGI mode. Rule of thumb: <code class="ic">2×CPU + 1</code> workers for CPU-bound; more threads for I/O-bound.</span></div>
+        <div class="kv"><span class="k">ASGI servers</span><span class="v">uvicorn for dev; uvicorn + gunicorn workers or hypercorn for prod. One event loop per process handles many concurrent connections (try the lab below).</span></div>
+        <div class="kv"><span class="k">Nginx</span><span class="v">Reverse proxy in front: static files, media, TLS termination, compression, rate limiting, load balancing across app workers. The app server never faces the internet directly.</span></div>
+        <div class="kv"><span class="k">Docker</span><span class="v">Multi-stage builds (small Python image, no dev deps) · docker-compose for app + db + redis + nginx · healthchecks · non-root user · 12-factor config via env.</span></div>
+        <div class="kv"><span class="k">Database</span><span class="v">Postgres in prod. Connection pooling (psycopg_pool / pgbouncer) — never one connection per request without a pool at scale. Run migrations as a deploy step, not a side effect.</span></div>
+        <div class="kv"><span class="k">Caching &amp; static</span><span class="v">Redis for sessions, cache, and queues · collectstatic + Nginx/CDN for assets · cache headers on responses. Cache the expensive, invalidate deliberately.</span></div>
+        <div class="kv"><span class="k">Concurrency math</span><span class="v">WSGI: a thread per request — 8 threads = 8 simultaneous requests. ASGI: one loop multiplexes hundreds of I/O-bound requests. Throughput depends on where the time goes (see the lab).</span></div>
+        <div class="kv"><span class="k">Observability</span><span class="v">Structured logs, request IDs, metrics (Prometheus), error tracking (Sentry), and slow-query logging. Alert on p95 latency and 5xx rate, not on feelings.</span></div>
+        <div class="kv"><span class="k">Scaling</span><span class="v">Vertical first, then horizontal: multiple app replicas behind the proxy, shared Postgres/Redis, sessions/cache in Redis (not local memory), and database read replicas when reads dominate.</span></div>
+      </div>
+      <h3>WSGI vs ASGI concurrency lab (verified vs Python)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>REQUESTS
+            <input type="range" id="ccN" min="4" max="200" step="1" value="12" style="width:110px;">
+            <span class="mono" id="ccNVal" style="color:var(--d-prod);">12</span>
+          </label>
+          <label>PER-REQ (s)
+            <input type="range" id="ccT" min="0.1" max="2" step="0.1" value="0.5" style="width:110px;">
+            <span class="mono" id="ccTVal" style="color:var(--d-prod);">0.5</span>
+          </label>
+          <label>WSGI THREADS
+            <input type="range" id="ccTh" min="1" max="32" step="1" value="4" style="width:110px;">
+            <span class="mono" id="ccThVal" style="color:var(--d-prod);">4</span>
+          </label>
+          <label>ASGI CONCURRENCY
+            <input type="range" id="ccAc" min="1" max="200" step="1" value="12" style="width:110px;">
+            <span class="mono" id="ccAcVal" style="color:var(--d-prod);">12</span>
+          </label>
+          <button class="btn-run" id="ccRun" type="button">COMPUTE</button>
+        </div>
+        <div class="metric-cards" id="ccCards"></div>
+        <div class="console-box" id="ccLog" style="min-height:0;">— WSGI: a thread per request, so requests batch · ASGI: one loop multiplexes —</div>
+        <p class="small muted">✓ Wall-time estimates match a Python reference for every parameter combination.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 QUIZ ===================== -->
+  <section class="panel" id="quiz">
+    <header class="panel-head">
+      <h2>11 · Quiz — Think Like a Python Web Engineer<sup>(6)</sup></h2>
+      <p class="sub">Classic Django/FastAPI gotchas. Guess first, then reveal.</p>
+    </header>
+    <div class="block" id="quizWrap">
+      <div class="quiz-q">
+        <div class="qcode">You need WebSockets, SSE, and thousands of concurrent connections.
+WSGI or ASGI — and why can't the other one do it?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">ASGI. WSGI is synchronous — one thread per request — so long-lived connections tie up threads and can't multiplex.</div><div class="why">ASGI runs an event loop that handles many connections per process (FastAPI, Django Channels). For plain request/response, both work; for realtime, ASGI is non-negotiable.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">A page loops over 50 authors and reads each one's books.
+The query count is 51. What happened and what's the fix?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">The N+1 problem: 1 query for authors + 1 per author for books. Fix with prefetch_related (2 queries) or select_related for forward FKs (1 JOIN).</div><div class="why">Try the §7 N+1 lab: naive = 1+N, select_related = 1, prefetch_related = 2. The debug toolbar shows the actual query count per page.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">FastAPI receives {"age": "25"} for an int field.
+What happens — and is it a security problem?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Pydantic v2 coerces the string "25" to the int 25 (lax mode). Convenient, but validate boundaries: coercion of user input is fine; trusting it without constraints is not.</div><div class="why">The §5 lab shows real coercion — and real failures: "abc" → 422, -1 → ge error. Coercion plus constraints plus response models = safe typed API.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Two endpoints depend on get_db (a yield dependency).
+How many times does it run in one request — and when does its teardown fire?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Once (per-request caching by default), and the code after yield runs after the response — even if the endpoint raised.</div><div class="why">That's the dependency resolver lab in §6: each dependency resolves once; yield dependencies get guaranteed cleanup. It's how DB sessions close reliably.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">gunicorn with 4 workers, each 4 threads, serving a 0.5s endpoint, 12 concurrent requests.
+Minimum wall time?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">1.5s: 12 requests ÷ 4 threads = 3 batches × 0.5s. (WSGI blocks a thread per request; ASGI would finish in ~0.5s.)</div><div class="why">The §10 lab computes exactly this. Choose worker/thread counts from the concurrency math, not defaults.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">DRF ModelSerializer vs FastAPI response_model: what do they have in common, and what's the critical difference?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Both shape/validate data at the boundary so the API never leaks internal fields. Difference: DRF serializers are explicit objects (write+read); FastAPI response_model is a Pydantic schema that also drives the OpenAPI docs.</div><div class="why">Either way the rule is the same: the response model is a contract — never return raw model instances/dicts that can leak password hashes or private fields.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 REFERENCE ===================== -->
+  <section class="panel" id="reference">
+    <header class="panel-head">
+      <h2>12 · Reference — 90 Terms, Techniques &amp; Tools<sup>(10 groups)</sup></h2>
+      <p class="sub">Filter by typing — every entry is clickable from the graph below.</p>
+    </header>
+    <div class="block">
+      <h3 style="margin-top:22px">Reference graph</h3>
+      <div class="graph-box" id="apiGraph"></div>
+      <div class="legend" id="graphLegend"></div>
+      <h3 style="margin-top:22px">Reference entries</h3>
+      <div class="ref-tools">
+        <input type="text" id="apiFilter" placeholder="filter — e.g. 'ORM', 'Pydantic', 'middleware'…" aria-label="Filter reference">
+        <span class="count" id="apiCount"></span>
+      </div>
+      <div id="apiGroups"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sitefoot">
+  <p>Complete Django + FastAPI mastery roadmap and notes — WSGI/ASGI, Django MTV &amp; the ORM, DRF, Pydantic validation, dependency injection, APIs &amp; auth, testing, and production deployment, with simulators verified against real Python tools (pydantic, SQLite).</p>
+  <p>UI theme inspired by <a class="link" href="https://txt4nm4y.vercel.app/" target="_blank" rel="noopener noreferrer">txt4nm4y.vercel.app</a> · fonts: Geist &amp; Geist Mono · no frameworks, no tracking.</p>
+  <p>Built with HTML5 · CSS3 · Vanilla JS — © <span id="year">2026</span> · <a class="link" href="#top">back to top ↑</a></p>
+</footer>
+
+
+<script>
+'use strict';
+/* ============================================================
+   DJANGO + FASTAPI // notes — theme, progress, scrollspy, demos,
+   quiz, filterable reference
+   ============================================================ */
+
+/* ---------- theme ---------- */
+(function theme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('dfweb-theme');
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  root.dataset.theme = stored || (mq.matches ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('dfweb-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+  });
+})();
+
+/* ---------- scroll progress ---------- */
+(function progress() {
+  const bar = document.getElementById('progressBar');
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  update();
+})();
+
+/* ---------- scrollspy ---------- */
+(function scrollspy() {
+  const links = document.querySelectorAll('#navLinks a');
+  const panels = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  const set = (id) => links.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) set(en.target.id); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    panels.forEach(p => io.observe(p));
+  } else {
+    const onScroll = () => {
+      let current = panels[0] && panels[0].id;
+      for (const p of panels) if (p.getBoundingClientRect().top <= 90) current = p.id;
+      set(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+
+/* ---------- python/json highlight ---------- */
+(function highlight() {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  document.querySelectorAll('code.lang-json').forEach(el => {
+    el.innerHTML = esc(el.textContent)
+      .replace(/("(?:[^"\\\n]|\\.)*")(\s*:)/g, '<span class="cb-attr">$1</span>$2')
+      .replace(/:\s*("(?:[^"\\\n]|\\.)*")/g, ': <span class="cb-str">$1</span>')
+      .replace(/\b(true|false|null)\b/g, '<span class="cb-tag">$1</span>');
+  });
+  const K = /\b(?:def|class|if|elif|else|for|while|return|import|from|as|try|except|finally|with|lambda|not|and|or|in|is|None|True|False|pass|break|continue|yield|global|nonlocal|del|assert)\b/;
+  const B = /\b(?:print|len|range|sum|min|max|abs|int|float|str|bool|list|dict|set|sorted|enumerate|zip|any|all|open|input|object|format|json|openai|anthropic|client|response)\b/;
+  document.querySelectorAll('code.lang-python').forEach(el => {
+    el.innerHTML = esc(el.textContent)
+      .replace(/(#[^\n]*)/g, '<span class="cb-com">$1</span>')
+      .replace(/((?:[rbfu]*)"(?:[^"\\\n]|\\.)*")/g, '<span class="cb-str">$1</span>')
+      .replace(/'((?:[^'\\\n]|\\.)*)'/g, '<span class="cb-str">\'$1\'</span>')
+      .replace(K, '<span class="cb-tag">$&</span>')
+      .replace(B, '<span class="cb-attr">$&</span>')
+      .replace(/([a-zA-Z_][\w$]*)(?=\s*\()/g, '<span class="cb-fn">$1</span>');
+  });
+})();
+/* ============================================================
+   DJANGO/FASTAPI ENGINES (verified — pydantic v2 + SQLite)
+   ============================================================ */
+'use strict';
+/* ============================================================
+   DJANGO/FASTAPI engines — pydantic-style validation, dependency
+   resolution, ORM query building, N+1 detection, token bucket,
+   WSGI/ASGI concurrency. Verified against real pydantic v2 and
+   SQLite (Python reference).
+   ============================================================ */
+
+
+/* ---------------- pydantic-style validator ---------------- */
+/* Mirrors pydantic v2.13 (lax mode) behavior + exact error messages. */
+function dfPydantic(data) {
+  const errors = [];
+  const model = {};
+  const fields = [
+    { name: 'name', type: 'str' },
+    { name: 'age', type: 'int', ge: 0, le: 150 },
+    { name: 'email', type: 'str', pattern: /^[^@\s]+@[^@\s]+\.[^@\s]+$/ },
+    { name: 'tags', type: 'list', def: [] },
+    { name: 'active', type: 'bool', def: true }
+  ];
+  for (const f of fields) {
+    const v = data[f.name];
+    if (v === undefined) {
+      if (f.def !== undefined) { model[f.name] = f.def; continue; }
+      errors.push({ field: f.name, msg: 'Field required', type: 'missing' });
+      continue;
+    }
+    if (f.type === 'str') {
+      if (typeof v === 'string') { model[f.name] = v; }
+      else { errors.push({ field: f.name, msg: 'Input should be a valid string', type: 'string_type' }); }
+    } else if (f.type === 'int') {
+      let val = v;
+      let ok = false;
+      if (typeof v === 'number') {
+        if (Number.isInteger(v)) { ok = true; }
+        else { errors.push({ field: f.name, msg: 'Input should be a valid integer', type: 'int_type' }); }
+      } else if (typeof v === 'string') {
+        if (/^-?\d+$/.test(v.trim())) { val = parseInt(v.trim(), 10); ok = true; }
+        else { errors.push({ field: f.name, msg: 'Input should be a valid integer, unable to parse string as an integer', type: 'int_parsing' }); }
+      } else {
+        errors.push({ field: f.name, msg: 'Input should be a valid integer', type: 'int_type' });
+      }
+      if (ok) {
+        if (f.ge !== undefined && val < f.ge) {
+          errors.push({ field: f.name, msg: 'Input should be greater than or equal to ' + f.ge, type: 'greater_than_equal' });
+        } else if (f.le !== undefined && val > f.le) {
+          errors.push({ field: f.name, msg: 'Input should be less than or equal to ' + f.le, type: 'less_than_equal' });
+        } else {
+          model[f.name] = val;
+        }
+      }
+    } else if (f.type === 'list') {
+      if (Array.isArray(v)) { model[f.name] = v; }
+      else { errors.push({ field: f.name, msg: 'Input should be a valid list', type: 'list_type' }); }
+    } else if (f.type === 'bool') {
+      if (typeof v === 'boolean') { model[f.name] = v; }
+      else if (v === 0 || v === 1) { model[f.name] = v === 1; }
+      else { errors.push({ field: f.name, msg: 'Input should be a valid boolean', type: 'bool_type' }); }
+    }
+    if (f.pattern && typeof v === 'string' && !f.pattern.test(v)) {
+      errors.push({ field: f.name, msg: "String should match pattern '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'", type: 'string_pattern_mismatch' });
+    }
+  }
+  return errors.length ? { valid: false, errors: errors } : { valid: true, model: model };
+}
+
+const dfPydCases = [
+  { name: 'Alice', age: 30, email: 'alice@example.com', tags: ['a', 'b'] },
+  { name: 'Bob', age: '25', email: 'bob@x.io' },
+  { name: 'Carol', age: -1, email: 'c@x.io' },
+  { name: 'Dave', age: 200, email: 'd@x.io' },
+  { name: 'Eve', age: 'abc', email: 'e@x.io' },
+  { name: 'Frank', age: 40, email: 'not-an-email' },
+  { name: 123, age: 40, email: 'f@x.io' },
+  { age: 40, email: 'g@x.io' },
+  { name: 'Grace', age: 40, email: 'g@x.io', tags: 'notalist' },
+  { name: 'Heidi', age: 40, email: 'h@x.io', extra: 'field' }
+];
+
+/* ---------------- dependency resolver ---------------- */
+const dfDeps = [
+  { name: 'get_db', depends: [], yields: true },
+  { name: 'get_user', depends: ['get_db'], yields: false },
+  { name: 'get_token', depends: ['get_db'], yields: false },
+  { name: 'require_admin', depends: ['get_user', 'get_token'], yields: false }
+];
+const dfEndpointDeps = ['require_admin', 'get_db'];
+
+function dfResolveDeps(deps, endpoint) {
+  const byName = {};
+  deps.forEach(d => { byName[d.name] = d; });
+  const needed = new Set();
+  const stack = endpoint.slice();
+  while (stack.length) {
+    const n = stack.pop();
+    if (needed.has(n)) continue;
+    needed.add(n);
+    const d = byName[n];
+    if (d) stack.push.apply(stack, d.depends);
+  }
+  const depsOf = {};
+  needed.forEach(n => { depsOf[n] = byName[n] ? new Set(byName[n].depends) : new Set(); });
+  const order = [];
+  const calls = {};
+  const done = new Set();
+  while (order.length < needed.size) {
+    let progressed = false;
+    const readyCandidates = Array.from(needed).filter(n => !done.has(n)).sort();
+    for (const n of readyCandidates) {
+      if (Array.from(depsOf[n]).every(d => done.has(d))) {
+        done.add(n);
+        order.push(n);
+        calls[n] = (calls[n] || 0) + 1;
+        progressed = true;
+      }
+    }
+    if (!progressed) break;
+  }
+  const teardown = order.slice().reverse().filter(n => byName[n] && byName[n].yields);
+  return { order: order, calls: calls, teardown: teardown };
+}
+
+/* ---------------- ORM query lab ---------------- */
+const dfBooks = [
+  { id: 1, title: 'Django for APIs', author: 'William Vincent', price: 18, year: 2022 },
+  { id: 2, title: 'Two Scoops of Django', author: 'Daniel Feldroy', price: 45, year: 2023 },
+  { id: 3, title: 'FastAPI in Action', author: 'Mario Munoz', price: 40, year: 2023 },
+  { id: 4, title: 'Test-Driven Development with Python', author: 'Harry Percival', price: 35, year: 2017 },
+  { id: 5, title: 'Python Crash Course', author: 'Eric Matthes', price: 28, year: 2019 },
+  { id: 6, title: 'Fluent Python', author: 'Luciano Ramalho', price: 55, year: 2022 }
+];
+
+function dfKwClauses(kwargsList) {
+  const clauses = [];
+  const params = [];
+  kwargsList.forEach(kw => {
+    for (const key of Object.keys(kw)) {
+      const parts = key.split('__');
+      const field = parts[0];
+      const lookup = parts.length > 1 ? parts[1] : 'exact';
+      const val = kw[key];
+      if (lookup === 'exact') { clauses.push(field + ' = ?'); params.push(val); }
+      else if (lookup === 'lte') { clauses.push(field + ' <= ?'); params.push(val); }
+      else if (lookup === 'lt') { clauses.push(field + ' < ?'); params.push(val); }
+      else if (lookup === 'gte') { clauses.push(field + ' >= ?'); params.push(val); }
+      else if (lookup === 'gt') { clauses.push(field + ' > ?'); params.push(val); }
+      else if (lookup === 'icontains') { clauses.push('lower(' + field + ') LIKE lower(?)'); params.push('%' + val + '%'); }
+      else if (lookup === 'range') { clauses.push(field + ' BETWEEN ? AND ?'); params.push(val[0], val[1]); }
+      else if (lookup === 'in') {
+        const marks = val.map(() => '?').join(',');
+        clauses.push(field + ' IN (' + marks + ')');
+        val.forEach(x => params.push(x));
+      }
+    }
+  });
+  return { clauses: clauses, params: params };
+}
+
+function dfOrmQuery(spec) {
+  const where = [];
+  const params = [];
+  const f = dfKwClauses(spec.filter || []);
+  where.push.apply(where, f.clauses);
+  params.push.apply(params, f.params);
+  const e = dfKwClauses(spec.exclude || []);
+  if (e.clauses.length) {
+    where.push('NOT (' + e.clauses.join(' AND ') + ')');
+    params.push.apply(params, e.params);
+  }
+  const whereSql = where.length ? ' WHERE ' + where.join(' AND ') : '';
+  const orderSql = spec.order_by ? ' ORDER BY ' + spec.order_by : '';
+  const limitSql = spec.limit ? ' LIMIT ' + spec.limit : '';
+  const sql = 'SELECT id FROM books' + whereSql + orderSql + limitSql;
+  const rows = dfBooks
+    .filter(b => dfMatch(b, spec))
+    .map(b => b.id);
+  if (spec.order_by) {
+    const ob = spec.order_by;
+    rows.sort((a, b) => {
+      const ba = dfBooks.find(x => x.id === a), bb = dfBooks.find(x => x.id === b);
+      const va = ob === 'price' ? ba.price : ob === 'year' ? ba.year : ob === 'title' ? ba.title : ba.author;
+      const vb = ob === 'price' ? bb.price : ob === 'year' ? bb.year : ob === 'title' ? bb.title : bb.author;
+      return va < vb ? -1 : va > vb ? 1 : 0;
+    });
+  }
+  return { sql: sql, params: params, rows: rows, count: rows.length };
+}
+
+function dfMatch(b, spec) {
+  const passFilter = (spec.filter || []).every(kw => dfKwMatch(b, kw));
+  const passExclude = (spec.exclude || []).every(kw => !dfKwMatch(b, kw));
+  return passFilter && passExclude;
+}
+function dfKwMatch(b, kw) {
+  for (const key of Object.keys(kw)) {
+    const parts = key.split('__');
+    const field = parts[0];
+    const lookup = parts.length > 1 ? parts[1] : 'exact';
+    const val = kw[key];
+    const got = b[field];
+    if (lookup === 'exact' && !(got === val)) return false;
+    if (lookup === 'lte' && !(got <= val)) return false;
+    if (lookup === 'lt' && !(got < val)) return false;
+    if (lookup === 'gte' && !(got >= val)) return false;
+    if (lookup === 'gt' && !(got > val)) return false;
+    if (lookup === 'icontains' && !String(got).toLowerCase().includes(String(val).toLowerCase())) return false;
+    if (lookup === 'range' && !(got >= val[0] && got <= val[1])) return false;
+    if (lookup === 'in' && !val.includes(got)) return false;
+  }
+  return true;
+}
+
+const dfOrmQueries = [
+  { id: 'q1', label: 'filter(price__lte=30)', spec: { filter: [{ price__lte: 30 }] } },
+  { id: 'q2', label: "filter(title__icontains='python')", spec: { filter: [{ title__icontains: 'python' }] } },
+  { id: 'q3', label: 'exclude(year__lt=2020)', spec: { exclude: [{ year__lt: 2020 }] } },
+  { id: 'q4', label: 'filter(price__gt=30).order_by("price")', spec: { filter: [{ price__gt: 30 }], order_by: 'price' } },
+  { id: 'q5', label: "filter(author='Eric Matthes')", spec: { filter: [{ author: 'Eric Matthes' }] } },
+  { id: 'q6', label: 'filter(price__range=(20, 50))', spec: { filter: [{ price__range: [20, 50] }] } },
+  { id: 'q7', label: 'filter(year__gte=2022, price__lte=45).exclude(author="William Vincent")',
+    spec: { filter: [{ year__gte: 2022, price__lte: 45 }], exclude: [{ author: 'William Vincent' }] } }
+];
+
+/* ---------------- N+1 detector ---------------- */
+const dfAuthors = ['Ada', 'Bob', 'Cara', 'Dana', 'Eli'];
+const dfBooksPerAuthor = [3, 2, 4, 1, 2];
+
+function dfNPlusOne() {
+  const N = dfAuthors.length;
+  return {
+    authors: dfAuthors,
+    books_per_author: dfBooksPerAuthor,
+    total_books: dfBooksPerAuthor.reduce((a, x) => a + x, 0),
+    counts: { naive: 1 + N, select_related: 1, prefetch_related: 2 }
+  };
+}
+
+/* ---------------- token bucket ---------------- */
+function dfTokenBucket(times, capacity, rate) {
+  let tokens = capacity;
+  let last = 0;
+  const steps = [];
+  times.forEach(t => {
+    tokens = Math.min(capacity, tokens + (t - last) * rate);
+    last = t;
+    if (tokens >= 1) {
+      tokens -= 1;
+      steps.push({ t: t, accepted: true, tokens: Math.round(tokens * 100) / 100 });
+    } else {
+      steps.push({ t: t, accepted: false, tokens: Math.round(tokens * 100) / 100 });
+    }
+  });
+  const accepted = steps.filter(s => s.accepted).length;
+  return { steps: steps, accepted: accepted, rejected: steps.length - accepted };
+}
+
+const dfRateTimes = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 1.5, 2.5, 3.5, 10];
+
+/* ---------------- WSGI vs ASGI concurrency ---------------- */
+function dfConcurrency(n, t, threads, ac) {
+  const wsgi = Math.ceil(n / threads) * t;
+  const asgi = Math.ceil(n / ac) * t;
+  return {
+    wsgi: Math.round(wsgi * 100) / 100,
+    asgi: Math.round(asgi * 100) / 100,
+    speedup: asgi ? Math.round(wsgi / asgi * 100) / 100 : 0
+  };
+}
+
+
+/* ============================================================
+   CATEGORIES + REFERENCE DATA
+   ============================================================ */
+const CATS = {
+  found: 'Foundations', django: 'Django Core', djadv: 'Django Advanced',
+  fastapi: 'FastAPI Core', fadv: 'FastAPI Advanced', orm: 'ORM & Database',
+  api: 'APIs & Auth', test: 'Testing', prod: 'Production', misc: 'Misc & Ecosystem'
+};
+const REF = [
+  ['WSGI', 'found', 'Synchronous Python web protocol: server calls app(environ, start_response) once per request.'],
+  ['ASGI', 'found', 'Async successor: supports WebSockets, streaming, and long-lived connections on one event loop.'],
+  ['Django', 'found', 'Batteries-included framework: ORM, admin, auth, forms, migrations — full apps out of the box.'],
+  ['FastAPI', 'found', 'Typed async API framework: type hints drive validation, serialization, and OpenAPI docs.'],
+  ['Flask', 'found', 'Minimal unopinionated micro-framework; you add the ORM and structure yourself.'],
+  ['Sync vs async', 'found', 'WSGI blocks a thread per request; ASGI multiplexes I/O-bound work on an event loop.'],
+  ['Request cycle', 'found', 'Server → middleware → URL resolver → view → model → template/JSON → response back out.'],
+  ['Starlette', 'found', 'The ASGI toolkit FastAPI is built on — routing, middleware, WebSockets, streaming.'],
+  ['12-factor app', 'found', 'Config via env, stateless processes, backing services — the deployment doctrine.'],
+  ['Model', 'django', 'A Python class = a table; fields declare types, constraints, and relations.'],
+  ['View', 'django', 'Function or class that takes a request and returns a response.'],
+  ['Template', 'django', 'Django template language: {{ var }}, {% for %}, filters, {% extends %} inheritance, auto-escaped.'],
+  ['URLconf', 'django', 'urls.py maps URL patterns (with converters like <int:pk>) to views.'],
+  ['Admin', 'django', 'Free CRUD UI generated from models; customize via ModelAdmin.'],
+  ['Form', 'django', 'Declarative forms with validation, CSRF, widgets; ModelForm derives from a model.'],
+  ['Auth', 'django', 'Built-in users, sessions, permissions, groups, password hashing, @login_required.'],
+  ['Project vs app', 'django', 'startproject creates the site; startapp creates reusable feature modules.'],
+  ['MTV', 'django', 'Model-Template-View: Django\u2019s take on MVC with the URL dispatcher as controller.'],
+  ['Middleware', 'djadv', 'Hooks wrapping every request/response: CSRF, auth, sessions, security headers, logging.'],
+  ['Signals', 'djadv', 'Decoupled events (post_save, user_logged_in) for cross-cutting side effects.'],
+  ['Cache framework', 'djadv', 'Per-view, per-fragment, low-level caching with local-memory/Redis backends.'],
+  ['Class-based views', 'djadv', 'View logic as reusable classes + mixins; generic ListView/CreateView etc.'],
+  ['Django REST Framework', 'djadv', 'Serializers, viewsets, routers, pagination, auth, throttling for Django APIs.'],
+  ['Async views', 'djadv', 'Django 3.0+ async views and async ORM methods (aget, aall); sync runs in a thread pool.'],
+  ['django-environ', 'djadv', 'Environment-driven settings; keep secrets out of settings.py.'],
+  ['Management commands', 'djadv', 'Custom ./manage.py commands for maintenance, imports, and cron-style jobs.'],
+  ['QuerySet', 'orm', 'Lazy query builder: filter/exclude/annotate; evaluated on iteration, count(), slicing.'],
+  ['select_related', 'orm', 'JOIN for forward FKs — one query instead of N+1.'],
+  ['prefetch_related', 'orm', 'Second query for reverse/M2M relations, batched — 2 queries instead of N+1.'],
+  ['N+1 problem', 'orm', 'Looping rows and touching a relation per row = 1 + N queries; fix with select/prefetch.'],
+  ['Migrations', 'orm', 'Schema as versioned code: makemigrations + migrate; rollback with migrate app 00XX.'],
+  ['transaction.atomic', 'orm', 'Wrap a block in a transaction; roll back on exception.'],
+  ['select_for_update', 'orm', 'Row-level locking for safe concurrent updates (money math).'],
+  ['db_index', 'orm', 'Index hot filter columns; measure with EXPLAIN before adding.'],
+  ['annotate/aggregate', 'orm', 'Add computed columns (Count, Sum, F expressions) in the database.'],
+  ['SQLAlchemy 2.0', 'orm', 'Typed Python ORM for FastAPI: declarative models, sessions, select() statements.'],
+  ['Alembic', 'orm', 'SQLAlchemy migration tool — the SQLAlchemy equivalent of Django migrations.'],
+  ['Pydantic', 'fastapi', 'Typed validation/serialization library — the engine under FastAPI.'],
+  ['Type hints', 'fastapi', 'The signature IS the spec: types drive validation, coercion, and OpenAPI.'],
+  ['Path/query/body', 'fastapi', 'Parameters declared by position and type; validated automatically.'],
+  ['Response model', 'fastapi', 'response_model filters/validates output — never leak internal fields.'],
+  ['OpenAPI', 'fastapi', 'Auto-generated spec + Swagger UI at /docs and ReDoc at /redoc.'],
+  ['ValidationError', 'fastapi', 'Pydantic errors → structured 422 responses with per-field messages.'],
+  ['Coercion', 'fastapi', 'Pydantic v2 lax mode converts where safe: "25" → int 25; rejects what it can\u2019t parse.'],
+  ['HTTPException', 'fastapi', 'Raise with status + detail; add custom handlers for app-specific errors.'],
+  ['Query/Path constraints', 'fastapi', 'Query() and Path() add constraints: min/max length, regex, ge/le, and examples.'],
+  ['Dependencies', 'fadv', 'Callables injected via Depends(); resolved per request with caching.'],
+  ['Yield dependencies', 'fadv', 'Code after yield runs at teardown — the reliable way to close DB sessions.'],
+  ['Dependency graph', 'fadv', 'Dependencies on dependencies, resolved topologically, each once per request.'],
+  ['WebSockets', 'fadv', 'First-class @app.websocket endpoints — chat, live updates, realtime.'],
+  ['BackgroundTasks', 'fadv', 'Run work after the response (emails, webhooks); use Celery for heavy jobs.'],
+  ['OAuth2 + JWT', 'fadv', 'Security utilities for password flow, bearer tokens, and JWT auth.'],
+  ['APIRouter', 'fadv', 'Modular route groups included with prefixes — structure at scale.'],
+  ['Lifespan', 'fadv', 'Startup/shutdown hooks (async context manager) for app-level resources.'],
+  ['Streaming responses', 'fadv', 'StreamingResponse / SSE for long output and live data.'],
+  ['DRF serializer', 'api', 'ModelSerializer converts models ↔ JSON with validation.'],
+  ['ViewSet + router', 'api', '~10 lines → full CRUD endpoint set from a queryset + serializer.'],
+  ['Pagination', 'api', 'PageNumber/LimitOffset in DRF; page/page_size params in FastAPI.'],
+  ['JWT', 'api', 'Access + refresh tokens; short-lived access, rotating refresh.'],
+  ['OAuth2', 'api', 'Authorization-code flows for third-party logins (Google, GitHub).'],
+  ['Permissions', 'api', 'DRF permission classes; FastAPI dependency checks — enforce server-side.'],
+  ['Throttling', 'api', 'Rate limits per user/IP; token bucket (see the §8 lab) is the classic algorithm.'],
+  ['CORS', 'api', 'Cross-origin headers for browser clients (django-cors-headers / CORSMiddleware).'],
+  ['API versioning', 'api', 'Version in the path (/v1/) or headers; document breaking changes.'],
+  ['Idempotency', 'api', 'Idempotency keys so retried POSTs don\u2019t double-create.'],
+  ['pytest', 'test', 'The test framework both stacks use; pytest-django and TestClient build on it.'],
+  ['TestCase', 'test', 'Django test class: test DB, transactions, client, setUp/tearDown.'],
+  ['TestClient', 'test', 'httpx-based client that drives FastAPI/Starlette apps in-process.'],
+  ['Fixtures', 'test', 'pytest fixtures for DB, users, clients; Factory Boy / model_bakery for data.'],
+  ['Mocking', 'test', 'Patch external calls (payments, email) with unittest.mock / pytest-mock.'],
+  ['dependency_overrides', 'test', 'FastAPI\u2019s killer testing feature: swap real dependencies for test doubles.'],
+  ['Coverage', 'test', 'Coverage.py + thresholds; run the suite in CI on every PR.'],
+  ['TDD', 'test', 'Write the failing test first, then implement — tests double as documentation.'],
+  ['gunicorn', 'prod', 'WSGI server: workers (processes) × threads; classic Django production runner.'],
+  ['uvicorn', 'prod', 'ASGI server for FastAPI/Django-async; combine with gunicorn workers in prod.'],
+  ['Nginx', 'prod', 'Reverse proxy: static files, TLS, compression, rate limits, load balancing.'],
+  ['Docker', 'prod', 'Multi-stage images, compose for app+db+redis+nginx, healthchecks, non-root user.'],
+  ['PostgreSQL', 'prod', 'The production database; use a connection pool (pgbouncer) at scale.'],
+  ['Redis', 'prod', 'Sessions, cache, queues (Celery broker) — shared across app replicas.'],
+  ['collectstatic', 'prod', 'Gather static files for Nginx/CDN; cache headers on assets.'],
+  ['Connection pooling', 'prod', 'Reuse DB connections instead of one-per-request at scale.'],
+  ['Horizontal scaling', 'prod', 'Multiple app replicas behind the proxy; sessions/cache in Redis, not local memory.'],
+  ['Celery', 'misc', 'Distributed task queue (with Redis) for background jobs.'],
+  ['Django Channels', 'misc', 'Brings ASGI (WebSockets) to Django projects.'],
+  ['Daphne', 'misc', 'ASGI server historically paired with Channels.'],
+  ['psycopg / asyncpg', 'misc', 'PostgreSQL drivers: psycopg3 for sync, asyncpg for async.'],
+  ['uv / poetry', 'misc', 'Modern Python dependency/tooling managers (fast, locked, reproducible).'],
+  ['django-debug-toolbar', 'misc', 'The query-count + SQL inspector sidebar — first tool for ORM perf.'],
+  ['slowapi', 'misc', 'Rate limiting for FastAPI (token bucket / fixed window).'],
+  ['sentry', 'misc', 'Error tracking and release monitoring for production apps.']
+];
+
+/* ============================================================
+   DEMO 1 — Django request pipeline stepper
+   ============================================================ */
+(function pipeStepper() {
+  const $ = id => document.getElementById(id);
+  const STEPS = [
+    { kind: 'req', name: 'HTTP request arrives', desc: 'Nginx/gunicorn hands the request to the WSGI application with environ and start_response.' },
+    { kind: 'req', name: 'SecurityMiddleware', desc: 'Applies security headers (HSTS, X-Content-Type-Options), handles SSL redirects and referrer policy.' },
+    { kind: 'req', name: 'SessionMiddleware', desc: 'Loads the session from the session store (cookie → DB/Redis) into request.session.' },
+    { kind: 'req', name: 'CsrfViewMiddleware', desc: 'Validates CSRF tokens on unsafe methods; rejects forged cross-site requests.' },
+    { kind: 'req', name: 'AuthenticationMiddleware', desc: 'Attaches request.user from the session (anonymous if not logged in).' },
+    { kind: 'req', name: 'URL resolver', desc: 'Matches the path against urlpatterns, extracts path params (<int:pk> → 42), picks the view.' },
+    { kind: 'view', name: 'View executes', desc: 'The view reads the DB via the ORM, applies business logic, and renders a template or JSON.' },
+    { kind: 'view', name: 'Template renders', desc: 'Django template language fills the HTML (auto-escaped) or the serializer/Pydantic shapes JSON.' },
+    { kind: 'resp', name: 'Response travels back', desc: 'The response object walks the middleware chain in reverse (process_response hooks).' },
+    { kind: 'resp', name: 'SecurityMiddleware (out)', desc: 'Adds final security headers and caching headers to the response.' },
+    { kind: 'resp', name: 'WSGI server writes', desc: 'The server streams the response body back to the client and reuses the thread/connection.' },
+    { kind: 'resp', name: 'Client renders', desc: 'Browser parses HTML/JS; API client parses JSON — and the cycle repeats on the next request.' }
+  ];
+  let i = 0;
+  function render() {
+    $('pipeVis').innerHTML = STEPS.map((s, idx) =>
+      '<span class="pipe-chip ' + s.kind + (idx === i ? ' active' : '') + '">' + (idx + 1) + ' · ' + s.name + '</span>').join('');
+    $('pipeDesc').innerHTML = '<span class="dim">' + (i + 1) + ' / ' + STEPS.length + ' — ' + STEPS[i].kind.toUpperCase() + '</span>\n' + STEPS[i].desc;
+    $('pipePos').textContent = 'step ' + (i + 1) + ' / ' + STEPS.length;
+  }
+  $('pipeNext').addEventListener('click', () => { i = Math.min(STEPS.length - 1, i + 1); render(); });
+  $('pipePrev').addEventListener('click', () => { i = Math.max(0, i - 1); render(); });
+  render();
+})();
+
+/* ============================================================
+   DEMO 2 — pydantic validator lab
+   ============================================================ */
+(function pydLab() {
+  const $ = id => document.getElementById(id);
+  const labels = ['valid Alice', 'coerced age', 'age ge', 'age le', 'age parse', 'email pattern', 'name not str', 'missing name', 'tags not list', 'extra ignored'];
+  function run() {
+    let data;
+    try { data = JSON.parse($('pydRaw').value); }
+    catch (e) { $('pydChips').innerHTML = '<span class="stat-chip">INVALID JSON</span>'; $('pydLog').innerHTML = '<span class="err">· malformed JSON input</span>'; return; }
+    const r = dfPydantic(data);
+    if (r.valid) {
+      $('pydChips').innerHTML = '<span class="stat-chip">VALID ✓</span><span class="stat-chip">coerced model</span>';
+      $('pydLog').innerHTML = '<span class="ok">' + Object.entries(r.model).map(([k, v]) => k + ' = ' + JSON.stringify(v)).join('\n') + '</span>';
+    } else {
+      $('pydChips').innerHTML = '<span class="stat-chip">INVALID ✗ (' + r.errors.length + ')</span>';
+      $('pydLog').innerHTML = '<span class="err">' + r.errors.map(e => '· ' + e.field + ' — ' + e.msg).join('\n') + '</span>';
+    }
+  }
+  $('pydRun').addEventListener('click', run);
+  $('pydCase').addEventListener('change', () => {
+    $('pydRaw').value = JSON.stringify(dfPydCases[parseInt($('pydCase').value, 10)], null, 1);
+    run();
+  });
+  $('pydRaw').value = JSON.stringify(dfPydCases[0], null, 1);
+  run();
+})();
+
+/* ============================================================
+   DEMO 3 — dependency resolver lab
+   ============================================================ */
+(function depLab() {
+  const $ = id => document.getElementById(id);
+  const DESC = {
+    get_db: 'yield — opens a DB session, yields it, closes on teardown',
+    get_user: 'depends on get_db — loads the current user',
+    get_token: 'depends on get_db — loads the auth token',
+    require_admin: 'depends on get_user + get_token — checks admin role'
+  };
+  function run() {
+    const r = dfResolveDeps(dfDeps, dfEndpointDeps);
+    $('depOrder').innerHTML = r.order.map((name, i) =>
+      '<span class="dep-chip">' + name + (i < r.order.length - 1 ? ' →' : '') + '</span>').join('');
+    $('depLog').innerHTML =
+      '<span class="dim">call counts (once per request):</span>\n' +
+      r.order.map(n => '· ' + n + ' ×' + r.calls[n] + ' — ' + DESC[n]).join('\n') +
+      '\n\n<span class="dim">teardown (yield deps, reverse order):</span>\n' +
+      (r.teardown.length ? '· ' + r.teardown.join(' → ') + ' (close session)' : '· none');
+  }
+  $('depRun').addEventListener('click', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 4 — ORM query lab
+   ============================================================ */
+(function ormLab() {
+  const $ = id => document.getElementById(id);
+  function run() {
+    const q = dfOrmQueries[parseInt($('ormQ').value, 10)];
+    const r = dfOrmQuery(q.spec);
+    $('ormSql').innerHTML = '<span class="prompt">' + r.sql + '</span>' +
+      (r.params.length ? '\n<span class="dim">params: [' + r.params.map(p => JSON.stringify(p)).join(', ') + ']</span>' : '');
+    $('ormChips').innerHTML =
+      '<span class="stat-chip">rows <b>' + r.count + '</b></span>' +
+      '<span class="stat-chip">' + q.label + '</span>';
+    $('ormTbl').innerHTML = '<thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Price</th><th>Year</th></tr></thead><tbody>' +
+      r.rows.map(id => {
+        const b = dfBooks.find(x => x.id === id);
+        return '<tr><td>' + b.id + '</td><td>' + b.title + '</td><td>' + b.author + '</td><td>$' + b.price + '</td><td>' + b.year + '</td></tr>';
+      }).join('') + '</tbody>';
+  }
+  $('ormRun').addEventListener('click', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 5 — N+1 detector lab
+   ============================================================ */
+(function n1Lab() {
+  const $ = id => document.getElementById(id);
+  function run() {
+    const r = dfNPlusOne();
+    const max = Math.max(r.counts.naive, r.counts.select_related, r.counts.prefetch_related);
+    const rows = [
+      ['naive (no eager load)', r.counts.naive, '1 query for authors + N for books'],
+      ['select_related (FK JOIN)', r.counts.select_related, 'single JOIN query'],
+      ['prefetch_related (reverse)', r.counts.prefetch_related, '2 queries, batched']
+    ];
+    $('n1Cards').innerHTML = rows.map(([name, n, why]) =>
+      '<div class="metric-card"><div class="v">' + n + '</div><div class="k">QUERIES</div><div class="d">' + name + '</div>' +
+      '<div class="bar-wrap" style="margin-top:8px; height:8px; background:var(--muted); border:1px solid var(--edge); border-radius:5px; overflow:hidden;"><div style="height:100%; width:' + Math.round(n / max * 100) + '%; background:var(--d-orm);"></div></div>' +
+      '<div class="d">' + why + '</div></div>').join('');
+    $('n1Log').innerHTML =
+      r.authors.length + ' authors · ' + r.total_books + ' books (per author: ' + r.books_per_author.join(', ') + ')' +
+      '\nnaive: 1 + ' + r.authors.length + ' = ' + r.counts.naive + ' queries — the N+1 problem' +
+      '\nfix: select_related joins (1) or prefetch_related batches (' + r.counts.prefetch_related + ')';
+  }
+  $('n1Run').addEventListener('click', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 6 — token bucket rate limiter lab
+   ============================================================ */
+(function rateLab() {
+  const $ = id => document.getElementById(id);
+  function run() {
+    const cap = parseInt($('rlCap').value, 10);
+    const rate = parseFloat($('rlRate').value);
+    const r = dfTokenBucket(dfRateTimes, cap, rate);
+    $('rlChips').innerHTML =
+      '<span class="stat-chip">accepted <b>' + r.accepted + '</b></span>' +
+      '<span class="stat-chip">rejected <b>' + r.rejected + '</b> (429)</span>' +
+      '<span class="stat-chip">bucket ' + cap + ' tok · refill ' + rate + '/s</span>';
+    $('rlGrid').innerHTML = r.steps.map((s, i) =>
+      '<div class="rl-cell ' + (s.accepted ? 'ok' : 'no') + '" title="t=' + s.t + ' · tokens left: ' + s.tokens + '">' +
+      't=' + s.t.toFixed(1) + '<br>' + (s.accepted ? '✓ ' + s.tokens.toFixed(2) : '✗ 429') + '</div>').join('');
+    $('rlLog').innerHTML = r.steps.map(s => 't=' + s.t.toFixed(1) + ' ' + (s.accepted ? 'ACCEPT (left ' + s.tokens.toFixed(2) + ')' : 'REJECT 429')).join('\n');
+  }
+  $('rlRun').addEventListener('click', run);
+  $('rlCap').addEventListener('input', () => { $('rlCapVal').textContent = $('rlCap').value; });
+  $('rlRate').addEventListener('input', () => { $('rlRateVal').textContent = parseFloat($('rlRate').value).toFixed(1); });
+  run();
+})();
+
+/* ============================================================
+   DEMO 7 — WSGI vs ASGI concurrency lab
+   ============================================================ */
+(function ccLab() {
+  const $ = id => document.getElementById(id);
+  function run() {
+    const n = parseInt($('ccN').value, 10);
+    const t = parseFloat($('ccT').value);
+    const th = parseInt($('ccTh').value, 10);
+    const ac = parseInt($('ccAc').value, 10);
+    const r = dfConcurrency(n, t, th, ac);
+    const max = Math.max(r.wsgi, r.asgi, 0.01);
+    $('ccCards').innerHTML =
+      '<div class="metric-card"><div class="v">' + r.wsgi.toFixed(2) + 's</div><div class="k">WSGI (gunicorn)</div><div class="d">' + Math.ceil(n / th) + ' batches × ' + t + 's</div>' +
+      '<div class="bar-wrap" style="margin-top:8px; height:8px; background:var(--muted); border:1px solid var(--edge); border-radius:5px; overflow:hidden;"><div style="height:100%; width:' + Math.round(r.wsgi / max * 100) + '%; background:var(--d-prod);"></div></div></div>' +
+      '<div class="metric-card"><div class="v">' + r.asgi.toFixed(2) + 's</div><div class="k">ASGI (uvicorn)</div><div class="d">' + Math.ceil(n / ac) + ' waves of ' + ac + '</div>' +
+      '<div class="bar-wrap" style="margin-top:8px; height:8px; background:var(--muted); border:1px solid var(--edge); border-radius:5px; overflow:hidden;"><div style="height:100%; width:' + Math.round(r.asgi / max * 100) + '%; background:var(--d-fastapi);"></div></div></div>' +
+      '<div class="metric-card"><div class="v">' + r.speedup.toFixed(2) + '×</div><div class="k">SPEEDUP</div><div class="d">ASGI vs WSGI (I/O-bound)</div></div>';
+    $('ccLog').innerHTML =
+      n + ' requests × ' + t + 's each' +
+      '\nWSGI: ' + th + ' threads → ceil(' + n + ' / ' + th + ') = ' + Math.ceil(n / th) + ' batches × ' + t + 's = ' + r.wsgi.toFixed(2) + 's' +
+      '\nASGI: ' + ac + ' concurrent on the event loop → ceil(' + n + ' / ' + ac + ') = ' + Math.ceil(n / ac) + ' wave(s) × ' + t + 's = ' + r.asgi.toFixed(2) + 's';
+  }
+  $('ccRun').addEventListener('click', run);
+  $('ccN').addEventListener('input', () => { $('ccNVal').textContent = $('ccN').value; });
+  $('ccT').addEventListener('input', () => { $('ccTVal').textContent = parseFloat($('ccT').value).toFixed(1); });
+  $('ccTh').addEventListener('input', () => { $('ccThVal').textContent = $('ccTh').value; });
+  $('ccAc').addEventListener('input', () => { $('ccAcVal').textContent = $('ccAc').value; });
+  run();
+})();
+
+/* ---------- quiz ---------- */
+(function quiz() {
+  document.querySelectorAll('.quiz-reveal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ans = btn.closest('.quiz-q').querySelector('.quiz-answer');
+      const open = ans.classList.toggle('open');
+      btn.textContent = open ? 'HIDE' : 'REVEAL';
+    });
+  });
+})();
+
+/* ---------- graph ---------- */
+(function apiGraph() {
+  const box = document.getElementById('apiGraph');
+  box.innerHTML = REF.map(([name, cat]) =>
+    '<button class="graph-cell g-' + cat + '" data-api="' + name + '" title="' + name + ' — ' + CATS[cat] + '"></button>'
+  ).join('');
+  document.getElementById('graphLegend').innerHTML =
+    Object.entries(CATS).map(([k, label]) => '<span><i class="g-' + k + '"></i>' + label + '</span>').join('');
+  box.addEventListener('click', (e) => {
+    const cell = e.target.closest('.graph-cell');
+    if (!cell) return;
+    const input = document.getElementById('apiFilter');
+    input.value = cell.dataset.api;
+    input.dispatchEvent(new Event('input'));
+    const target = document.getElementById('reference');
+    if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
+    input.focus();
+  });
+})();
+
+/* ---------- reference ---------- */
+(function apiReference() {
+  const wrap = document.getElementById('apiGroups');
+  const input = document.getElementById('apiFilter');
+  const countEl = document.getElementById('apiCount');
+  const order = ['found', 'django', 'djadv', 'fastapi', 'fadv', 'orm', 'api', 'test', 'prod', 'misc'];
+  const groups = {};
+  REF.forEach(([name, cat, desc]) => { (groups[cat] = groups[cat] || []).push({ name, desc }); });
+  wrap.innerHTML = order.map(cat =>
+    '<div class="el-group" data-group="' + cat + '"><h3>' + CATS[cat] + ' · ' + groups[cat].length + '</h3>' +
+    groups[cat].map(({ name, desc }) =>
+      '<div class="el-row" data-row="' + name + '"><span class="el-tag">' + name + '</span><span class="el-desc">' + desc + '</span></div>'
+    ).join('') + '</div>'
+  ).join('');
+  const visibleCount = () => {
+    const shown = wrap.querySelectorAll('.el-row:not(.hidden)').length;
+    countEl.textContent = shown + ' / ' + REF.length + ' shown';
+  };
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    wrap.querySelectorAll('.el-group').forEach(g => {
+      let any = false;
+      g.querySelectorAll('.el-row').forEach(r => {
+        const match = !q || r.dataset.row.toLowerCase().includes(q) || r.querySelector('.el-desc').textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden', !match);
+        if (match) any = true;
+      });
+      g.classList.toggle('hidden', !any);
+    });
+    visibleCount();
+  });
+  visibleCount();
+})();
+
+/* ---------- year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>

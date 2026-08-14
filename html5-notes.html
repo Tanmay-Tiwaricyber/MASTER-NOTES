@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete HTML5 reference notes — foundations, document structure, elements, forms, multimedia, graphics, browser APIs, accessibility and more. Single-file notes page.">
+<meta name="theme-color" content="#09090b">
+<title>HTML5 // Complete Reference Notes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2309090b'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fafafa' font-family='monospace' font-weight='bold'>H5</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   HTML5 // Complete Reference Notes
+   UI theme inspired by txt4nm4y.vercel.app
+   (zinc palette, Geist + Geist Mono, screen-line panels,
+    border-x edges, GitHub-style contribution cells)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root, [data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #71717b;
+  --edge: #27272a;
+  --edge-strong: #3f3f46;
+  --ring: #9f9fa9;
+  --sel-bg: rgba(250, 250, 250, .20);
+
+  --g-meta: #9f9fa9;  --g-sec: #39d353;   --g-group: #26a641;
+  --g-text: #60a5fa;  --g-edit: #fbbf24;  --g-media: #c084fc;
+  --g-table: #2dd4bf; --g-form: #fb923c;  --g-inter: #f472b6;
+  --g-script: #facc15; --g-obsolete: #3f3f46;
+
+  --code-c: #71717b; --code-t: #7dd3fc; --code-a: #86efac;
+  --code-s: #fde68a; --code-p: var(--foreground);
+}
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --edge: #e4e4e7;
+  --edge-strong: #d4d4d8;
+  --ring: #a1a1aa;
+  --sel-bg: rgba(9, 9, 11, .12);
+
+  --g-meta: #52525b;  --g-sec: #1a7f37;   --g-group: #216e39;
+  --g-text: #2563eb;  --g-edit: #b45309;  --g-media: #7c3aed;
+  --g-table: #0d9488; --g-form: #ea580c;  --g-inter: #db2777;
+  --g-script: #a16207; --g-obsolete: #e4e4e7;
+
+  --code-c: #71717b; --code-t: #0369a1; --code-a: #15803d;
+  --code-s: #b45309; --code-p: var(--foreground);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+::selection { background: var(--sel-bg); }
+
+.mono, code, pre, kbd, .tag, .k, .el-tag { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+a { color: inherit; }
+.link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--muted-foreground);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .2s;
+}
+.link:hover { text-decoration-color: var(--foreground); }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- scroll progress bar (bprogress-style) ---------- */
+#progressBar {
+  position: fixed; top: 0; left: 0; height: 5px; width: 0%;
+  background: var(--foreground);
+  z-index: 200;
+  transition: width .05s linear;
+}
+
+/* ---------- sticky header ---------- */
+.sitehead {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 48px;
+  padding: 0 8px;
+  border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.sitehead .logo {
+  font-family: "Geist Mono", monospace;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+}
+.sitehead .logo .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--g-sec); display: inline-block; }
+.sitehead .logo .slash { color: var(--muted-foreground); }
+.nav-links {
+  display: flex; align-items: center; gap: 2px;
+  overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  font-family: "Geist Mono", monospace;
+  font-size: 12px; font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none; padding: 6px 9px; border-radius: 6px;
+  white-space: nowrap;
+  transition: color .2s, background .2s;
+}
+.nav-links a:hover { color: var(--foreground); background: var(--muted); }
+.nav-links a.active { color: var(--foreground); background: var(--muted); }
+
+.theme-btn {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .2s, transform .15s;
+}
+.theme-btn:hover { border-color: var(--edge-strong); transform: translateY(-1px); }
+.theme-btn svg { width: 15px; height: 15px; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+/* ---------- layout shell ---------- */
+.main { padding: 0 8px; }
+
+.panel {
+  position: relative;
+  border-left: 1px solid var(--edge);
+  border-right: 1px solid var(--edge);
+}
+/* full-bleed screen lines */
+.panel::before, .panel::after {
+  content: ""; position: absolute; left: -100vw; width: 200vw; height: 1px;
+  background: var(--edge); z-index: -1;
+}
+.panel::before { top: 0; }
+.panel::after { bottom: 0; }
+
+.panel-head {
+  position: relative;
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.panel-head::after { /* diagonal hatch line under heading */
+  content: ""; display: block; height: 8px; margin-top: 12px;
+  background: repeating-linear-gradient(315deg, var(--edge) 0, var(--edge) 1px, transparent 1px, transparent 10px);
+  opacity: .85;
+}
+.panel-head h2 {
+  font-size: 28px; font-weight: 600; letter-spacing: -.02em;
+  text-wrap: balance; line-height: 1.1;
+}
+.panel-head h2 sup {
+  font-family: "Geist Mono", monospace;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted-foreground);
+  margin-left: 6px; user-select: none;
+}
+.panel-head .sub { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 62ch; }
+
+.panel-body { padding: 16px; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 34px 16px 30px;
+}
+.hero .kicker {
+  font-family: "Geist Mono", monospace;
+  font-size: 12px; color: var(--g-sec); font-weight: 500;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.hero .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--g-sec); }
+.hero h1 {
+  font-size: clamp(34px, 6vw, 56px);
+  font-weight: 600; letter-spacing: -.03em; line-height: 1.02;
+}
+.hero h1 .slash { color: var(--muted-foreground); }
+.hero .tagline {
+  font-family: "Geist Mono", monospace;
+  font-size: 13px; color: var(--muted-foreground); max-width: 60ch;
+}
+.hero p.lede { max-width: 62ch; color: var(--foreground); opacity: .85; }
+
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+.stat {
+  background: var(--muted);
+  border: 1px solid var(--edge); border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat .n { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 11px; color: var(--muted-foreground); font-family: "Geist Mono", monospace; margin-top: 2px; }
+
+/* ---------- TOC ---------- */
+.toc { display: flex; flex-direction: column; }
+.toc a {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--edge);
+  text-decoration: none;
+  transition: background .15s;
+}
+.toc a:last-child { border-bottom: none; }
+.toc a:hover { background: var(--muted); }
+.toc .no { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); width: 26px; flex-shrink: 0; }
+.toc .t { font-weight: 500; font-size: 14.5px; }
+.toc .c { margin-left: auto; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); flex-shrink: 0; }
+
+/* ---------- content blocks ---------- */
+.block { padding: 12px 16px 16px; }
+.block > * + * { margin-top: 12px; }
+.block p { max-width: 72ch; }
+.block h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 20px; }
+.block h3:first-child { margin-top: 0; }
+.block h3 + * { margin-top: 8px; }
+
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12.5px; }
+.mono-sm { font-family: "Geist Mono", monospace; font-size: 12.5px; }
+
+.kv { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+.kv:last-child { border-bottom: none; }
+.kv .k {
+  font-family: "Geist Mono", monospace;
+  font-size: 11px; letter-spacing: .05em;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+}
+.kv .v { font-size: 14.5px; max-width: 72ch; }
+.kv .v strong { font-weight: 600; }
+
+/* two-column grid */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* definition list rows used in references */
+.dl .kv { padding: 8px 0; }
+.dl .kv .k { text-transform: none; font-size: 13px; color: var(--foreground); font-weight: 500; }
+
+/* inline code */
+code.ic {
+  background: var(--muted);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: .88em;
+  white-space: nowrap;
+}
+.tag {
+  background: var(--muted);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--code-t);
+  white-space: nowrap;
+}
+.tag.obsolete { color: var(--muted-foreground); text-decoration: line-through; text-decoration-color: var(--muted-foreground); opacity: .75; }
+
+/* code blocks */
+.codeblock {
+  background: var(--muted);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.codeblock .cb-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--edge);
+  font-family: "Geist Mono", monospace; font-size: 11px;
+  color: var(--muted-foreground);
+}
+.codeblock .cb-head .dots { display: inline-flex; gap: 5px; }
+.codeblock .cb-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge-strong); display: inline-block; }
+.codeblock pre {
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: "Geist Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--foreground);
+  tab-size: 2;
+}
+/* syntax highlight colours */
+.cb-com { color: var(--code-c); font-style: italic; }
+.cb-tag { color: var(--code-t); }
+.cb-attr { color: var(--code-a); }
+.cb-str { color: var(--code-s); }
+.cb-pun { color: var(--code-p); }
+
+/* ascii diagrams */
+pre.ascii {
+  font-family: "Geist Mono", monospace;
+  font-size: 12.5px; line-height: 1.5;
+  background: var(--muted); border: 1px solid var(--edge); border-radius: 12px;
+  padding: 14px 16px; overflow-x: auto;
+  color: var(--code-a);
+}
+pre.ascii .dim { color: var(--muted-foreground); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
+table.ref { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+table.ref th, table.ref td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+table.ref th {
+  font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--muted-foreground); font-weight: 500;
+  background: var(--muted);
+}
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td code { color: var(--code-t); font-size: 12.5px; white-space: nowrap; }
+table.ref td:first-child { white-space: nowrap; }
+table.ref td.dim { color: var(--muted-foreground); }
+
+/* callout */
+.note {
+  display: flex; gap: 10px;
+  background: var(--muted);
+  border: 1px solid var(--edge);
+  border-left: 3px solid var(--g-form);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+}
+.note .nt { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--g-form); font-weight: 600; text-transform: uppercase; flex-shrink: 0; }
+.note p { max-width: 72ch; }
+
+/* form demo */
+.fdemo { display: flex; flex-direction: column; gap: 14px; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; }
+.fdemo .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fdemo label { font-size: 13px; display: inline-flex; align-items: center; gap: 10px; }
+.fdemo input[type="range"] { accent-color: var(--g-sec); }
+.fdemo output, .fdemo progress { accent-color: var(--g-sec); }
+.fdemo progress { flex: 1; min-width: 120px; height: 10px; }
+.fdemo output { font-family: "Geist Mono", monospace; font-size: 13px; min-width: 3ch; }
+
+/* element graph (GitHub-style cells) */
+.graph-box { display: flex; flex-wrap: wrap; gap: 3px; }
+.graph-cell {
+  width: 11px; height: 11px; border-radius: 2px;
+  border: none; padding: 0; cursor: pointer;
+  transition: transform .1s;
+}
+.graph-cell:hover { transform: scale(1.45); z-index: 2; }
+.g-meta { background: var(--g-meta); }      .g-sec { background: var(--g-sec); }
+.g-group { background: var(--g-group); }    .g-text { background: var(--g-text); }
+.g-edit { background: var(--g-edit); }      .g-media { background: var(--g-media); }
+.g-table { background: var(--g-table); }    .g-form { background: var(--g-form); }
+.g-inter { background: var(--g-inter); }    .g-script { background: var(--g-script); }
+.g-obsolete { background: var(--g-obsolete); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* element reference (filterable) */
+.ref-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.ref-tools input {
+  flex: 1; min-width: 200px;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 8px;
+  padding: 9px 12px;
+  font-family: "Geist Mono", monospace; font-size: 12.5px;
+}
+.ref-tools input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ref-tools .count { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+
+.el-group h3 {
+  font-family: "Geist Mono", monospace;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted-foreground); font-weight: 500;
+  padding: 10px 2px 6px;
+  border-bottom: 1px solid var(--edge);
+  margin-top: 18px;
+}
+.el-group h3:first-child { margin-top: 0; }
+.el-row {
+  display: grid; grid-template-columns: 170px 1fr; gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--edge);
+  align-items: baseline;
+}
+.el-row:last-child { border-bottom: none; }
+.el-row .el-tag { font-size: 12.5px; color: var(--code-t); white-space: nowrap; }
+.el-row .el-desc { font-size: 13.5px; }
+.el-row.obsolete { opacity: .55; }
+.el-row.obsolete .el-tag { text-decoration: line-through; text-decoration-color: var(--muted-foreground); color: var(--muted-foreground); }
+.el-row.hidden { display: none; }
+.el-group.hidden { display: none; }
+@media (max-width: 640px) { .el-row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* character references */
+.entities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ent {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--muted); border: 1px solid var(--edge); border-radius: 10px;
+  padding: 9px 11px;
+  font-family: "Geist Mono", monospace; font-size: 12px;
+}
+.ent .ch { font-size: 17px; }
+.ent .code { color: var(--muted-foreground); font-size: 11px; }
+@media (max-width: 720px) { .entities { grid-template-columns: repeat(2, 1fr); } }
+
+/* footer */
+.sitefoot {
+  padding: 28px 16px 40px;
+  display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
+}
+.sitefoot p { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); max-width: 60ch; }
+.sitefoot a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+/* misc */
+hr.sep { border: none; border-top: 1px solid var(--edge); margin: 16px 0; }
+.top-link { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); text-decoration: none; }
+.top-link:hover { color: var(--foreground); }
+
+/* ---------- print ---------- */
+@media print {
+  .sitehead, #progressBar, .theme-btn, .nav-links, .toc { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel { border-color: #d4d4d8; }
+  .panel::before, .panel::after { display: none; }
+  .codeblock, pre.ascii, .tbl-wrap { border-color: #d4d4d8; break-inside: avoid; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 720px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .panel-head h2 { font-size: 24px; }
+  .hero h1 { font-size: 36px; }
+  .sitehead { height: auto; padding: 8px; flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+/* ============================================================
+   RESPONSIVE — all devices (universal patch)
+   ============================================================ */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .main { padding: 0 6px; }
+  .hero .kicker { font-size: 11px; }
+  .hero .tagline { font-size: 12px; }
+  .toc .c { display: none; }
+  .ref-tools input { flex: 1 1 100%; min-width: 0; }
+  .rm-step { padding: 13px 12px 13px 50px; }
+  .rm-step::before { left: 10px; width: 26px; height: 26px; font-size: 11px; }
+  .rm-step::after { left: 22px; }
+  .tbl-wrap, .console-box { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  button, .btn, .chip, .swatch, a { touch-action: manipulation; }
+}
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+  .nav-links a { font-size: 11px; padding: 6px 7px; }
+  .btn-run { padding: 8px 13px; font-size: 11.5px; }
+  .ctl-row input, .ctl-row select, .ref-tools input { max-width: 100% !important; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 30px; }
+  .panel-head h2 { font-size: 21px; }
+  .panel-head h2 sup { font-size: 10px; }
+  .ctl-row { gap: 8px 10px; }
+  .ctl-row label { width: 100%; flex-wrap: wrap; }
+  .ctl-row input, .ctl-row select { flex: 1 1 auto; min-width: 0; width: 100% !important; }
+  input[type="text"], input[type="number"], input[type="search"], input[type="email"], select { max-width: 100% !important; }
+  .console-box { max-height: 220px; }
+  .graph-cell { width: 11px; height: 11px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 26px; }
+  .stat .n { font-size: 16px; }
+  .stat .l { font-size: 10px; }
+  .nav-links a { padding: 5px 6px; font-size: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="sitehead">
+  <a class="logo" href="#top"><span class="dot"></span>HTML5<span class="slash">//</span>NOTES</a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#foundations" data-target="foundations">Foundations</a>
+    <a href="#structure" data-target="structure">Structure</a>
+    <a href="#text" data-target="text">Text</a>
+    <a href="#links" data-target="links">Links</a>
+    <a href="#media" data-target="media">Media</a>
+    <a href="#tables" data-target="tables">Tables</a>
+    <a href="#forms" data-target="forms">Forms</a>
+    <a href="#semantics" data-target="semantics">Semantics</a>
+    <a href="#graphics" data-target="graphics">Graphics</a>
+    <a href="#apis" data-target="apis">APIs</a>
+    <a href="#attributes" data-target="attributes">Attributes</a>
+    <a href="#a11y" data-target="a11y">A11y</a>
+    <a href="#elements" data-target="elements">Reference</a>
+  </nav>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark / light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main class="main" id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="panel" id="overview">
+    <div class="hero">
+      <span class="kicker">REFERENCE · STUDY NOTES · 2026</span>
+      <h1>HTML<span class="slash">//</span>5<br>The Complete Notes</h1>
+      <p class="tagline">One page. Every element, attribute, API and best practice — in the order you should learn them.</p>
+      <p class="lede">HTML5 is the fifth major revision of the HyperText Markup Language and, since 2019, the <strong>HTML Living Standard</strong> maintained by the WHATWG. These notes cover the foundations, document anatomy, every element group, forms, multimedia, graphics, browser APIs, accessibility, and a full element reference — with live examples where useful.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">133</div><div class="l">ELEMENTS</div></div>
+        <div class="stat"><div class="n">22</div><div class="l">INPUT TYPES</div></div>
+        <div class="stat"><div class="n">15+</div><div class="l">BROWSER APIs</div></div>
+        <div class="stat"><div class="n">120</div><div class="l">GLOBAL ATTRS</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOC ===================== -->
+  <section class="panel" id="toc">
+    <header class="panel-head">
+      <h2>Contents<sup>(16)</sup></h2>
+      <p class="sub">Jump straight to any section.</p>
+    </header>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#foundations"><span class="no">01</span><span class="t">Foundations — what HTML5 is</span><span class="c">8 topics</span></a>
+      <a href="#structure"><span class="no">02</span><span class="t">Document structure &amp; head</span><span class="c">12 topics</span></a>
+      <a href="#text"><span class="no">03</span><span class="t">Text, headings &amp; content</span><span class="c">28 tags</span></a>
+      <a href="#lists"><span class="no">04</span><span class="t">Lists</span><span class="c">4 tags</span></a>
+      <a href="#links"><span class="no">05</span><span class="t">Links &amp; navigation</span><span class="c">9 topics</span></a>
+      <a href="#media"><span class="no">06</span><span class="t">Images, audio, video &amp; embedded</span><span class="c">12 tags</span></a>
+      <a href="#tables"><span class="no">07</span><span class="t">Tables</span><span class="c">10 tags</span></a>
+      <a href="#forms"><span class="no">08</span><span class="t">Forms &amp; user input</span><span class="c">22 types</span></a>
+      <a href="#semantics"><span class="no">09</span><span class="t">Semantic layout</span><span class="c">16 tags</span></a>
+      <a href="#graphics"><span class="no">10</span><span class="t">SVG &amp; Canvas</span><span class="c">4 topics</span></a>
+      <a href="#apis"><span class="no">11</span><span class="t">Browser APIs</span><span class="c">16 APIs</span></a>
+      <a href="#attributes"><span class="no">12</span><span class="t">Global attributes</span><span class="c">20+ attrs</span></a>
+      <a href="#a11y"><span class="no">13</span><span class="t">Accessibility</span><span class="c">9 rules</span></a>
+      <a href="#seo"><span class="no">14</span><span class="t">Best practices, SEO &amp; security</span><span class="c">10 rules</span></a>
+      <a href="#elementgraph"><span class="no">15</span><span class="t">Element graph</span><span class="c">interactive</span></a>
+      <a href="#elements"><span class="no">16</span><span class="t">Element reference &amp; entities</span><span class="c">133 tags</span></a>
+    </nav>
+  </section>
+
+  <!-- ===================== 01 FOUNDATIONS ===================== -->
+  <section class="panel" id="foundations">
+    <header class="panel-head">
+      <h2>01 · Foundations<sup>(8)</sup></h2>
+      <p class="sub">What HTML5 is, where it came from, and the rules of the language.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Definition</span><span class="v">HTML (HyperText Markup Language) is a <strong>markup language</strong> — not a programming language. It describes the <em>structure and semantics</em> of web documents using elements, attributes and text. Browsers parse HTML into the <strong>DOM (Document Object Model)</strong>, which CSS styles and JavaScript manipulates.</span></div>
+        <div class="kv"><span class="k">What "HTML5" means today</span><span class="v">HTML5 shipped as a W3C Recommendation on <strong>28 Oct 2014</strong> (HTML 5.0), followed by 5.1 (2016) and 5.2 (2017). In <strong>May 2019</strong> the W3C ceded HTML development to the WHATWG, which maintains a single <strong>HTML Living Standard</strong> — HTML5 and everything after it is one continuously evolving spec. When people say "HTML5" they now mean this living standard.</span></div>
+        <div class="kv"><span class="k">History in 60 seconds</span><span class="v">1991 Tim Berners-Lee's first tags → HTML 2.0 (1995, RFC 1866) → HTML 3.2 (1997) → HTML 4.01 (1999) → XHTML 1.0 (2000, XML reformulation) → XHTML 2.0 dies (2009) → WHATWG forms (2004) → HTML5 Recommendation (2014) → Living Standard (2019).</span></div>
+        <div class="kv"><span class="k">What HTML5 added</span><span class="v">Semantic elements (<code class="ic">&lt;article&gt;</code>, <code class="ic">&lt;section&gt;</code>, <code class="ic">&lt;nav&gt;</code>…), new form controls &amp; input types, native <code class="ic">&lt;audio&gt;</code> / <code class="ic">&lt;video&gt;</code>, <code class="ic">&lt;canvas&gt;</code> + inline SVG, dozens of JavaScript APIs (Web Storage, Geolocation, Workers, History, Drag &amp; Drop…), and removal of presentational tags (<code class="ic">&lt;font&gt;</code>, <code class="ic">&lt;center&gt;</code>, <code class="ic">&lt;big&gt;</code>, <code class="ic">&lt;frame&gt;</code>) in favour of CSS.</span></div>
+        <div class="kv"><span class="k">Doctype</span><span class="v">Every HTML5 document starts with a single, case-insensitive declaration: <code class="ic">&lt;!DOCTYPE html&gt;</code>. It is not a tag — it tells the browser to render in <strong>standards mode</strong> instead of quirks mode. There is no version number; the spec is always current.</span></div>
+        <div class="kv"><span class="k">Syntax rules</span><span class="v">Tags and attribute names are case-insensitive (<strong>lowercase is the convention</strong>); attribute values should be quoted; boolean attributes may omit their value (<code class="ic">required</code> ≡ <code class="ic">required="required"</code>); void elements (<code class="ic">br, img, hr, input, meta, link, source, track, wbr, area, base, col, embed</code>) have no closing tag.</span></div>
+        <div class="kv"><span class="k">MIME type</span><span class="v">HTML is served as <code class="ic">text/html</code>. The XHTML/XML syntax (served as <code class="ic">application/xhtml+xml</code>) is optional and rarely used. Don't send an XML declaration or self-close HTML void elements in normal documents.</span></div>
+        <div class="kv"><span class="k">Progressive enhancement</span><span class="v">HTML is forgiving — browsers never show an error. Unknown elements are dropped or treated as generic containers. This is why "works everywhere" is the baseline: build the HTML first, enhance with CSS and JS.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 STRUCTURE ===================== -->
+  <section class="panel" id="structure">
+    <header class="panel-head">
+      <h2>02 · Document Structure<sup>(12)</sup></h2>
+      <p class="sub">The anatomy of a page: doctype, html, head and body.</p>
+    </header>
+    <div class="block">
+      <h3>Page anatomy</h3>
+      <pre class="ascii">html
+├─ head                       (not rendered — metadata for the browser)
+│  ├─ meta charset
+│  ├─ meta viewport
+│  ├─ title
+│  ├─ meta description
+│  └─ link (css, favicon, canonical, og:…)
+└─ body                       (everything visible)
+   ├─ header / nav
+   ├─ main
+   │  ├─ h1 + p + section…
+   └─ footer</pre>
+
+      <h3>Minimal valid document</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span>index.html</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, HTML5&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+
+      <h3>Essential head elements</h3>
+      <div class="dl">
+        <div class="kv"><span class="k">&lt;html lang="en"&gt;</span><span class="v">Root element. The <code class="ic">lang</code> attribute is required for accessibility (screen-reader pronunciation) and SEO.</span></div>
+        <div class="kv"><span class="k">&lt;meta charset="UTF-8"&gt;</span><span class="v">Must appear within the first 1024 bytes. Prevents mojibake and enables emoji/Unicode.</span></div>
+        <div class="kv"><span class="k">&lt;meta name="viewport"&gt;</span><span class="v"><code class="ic">content="width=device-width, initial-scale=1"</code> — makes responsive design work on phones. One of the few <em>optional but essential</em> metas.</span></div>
+        <div class="kv"><span class="k">&lt;title&gt;</span><span class="v">Required. Appears in the tab, bookmarks and search results. Keep unique per page, ≈50–60 characters.</span></div>
+        <div class="kv"><span class="k">&lt;meta name="description"&gt;</span><span class="v">The snippet shown under a search result. One or two sentences, unique per page.</span></div>
+        <div class="kv"><span class="k">Open Graph &amp; Twitter</span><span class="v"><code class="ic">&lt;meta property="og:title|description|type|url|image"&gt;</code> and <code class="ic">&lt;meta name="twitter:card" content="summary_large_image"&gt;</code> control link previews on social apps.</span></div>
+        <div class="kv"><span class="k">&lt;link rel="canonical"&gt;</span><span class="v">Points to the preferred URL of the page to consolidate duplicate content in search engines.</span></div>
+        <div class="kv"><span class="k">&lt;link rel="icon"&gt;</span><span class="v">Favicon. Use <code class="ic">.ico</code> or an inline SVG data-URI; add <code class="ic">apple-touch-icon</code> for iOS home screens.</span></div>
+        <div class="kv"><span class="k">&lt;link rel="preload" / preconnect / dns-prefetch&gt;</span><span class="v">Performance hints: preload critical fonts/hero images, preconnect to origins you'll fetch from, dns-prefetch for the rest.</span></div>
+        <div class="kv"><span class="k">&lt;script&gt; loading strategy</span><span class="v">Inline scripts block parsing. Use <code class="ic">defer</code> for classic scripts, <code class="ic">async</code> for independent scripts, <code class="ic">type="module"</code> for ES modules (deferred by default), and place scripts just before <code class="ic">&lt;/body&gt;</code> only if you must.</span></div>
+        <div class="kv"><span class="k">&lt;meta name="theme-color"&gt;</span><span class="v">Colours the browser chrome (mobile address bar) to match your design. Pair with CSS <code class="ic">color-scheme</code> for dark mode.</span></div>
+        <div class="kv"><span class="k">Comments</span><span class="v"><code class="ic">&lt;!-- visible only in source --&gt;</code>. Never put secrets in comments — they ship to every visitor.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 TEXT ===================== -->
+  <section class="panel" id="text">
+    <header class="panel-head">
+      <h2>03 · Text, Headings &amp; Content<sup>(28)</sup></h2>
+      <p class="sub">The building blocks of every page: headings, paragraphs, phrasing and inline markup.</p>
+    </header>
+    <div class="block">
+      <h3>Headings</h3>
+      <div class="dl">
+        <div class="kv"><span class="k">&lt;h1&gt; – &lt;h6&gt;</span><span class="v">Six levels of section headings. Use <strong>one <code class="ic">&lt;h1&gt;</code> per page</strong> (usually the page title), then descend in order without skipping levels. Screen-reader users navigate by heading structure.</span></div>
+      </div>
+
+      <h3>Blocks</h3>
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">&lt;p&gt;</span><span class="v">Paragraph of text. Collapses whitespace.</span></div>
+          <div class="kv"><span class="k">&lt;br&gt;</span><span class="v">Line break — for addresses/poems, never for layout.</span></div>
+          <div class="kv"><span class="k">&lt;hr&gt;</span><span class="v">Thematic break between sections (renders as a line).</span></div>
+          <div class="kv"><span class="k">&lt;pre&gt;</span><span class="v">Preformatted text: whitespace preserved, monospace. Use for code.</span></div>
+          <div class="kv"><span class="k">&lt;blockquote&gt;</span><span class="v">Long quotation. Add <code class="ic">cite</code> attribute with the source URL.</span></div>
+          <div class="kv"><span class="k">&lt;figure&gt; + &lt;figcaption&gt;</span><span class="v">Self-contained content (image, code, quote, diagram) with an optional caption. A single unit for styling and repositioning.</span></div>
+          <div class="kv"><span class="k">&lt;details&gt; + &lt;summary&gt;</span><span class="v">Native disclosure widget. Add <code class="ic">open</code> to start expanded. No JS needed for the toggle.</span></div>
+          <div class="kv"><span class="k">&lt;dialog&gt;</span><span class="v">Native modal/non-modal. Open with <code class="ic">.show()</code> or <code class="ic">.showModal()</code>, close with <code class="ic">.close()</code> or <code class="ic">form method="dialog"</code>. Baseline since 2022.</span></div>
+          <div class="kv"><span class="k">&lt;search&gt;</span><span class="v">Landmark container for a site search form (new 2023). Acts like a <code class="ic">role="search"</code> region.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">&lt;strong&gt; vs &lt;b&gt;</span><span class="v"><code class="ic">strong</code> = importance; <code class="ic">b</code> = attention without importance (keywords). Both bold by default.</span></div>
+          <div class="kv"><span class="k">&lt;em&gt; vs &lt;i&gt;</span><span class="v"><code class="ic">em</code> = stress emphasis; <code class="ic">i</code> = alternate voice (terms, names, thoughts). Both italic by default.</span></div>
+          <div class="kv"><span class="k">&lt;small&gt;</span><span class="v">Fine print / side comments. Renders smaller.</span></div>
+          <div class="kv"><span class="k">&lt;mark&gt;</span><span class="v">Highlighted text — e.g. search matches. Yellow by default.</span></div>
+          <div class="kv"><span class="k">&lt;del&gt; / &lt;ins&gt;</span><span class="v">Removed / inserted content. Optional <code class="ic">datetime</code> + <code class="ic">cite</code>.</span></div>
+          <div class="kv"><span class="k">&lt;sub&gt; / &lt;sup&gt;</span><span class="v">Subscript / superscript (H₂O, 10<sup>3</sup>).</span></div>
+          <div class="kv"><span class="k">&lt;code&gt; &lt;kbd&gt; &lt;samp&gt; &lt;var&gt;</span><span class="v">Code, keyboard input, sample output, variable names. Wrap <code class="ic">code</code> in <code class="ic">pre</code> for multi-line.</span></div>
+          <div class="kv"><span class="k">&lt;abbr&gt; &lt;dfn&gt;</span><span class="v">Abbreviation (<code class="ic">title</code> = expansion) and defining instance of a term.</span></div>
+          <div class="kv"><span class="k">&lt;q&gt; &lt;cite&gt;</span><span class="v">Inline quotation (browser adds quotes) and title of a cited work.</span></div>
+          <div class="kv"><span class="k">&lt;time&gt; &lt;data&gt;</span><span class="v">Machine-readable date/time and generic value. <code class="ic">&lt;time datetime="2026-08-03"&gt;</code>.</span></div>
+          <div class="kv"><span class="k">&lt;ruby&gt; &lt;rt&gt; &lt;rp&gt;</span><span class="v">Ruby annotations for CJK pronunciation.</span></div>
+          <div class="kv"><span class="k">&lt;bdi&gt; &lt;bdo&gt; &lt;wbr&gt;</span><span class="v">Bidirectional-isolated text, explicit text direction, and a safe word-break point.</span></div>
+          <div class="kv"><span class="k">&lt;span&gt; &lt;div&gt;</span><span class="v">Generic containers with no semantics. <code class="ic">span</code> inline, <code class="ic">div</code> block. Reach for them <em>last</em>.</span></div>
+          <div class="kv"><span class="k">&lt;s&gt; &lt;u&gt;</span><span class="v"><code class="ic">s</code> = no-longer-accurate content; <code class="ic">u</code> = unarticulated annotation (typos, proper-noun markup).</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 LISTS ===================== -->
+  <section class="panel" id="lists">
+    <header class="panel-head">
+      <h2>04 · Lists<sup>(4)</sup></h2>
+      <p class="sub">Ordered, unordered, description and the rarely-seen menu.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">&lt;ul&gt; &lt;li&gt;</span><span class="v">Unordered list — bullet points. Children should be <code class="ic">li</code> only (nest whole lists inside <code class="ic">li</code>, never directly in <code class="ic">ul</code>).</span></div>
+        <div class="kv"><span class="k">&lt;ol&gt; &lt;li&gt;</span><span class="v">Ordered list — steps/rankings. Attributes: <code class="ic">start="5"</code>, <code class="ic">reversed</code>, <code class="ic">type="1|a|A|i|I"</code>. Per-item <code class="ic">value</code> overrides the counter.</span></div>
+        <div class="kv"><span class="k">&lt;dl&gt; &lt;dt&gt; &lt;dd&gt;</span><span class="v">Description list: term(s) + description(s). Ideal for glossaries, metadata, FAQs.</span></div>
+        <div class="kv"><span class="k">&lt;menu&gt;</span><span class="v">Semantically a toolbar of commands (the spec redefined it away from plain lists). Rarely used; a <code class="ic">ul</code> is usually correct.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>list example</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-html">&lt;ol start="3" reversed&gt;
+  &lt;li&gt;Three&lt;/li&gt;
+  &lt;li&gt;Two&lt;/li&gt;
+  &lt;li&gt;One&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;HTTP&lt;/dt&gt;
+  &lt;dd&gt;The protocol of the web.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 LINKS ===================== -->
+  <section class="panel" id="links">
+    <header class="panel-head">
+      <h2>05 · Links<sup>(9)</sup></h2>
+      <p class="sub">The <code>&lt;a&gt;</code> element and the grammar of URLs.</p>
+    </header>
+    <div class="block">
+      <h3>Attributes</h3>
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">href</span><span class="v">The destination. Absolute (<code class="ic">https://…</code>), relative (<code class="ic">about.html</code>, <code class="ic">../img/x.png</code>), fragment (<code class="ic">#section</code>), or protocol (<code class="ic">mailto:</code>, <code class="ic">tel:</code>).</span></div>
+          <div class="kv"><span class="k">target</span><span class="v"><code class="ic">_self</code> (default), <code class="ic">_blank</code> (new tab — always pair with <code class="ic">rel="noopener"</code>), <code class="ic">_parent</code>, <code class="ic">_top</code>, or a named iframe.</span></div>
+          <div class="kv"><span class="k">rel</span><span class="v">Relationship: <code class="ic">noopener</code>, <code class="ic">noreferrer</code>, <code class="ic">nofollow</code>, <code class="ic">external</code>, <code class="ic">bookmark</code>, <code class="ic">license</code>, <code class="ic">author</code>, <code class="ic">prev/next</code>…</span></div>
+          <div class="kv"><span class="k">download</span><span class="v">Download the target instead of navigating; optional filename (<code class="ic">download="name.txt"</code>). Same-origin only.</span></div>
+          <div class="kv"><span class="k">ping</span><span class="v">Space-separated URLs pinged with a POST when the link is clicked (analytics).</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">hreflang / type</span><span class="v">Hint the destination language and MIME type.</span></div>
+          <div class="kv"><span class="k">referrerpolicy</span><span class="v">What the referrer header may contain: <code class="ic">no-referrer</code>, <code class="ic">origin</code>, <code class="ic">strict-origin-when-cross-origin</code> (default).</span></div>
+          <div class="kv"><span class="k">URL types</span><span class="v"><code class="ic">https://</code> absolute · <code class="ic">/path</code> site-root-relative · <code class="ic">page#id</code> fragment · <code class="ic">mailto:a@b.c</code> email · <code class="ic">tel:+91…</code> phone. Avoid <code class="ic">//</code> protocol-relative URLs.</span></div>
+          <div class="kv"><span class="k">Link text</span><span class="v">Make it descriptive and out of context: "the CSS spec" not "click here". Screen readers can list every link on the page.</span></div>
+          <div class="kv"><span class="k">Same-page anchors</span><span class="v"><code class="ic">&lt;a href="#id"&gt;</code> scrolls to any element with that <code class="ic">id</code>. Use <code class="ic">id</code>, not the obsolete <code class="ic">name</code> attribute.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 MEDIA ===================== -->
+  <section class="panel" id="media">
+    <header class="panel-head">
+      <h2>06 · Images, Audio, Video &amp; Embedded Content<sup>(12)</sup></h2>
+      <p class="sub">Responsive images, native media and third-party embeds.</p>
+    </header>
+    <div class="block">
+      <h3>&lt;img&gt; — key attributes</h3>
+      <div class="dl">
+        <div class="kv"><span class="k">src + alt</span><span class="v"><code class="ic">src</code> is required; <code class="ic">alt</code> is required in spirit — describe the image's <em>purpose</em>, use <code class="ic">alt=""</code> for decorative images, never omit the attribute. Broken images then degrade to text.</span></div>
+        <div class="kv"><span class="k">width + height</span><span class="v">Always set (in pixels). Reserves layout space and prevents <strong>CLS</strong> (layout shift). <code class="ic">loading="lazy"</code> only works reliably when dimensions are known.</span></div>
+        <div class="kv"><span class="k">srcset + sizes</span><span class="v">Responsive images: <code class="ic">srcset="small.jpg 480w, big.jpg 1200w"</code> with <code class="ic">sizes="(max-width: 600px) 100vw, 50vw"</code> — the browser picks the best candidate. Or use density descriptors: <code class="ic">img@2x.jpg 2x</code>.</span></div>
+        <div class="kv"><span class="k">loading / decoding / fetchpriority</span><span class="v"><code class="ic">loading="lazy"</code> defers off-screen images; <code class="ic">decoding="async"</code> doesn't block rendering; <code class="ic">fetchpriority="high"</code> boosts the LCP image (2023).</span></div>
+        <div class="kv"><span class="k">crossorigin / referrerpolicy</span><span class="v">CORS mode for images (needed to read pixels on canvas) and referrer control.</span></div>
+      </div>
+
+      <h3>&lt;picture&gt; — art direction &amp; formats</h3>
+      <div class="dl">
+        <div class="kv"><span class="k">How it works</span><span class="v">The browser picks the first <code class="ic">source</code> whose <code class="ic">media</code> query matches and whose <code class="ic">type</code>/<code class="ic">srcset</code> it supports, else falls back to <code class="ic">img</code>. Use for: WebP/AVIF fallbacks, cropping for narrow screens, high-DPI variants. The <code class="ic">img</code> child is mandatory.</span></div>
+      </div>
+
+      <h3>Video &amp; audio</h3>
+      <div class="dl">
+        <div class="kv"><span class="k">&lt;video&gt;</span><span class="v">Attributes: <code class="ic">controls</code>, <code class="ic">muted</code>, <code class="ic">loop</code>, <code class="ic">poster</code>, <code class="ic">preload="none|metadata|auto"</code>, <code class="ic">playsinline</code> (required for iOS inline playback), <code class="ic">width/height</code>. <code class="ic">autoplay</code> only works muted in most browsers. Provide fallback text inside.</span></div>
+        <div class="kv"><span class="k">&lt;audio&gt;</span><span class="v">Same model without picture: <code class="ic">src</code> or child <code class="ic">source</code> elements with <code class="ic">type="audio/mpeg"</code> etc.</span></div>
+        <div class="kv"><span class="k">&lt;track&gt;</span><span class="v">Captions/subtitles (<code class="ic">kind="captions|subtitles|descriptions|chapters|metadata"</code>), as WebVTT <code class="ic">.vtt</code> files. Captions are an accessibility requirement, not a nice-to-have.</span></div>
+      </div>
+
+      <h3>Embedded content</h3>
+      <div class="dl">
+        <div class="kv"><span class="k">&lt;iframe&gt;</span><span class="v">Embed another document. Always set <code class="ic">title</code> (a11y), <code class="ic">width/height</code>, and constrain with CSS. <code class="ic">sandbox</code> restricts capabilities; <code class="ic">allow="fullscreen; autoplay; clipboard-write"</code> grants specific features; <code class="ic">loading="lazy"</code> works here too; <code class="ic">srcdoc</code> injects inline HTML.</span></div>
+        <div class="kv"><span class="k">&lt;object&gt; / &lt;embed&gt;</span><span class="v">Legacy plugin embedding (PDFs, Flash). Prefer native elements or iframes; <code class="ic">object</code> accepts fallback content.</span></div>
+        <div class="kv"><span class="k">SVG &amp; &lt;canvas&gt;</span><span class="v">SVG can be inlined directly in HTML (styled by CSS, accessible) — see the Graphics section.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 TABLES ===================== -->
+  <section class="panel" id="tables">
+    <header class="panel-head">
+      <h2>07 · Tables<sup>(10)</sup></h2>
+      <p class="sub">Tabular data only — never page layout.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Structure</span><span class="v"><code class="ic">table &gt; caption + thead &gt; tr &gt; th/td</code>, optional <code class="ic">tbody</code> (implied) and <code class="ic">tfoot</code>. <code class="ic">colgroup/col</code> applies styling to whole columns.</span></div>
+        <div class="kv"><span class="k">&lt;th&gt; scope</span><span class="v"><code class="ic">scope="col|row|colgroup|rowgroup"</code> tells screen readers which cells a header describes. Essential for accessible data tables.</span></div>
+        <div class="kv"><span class="k">spanning</span><span class="v"><code class="ic">colspan="2"</code> / <code class="ic">rowspan="2"</code> merge cells. Use sparingly — merged tables are harder to read with assistive tech.</span></div>
+        <div class="kv"><span class="k">&lt;caption&gt;</span><span class="v">The table's title, always visible to screen readers. Alternative to an <code class="ic">aria-label</code>.</span></div>
+        <div class="kv"><span class="k">Responsive tables</span><span class="v">Tables don't shrink well. Wrap in a scroll container (<code class="ic">overflow-x: auto</code>) or switch to cards via <code class="ic">display: grid</code> on small screens. Don't use tables for layout — CSS grid exists.</span></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Tag</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;table&gt;</code></td><td>Container for tabular data</td></tr>
+            <tr><td><code>&lt;caption&gt;</code></td><td>Title / description of the table</td></tr>
+            <tr><td><code>&lt;thead&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;tfoot&gt;</code></td><td>Header / body / footer row groups</td></tr>
+            <tr><td><code>&lt;tr&gt;</code></td><td>Table row</td></tr>
+            <tr><td><code>&lt;th&gt;</code></td><td>Header cell — use <code>scope</code></td></tr>
+            <tr><td><code>&lt;td&gt;</code></td><td>Data cell</td></tr>
+            <tr><td><code>&lt;colgroup&gt;</code> <code>&lt;col&gt;</code></td><td>Column group / column styling</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 FORMS ===================== -->
+  <section class="panel" id="forms">
+    <header class="panel-head">
+      <h2>08 · Forms &amp; User Input<sup>(22)</sup></h2>
+      <p class="sub">Every input type, key attributes, validation and a live demo.</p>
+    </header>
+    <div class="block">
+      <h3>All 22 input types</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Type</th><th>Purpose</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><code>text</code></td><td>Single line of text</td><td>Default</td></tr>
+            <tr><td><code>password</code></td><td>Masked input</td><td>Never log; add "show" toggle</td></tr>
+            <tr><td><code>search</code></td><td>Search box</td><td>Clears with ✕; <code>results</code>/<code>incremental</code> legacy</td></tr>
+            <tr><td><code>email</code></td><td>Email address</td><td>Browser validates format</td></tr>
+            <tr><td><code>url</code></td><td>Absolute URL</td><td>Requires scheme</td></tr>
+            <tr><td><code>tel</code></td><td>Phone number</td><td>No auto-validation (too many formats); sets mobile keypad</td></tr>
+            <tr><td><code>number</code></td><td>Numeric value</td><td>Use <code>min/max/step</code></td></tr>
+            <tr><td><code>range</code></td><td>Slider</td><td>Needs a visible value via <code>&lt;output&gt;</code></td></tr>
+            <tr><td><code>date</code></td><td>Calendar date</td><td>Native picker</td></tr>
+            <tr><td><code>datetime-local</code></td><td>Date + time, no zone</td><td>—</td></tr>
+            <tr><td><code>time</code></td><td>Time of day</td><td>—</td></tr>
+            <tr><td><code>month</code> / <code>week</code></td><td>Month / ISO week</td><td>—</td></tr>
+            <tr><td><code>checkbox</code></td><td>On/off toggle</td><td><code>checked</code> default state</td></tr>
+            <tr><td><code>radio</code></td><td>One of a group</td><td>Same <code>name</code> = group; one <code>value</code> each</td></tr>
+            <tr><td><code>file</code></td><td>File upload</td><td><code>accept</code> filters; <code>multiple</code>; needs <code>enctype="multipart/form-data"</code></td></tr>
+            <tr><td><code>color</code></td><td>Colour picker</td><td>Value <code>#rrggbb</code></td></tr>
+            <tr><td><code>hidden</code></td><td>Invisible value</td><td>Still submitted</td></tr>
+            <tr><td><code>image</code></td><td>Graphical submit button</td><td>Submits x/y coordinates</td></tr>
+            <tr><td><code>submit</code></td><td>Submit button</td><td><code>formaction/formmethod/formtarget</code> per button</td></tr>
+            <tr><td><code>reset</code></td><td>Reset form</td><td>Often an anti-pattern</td></tr>
+            <tr><td><code>button</code></td><td>Plain button</td><td>Needs JS to do anything</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Key attributes</h3>
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">name</span><span class="v">The key sent to the server. A control without <code class="ic">name</code> is not submitted.</span></div>
+          <div class="kv"><span class="k">required / readonly / disabled</span><span class="v"><code class="ic">required</code> blocks submit &amp; triggers <code class="ic">:invalid</code>; <code class="ic">readonly</code> keeps values submittable; <code class="ic">disabled</code> excludes from submission.</span></div>
+          <div class="kv"><span class="k">pattern</span><span class="v">Regex the value must match (<code class="ic">pattern="[A-Za-z]{3}"</code>). Show the expected format in the UI too.</span></div>
+          <div class="kv"><span class="k">min / max / step</span><span class="v">Numeric bounds and granularity. Works with number/date/range.</span></div>
+          <div class="kv"><span class="k">maxlength / minlength</span><span class="v">Text length limits. Server must enforce too.</span></div>
+          <div class="kv"><span class="k">autocomplete</span><span class="v">Semantic autofill hints: <code class="ic">on/off/name/email/tel/one-time-code</code>… Huge for usability.</span></div>
+          <div class="kv"><span class="k">autofocus</span><span class="v">Focus on load. One per page, use sparingly.</span></div>
+          <div class="kv"><span class="k">multiple / accept / list</span><span class="v"><code class="ic">multiple</code> for files &amp; emails; <code class="ic">accept="image/*"</code>; <code class="ic">list="id"</code> connects a <code class="ic">&lt;datalist&gt;</code>.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">inputmode</span><span class="v">Mobile keypad hint: <code class="ic">text, tel, email, url, numeric, decimal, search</code>. Don't rely on it for validation.</span></div>
+          <div class="kv"><span class="k">enterkeyhint</span><span class="v">Enter-key label on mobile: <code class="ic">go, done, next, search, send</code>…</span></div>
+          <div class="kv"><span class="k">form attributes</span><span class="v"><code class="ic">form="id"</code> associates a control with a form it isn't nested in; <code class="ic">formaction, formmethod, formenctype, formtarget, formnovalidate</code> override the form's own.</span></div>
+          <div class="kv"><span class="k">&lt;form&gt; itself</span><span class="v"><code class="ic">action</code> (URL), <code class="ic">method="get|post"</code>, <code class="ic">enctype="application/x-www-form-urlencoded | multipart/form-data | text/plain"</code>, <code class="ic">novalidate</code>, <code class="ic">target</code>.</span></div>
+          <div class="kv"><span class="k">Validation APIs</span><span class="v">CSS pseudo-classes <code class="ic">:valid / :invalid / :user-invalid</code>; JS <code class="ic">checkValidity()</code>, <code class="ic">reportValidity()</code>, <code class="ic">setCustomValidity()</code>, <code class="ic">willValidate</code>. Always validate on the server as well.</span></div>
+          <div class="kv"><span class="k">&lt;label&gt;</span><span class="v">Every control needs one — wrap the control or use <code class="ic">for="id"</code>. Clicking the label focuses the control. Never use <code class="ic">placeholder</code> as the only label.</span></div>
+          <div class="kv"><span class="k">&lt;fieldset&gt; + &lt;legend&gt;</span><span class="v">Groups related controls with a visible legend; <code class="ic">disabled</code> on the fieldset disables the whole group. <code class="ic">&lt;optgroup&gt;</code> does the same inside <code class="ic">select</code>.</span></div>
+        </div>
+      </div>
+
+      <h3>Live demo — range, output &amp; progress</h3>
+      <div class="fdemo">
+        <div class="row">
+          <label for="vol">Volume</label>
+          <input type="range" id="vol" min="0" max="100" value="42">
+          <output id="volOut" for="vol">42</output>
+        </div>
+        <div class="row">
+          <span class="mono-sm muted">progress element:</span>
+          <progress id="prog" max="100" value="42">42%</progress>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 SEMANTICS ===================== -->
+  <section class="panel" id="semantics">
+    <header class="panel-head">
+      <h2>09 · Semantic Layout<sup>(16)</sup></h2>
+      <p class="sub">Landmarks and content semantics — the heart of HTML5.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">&lt;header&gt;</span><span class="v">Introductory content for its parent section/page. Not a landmark on its own.</span></div>
+          <div class="kv"><span class="k">&lt;nav&gt;</span><span class="v">Major navigation block — becomes a <em>navigation landmark</em>.</span></div>
+          <div class="kv"><span class="k">&lt;main&gt;</span><span class="v">The unique main content. <strong>One per page</strong>; skip-link target. Becomes a <em>main landmark</em>.</span></div>
+          <div class="kv"><span class="k">&lt;article&gt;</span><span class="v">Self-contained composition: blog post, comment, product card. Should make sense standalone (RSS-able).</span></div>
+          <div class="kv"><span class="k">&lt;section&gt;</span><span class="v">Thematic grouping of content, normally with a heading. Don't use it just to wrap a div.</span></div>
+          <div class="kv"><span class="k">&lt;aside&gt;</span><span class="v">Content tangentially related: sidebars, callouts, ads.</span></div>
+          <div class="kv"><span class="k">&lt;footer&gt;</span><span class="v">Closing info for a section/page: author, copyright, related links.</span></div>
+          <div class="kv"><span class="k">&lt;address&gt;</span><span class="v">Contact information for the nearest <code class="ic">article</code>/<code class="ic">body</code>.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">&lt;hgroup&gt;</span><span class="v">Groups a heading with subheadings/taglines (re-added to the Living Standard in 2023).</span></div>
+          <div class="kv"><span class="k">&lt;figure&gt; &lt;figcaption&gt;</span><span class="v">Illustrations, code samples, diagrams + captions. Kept as one movable unit.</span></div>
+          <div class="kv"><span class="k">&lt;time&gt; &lt;mark&gt;</span><span class="v">Machine-readable datetimes; highlighted relevant text.</span></div>
+          <div class="kv"><span class="k">&lt;details&gt; &lt;summary&gt;</span><span class="v">Expandable disclosure; first child <code class="ic">summary</code> is the always-visible toggle.</span></div>
+          <div class="kv"><span class="k">&lt;dialog&gt;</span><span class="v">Modal/non-modal dialogue box; <code class="ic">::backdrop</code> styles the dim layer; focus is trapped by the browser.</span></div>
+          <div class="kv"><span class="k">&lt;search&gt;</span><span class="v">New 2023 landmark for site-search forms.</span></div>
+          <div class="kv"><span class="k">div / span</span><span class="v">No semantics. Use them only when no meaningful element fits — e.g. CSS hooks.</span></div>
+          <div class="kv"><span class="k">Rule of thumb</span><span class="v">Pick the element that <em>describes the meaning</em>, not the one that looks right. Semantics are free: they help SEO, screen readers, and future maintainers.</span></div>
+        </div>
+      </div>
+
+      <h3>Typical page skeleton</h3>
+      <div class="codeblock">
+        <div class="cb-head"><span>semantic layout</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-html">&lt;body&gt;
+  &lt;header&gt;…logo &amp; tagline…&lt;/header&gt;
+  &lt;nav&gt;…primary links…&lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;h1&gt;Page title&lt;/h1&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Post title&lt;/h2&gt;
+      &lt;p&gt;…&lt;/p&gt;
+      &lt;aside&gt;…related note…&lt;/aside&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;…legal, contact…&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 GRAPHICS ===================== -->
+  <section class="panel" id="graphics">
+    <header class="panel-head">
+      <h2>10 · SVG &amp; Canvas<sup>(4)</sup></h2>
+      <p class="sub">Vector vs bitmap — when to use which.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">SVG</span><span class="v">Vector graphics described by markup. Inline <code class="ic">&lt;svg&gt;</code> is DOM — CSS-stylable, scriptable, accessible, scalable to any size. Shapes: <code class="ic">rect, circle, ellipse, line, polyline, polygon, path, text</code>. Perfect for icons, logos, diagrams, charts.</span></div>
+        <div class="kv"><span class="k">&lt;canvas&gt;</span><span class="v">A bitmap drawing surface controlled entirely by JS via the 2D context (<code class="ic">getContext("2d")</code>): <code class="ic">fillRect, arc, quadraticCurveTo, gradients, images, text, transforms</code>. Pixels once drawn are gone — no DOM, no CSS styling of shapes. Best for games, image processing, dense data visualisation.</span></div>
+        <div class="kv"><span class="k">WebGL / WebGPU</span><span class="v">GPU-accelerated 3D/graphics on a canvas. Overkill for most pages; libraries (Three.js) on top.</span></div>
+        <div class="kv"><span class="k">Canvas accessibility</span><span class="v">Canvas content is invisible to screen readers — provide fallback content inside <code class="ic">&lt;canvas&gt;</code>, or <code class="ic">role="img"</code> + <code class="ic">aria-label</code>, or an SVG/HTML alternative.</span></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th></th><th>SVG</th><th>Canvas</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Model</strong></td><td>Retained (shapes persist)</td><td>Immediate (drawn once)</td></tr>
+            <tr><td><strong>Domains</strong></td><td>UI, icons, logos, static charts</td><td>Games, filters, dynamic plots</td></tr>
+            <tr><td><strong>CSS styling</strong></td><td>Yes</td><td>No</td></tr>
+            <tr><td><strong>Accessible</strong></td><td>Yes (with effort)</td><td>Only via fallback</td></tr>
+            <tr><td><strong>Scale</strong></td><td>Crisp at any size</td><td>Resolution-bound</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 APIS ===================== -->
+  <section class="panel" id="apis">
+    <header class="panel-head">
+      <h2>11 · Browser APIs<sup>(16)</sup></h2>
+      <p class="sub">The JavaScript APIs that make HTML5 powerful.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">DOM &amp; Selectors</span><span class="v"><code class="ic">document.querySelector, querySelectorAll, closest</code>; events, <code class="ic">classList</code>, <code class="ic">dataset</code>.</span></div>
+          <div class="kv"><span class="k">Web Storage</span><span class="v"><code class="ic">localStorage</code> (persists, ~5 MB) and <code class="ic">sessionStorage</code> (per-tab). Strings only — <code class="ic">JSON.stringify</code> first. Syncs across tabs via the <code class="ic">storage</code> event.</span></div>
+          <div class="kv"><span class="k">IndexedDB</span><span class="v">Async, object-store database for large structured data. Use a wrapper library.</span></div>
+          <div class="kv"><span class="k">Fetch API</span><span class="v">Modern HTTP: <code class="ic">fetch(url, {method, headers, body})</code> → Promise&lt;Response&gt;. Supports <code class="ic">AbortController</code> and CORS. XHR is legacy.</span></div>
+          <div class="kv"><span class="k">Web Workers</span><span class="v">Background threads for CPU-heavy work. No DOM access; message via <code class="ic">postMessage</code>.</span></div>
+          <div class="kv"><span class="k">Service Workers &amp; PWA</span><span class="v">Proxy/offline layer: cache-first strategies, push notifications, background sync. Requires HTTPS. The <code class="ic">Cache</code> API stores responses.</span></div>
+          <div class="kv"><span class="k">History API</span><span class="v"><code class="ic">pushState / replaceState / popstate</code> — SPA routing without reloads.</span></div>
+          <div class="kv"><span class="k">Geolocation</span><span class="v"><code class="ic">navigator.geolocation.getCurrentPosition / watchPosition</code>. HTTPS + user permission required.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">WebSocket</span><span class="v">Full-duplex persistent connection: <code class="ic">new WebSocket("wss://…")</code> with <code class="ic">send / onmessage</code>.</span></div>
+          <div class="kv"><span class="k">Drag &amp; Drop</span><span class="v"><code class="ic">draggable="true"</code> + <code class="ic">dragstart, dragover, drop</code> events and <code class="ic">DataTransfer</code>.</span></div>
+          <div class="kv"><span class="k">File API</span><span class="v"><code class="ic">&lt;input type="file"&gt;</code> + <code class="ic">FileReader</code> (<code class="ic">readAsText, readAsDataURL, readAsArrayBuffer</code>), drag-and-drop files, <code class="ic">Blob</code> + <code class="ic">URL.createObjectURL</code>.</span></div>
+          <div class="kv"><span class="k">Clipboard API</span><span class="v"><code class="ic">navigator.clipboard.writeText / readText</code>. Secure context + permission prompt.</span></div>
+          <div class="kv"><span class="k">Notification API</span><span class="v">System notifications after <code class="ic">Notification.requestPermission()</code>. HTTPS only.</span></div>
+          <div class="kv"><span class="k">Fullscreen API</span><span class="v"><code class="ic">element.requestFullscreen()</code>, <code class="ic">document.exitFullscreen()</code>.</span></div>
+          <div class="kv"><span class="k">Web Components</span><span class="v"><code class="ic">customElements.define</code>, Shadow DOM (<code class="ic">attachShadow</code>), <code class="ic">&lt;template&gt;</code> + <code class="ic">&lt;slot&gt;</code>. Encapsulated, reusable elements.</span></div>
+          <div class="kv"><span class="k">More</span><span class="v">Pointer Events (unified mouse/touch/pen), IntersectionObserver &amp; ResizeObserver, Page Visibility, Beacon (<code class="ic">sendBeacon</code>), WebRTC, Speech Synthesis, Web Animations.</span></div>
+        </div>
+      </div>
+      <div class="note"><span class="nt">Heads up</span><p>Most powerful APIs (<code class="ic">serviceWorker</code>, <code class="ic">geolocation</code>, <code class="ic">clipboard</code>, <code class="ic">notifications</code>…) require a <strong>secure context (HTTPS)</strong> — localhost counts. Always feature-detect before using: <code class="ic">if ("geolocation" in navigator) {…}</code>.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 GLOBAL ATTRIBUTES ===================== -->
+  <section class="panel" id="attributes">
+    <header class="panel-head">
+      <h2>12 · Global Attributes<sup>(20+)</sup></h2>
+      <p class="sub">Attributes every element can carry.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">id / class</span><span class="v"><code class="ic">id</code> — unique page-wide identifier (CSS/JS/anchor targets). <code class="ic">class</code> — reusable styling hook.</span></div>
+          <div class="kv"><span class="k">style</span><span class="v">Inline CSS. Fine for dynamic JS values; prefer classes for everything else.</span></div>
+          <div class="kv"><span class="k">lang / dir</span><span class="v">Language and text direction (<code class="ic">ltr/rtl/auto</code>). Inherits from <code class="ic">&lt;html&gt;</code>.</span></div>
+          <div class="kv"><span class="k">title</span><span class="v">Tooltip text. Not keyboard-accessible — never rely on it for critical info.</span></div>
+          <div class="kv"><span class="k">tabindex</span><span class="v"><code class="ic">0</code> = focusable in order; <code class="ic">-1</code> = programmatically focusable only; positive values disrupt tab order — avoid.</span></div>
+          <div class="kv"><span class="k">hidden</span><span class="v">Hides the element. New <code class="ic">hidden="until-found"</code> hides but makes it searchable/findable in-page (Chromium; check support).</span></div>
+          <div class="kv"><span class="k">contenteditable / spellcheck</span><span class="v">Make text editable in place; control spell-checking.</span></div>
+          <div class="kv"><span class="k">draggable</span><span class="v"><code class="ic">true/false</code> — works with the Drag &amp; Drop API.</span></div>
+          <div class="kv"><span class="k">inert</span><span class="v">Makes a subtree unclickable, unfocusable and invisible to assistive tech — perfect for modal backdrops (baseline 2023).</span></div>
+          <div class="kv"><span class="k">popover</span><span class="v">Opts an element into the Popover API — a top-layer, dismissible overlay, no JS required (baseline 2023).</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">data-*</span><span class="v">Custom data attributes: <code class="ic">data-id="42"</code> read via <code class="ic">element.dataset.id</code>. The sanctioned way to store app state in markup.</span></div>
+          <div class="kv"><span class="k">slot</span><span class="v">Assigns an element to a named slot inside a shadow root.</span></div>
+          <div class="kv"><span class="k">translate</span><span class="v"><code class="ic">translate="no"</code> stops machine translation of content.</span></div>
+          <div class="kv"><span class="k">autocapitalize / autocomplete / inputmode / enterkeyhint</span><span class="v">Mobile-input hints (see Forms).</span></div>
+          <div class="kv"><span class="k">accesskey / nonce / part</span><span class="v">Keyboard shortcut, CSP nonce for inline scripts, and shadow-DOM style hooks (<code class="ic">::part()</code>).</span></div>
+          <div class="kv"><span class="k">role / aria-*</span><span class="v">ARIA overrides for accessibility — use only when native semantics fall short (see next section).</span></div>
+          <div class="kv"><span class="k">Event-handler attrs</span><span class="v"><code class="ic">onclick</code> etc. — work, but inline handlers are an anti-pattern; use <code class="ic">addEventListener</code>.</span></div>
+          <div class="kv"><span class="k">itemscope / itemprop</span><span class="v">Microdata for search-engine rich results (or use JSON-LD instead).</span></div>
+          <div class="kv"><span class="k">is</span><span class="v">Customized built-in elements (<code class="ic">&lt;button is="my-button"&gt;</code>) — not supported by all browsers.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 13 A11Y ===================== -->
+  <section class="panel" id="a11y">
+    <header class="panel-head">
+      <h2>13 · Accessibility<sup>(9)</sup></h2>
+      <p class="sub">Nine rules that cover most of WCAG for everyday pages.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">1 · Semantics first</span><span class="v">Use native elements — buttons as buttons, links as links. You get keyboard support, focus and screen-reader announcements for free.</span></div>
+        <div class="kv"><span class="k">2 · One h1, sane outline</span><span class="v">A single <code class="ic">&lt;h1&gt;</code>, heading levels that don't skip. Screen readers and browser extensions navigate by headings.</span></div>
+        <div class="kv"><span class="k">3 · Language &amp; alt text</span><span class="v"><code class="ic">lang</code> on <code class="ic">&lt;html&gt;</code>, meaningful <code class="ic">alt</code> on every meaningful image, <code class="ic">alt=""</code> on decorative ones.</span></div>
+        <div class="kv"><span class="k">4 · Label every control</span><span class="v">Every input, select, textarea, and dialog needs a <code class="ic">&lt;label&gt;</code> (or <code class="ic">aria-label</code>/<code class="ic">aria-labelledby</code>).</span></div>
+        <div class="kv"><span class="k">5 · ARIA as a last resort</span><span class="v"><code class="ic">role</code>, <code class="ic">aria-label</code>, <code class="ic">aria-expanded</code>, <code class="ic">aria-controls</code>, <code class="ic">aria-live</code>, <code class="ic">aria-hidden="true"</code> (decorative), <code class="ic">aria-describedby</code>. Native wins: <code class="ic">&lt;nav&gt;</code> beats <code class="ic">role="navigation"</code>. The first rule of ARIA: don't use ARIA.</span></div>
+        <div class="kv"><span class="k">6 · Keyboard everything</span><span class="v">All interactions reachable with Tab/Enter/Space/Esc. Visible <code class="ic">:focus-visible</code> styles. A skip-link (<code class="ic">&lt;a href="#main"&gt;</code>) for keyboard users.</span></div>
+        <div class="kv"><span class="k">7 · Contrast &amp; text</span><span class="v">≥ 4.5:1 for normal text (WCAG AA). Don't rely on colour alone to convey meaning. Relative font sizes (<code class="ic">rem/em</code>).</span></div>
+        <div class="kv"><span class="k">8 · Motion &amp; media</span><span class="v">Respect <code class="ic">prefers-reduced-motion</code>; captions on video; text transcripts for audio; don't auto-play sound.</span></div>
+        <div class="kv"><span class="k">9 · Test</span><span class="v">Run Lighthouse, use a screen reader (VoiceOver/NVDA) once, tab through every page, check with 200% zoom. Accessibility is a process, not a checklist.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 14 SEO & PRACTICE ===================== -->
+  <section class="panel" id="seo">
+    <header class="panel-head">
+      <h2>14 · Best Practices, SEO &amp; Security<sup>(10)</sup></h2>
+      <p class="sub">Write HTML that ranks, loads fast and survives attackers.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Valid + semantic markup</span><span class="v">Run the W3C validator. Semantic structure is the #1 cheap SEO win.</span></div>
+          <div class="kv"><span class="k">One h1, unique titles</span><span class="v">Descriptive <code class="ic">&lt;title&gt;</code> (50–60 chars) and meta description per page.</span></div>
+          <div class="kv"><span class="k">Open Graph &amp; canonical</span><span class="v">Social previews + canonical URLs kill duplicate-content confusion.</span></div>
+          <div class="kv"><span class="k">Mobile-first viewport</span><span class="v"><code class="ic">width=device-width, initial-scale=1</code> — non-negotiable.</span></div>
+          <div class="kv"><span class="k">Perf budget</span><span class="v">Lazy-load below-fold media, preload the LCP image, <code class="ic">defer</code> scripts, set width/height on media, serve modern formats (AVIF/WebP), self-host fonts or subset them.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Escape everything user-generated</span><span class="v">Never interpolate user input into HTML unescaped — <code class="ic">&amp;lt;</code> not <code class="ic">&lt;</code>. XSS is the most common web vulnerability. Escape on output, validate on input.</span></div>
+          <div class="kv"><span class="k">rel="noopener" on _blank</span><span class="v">Prevents reverse-tabnabbing and leaks via <code class="ic">window.opener</code>.</span></div>
+          <div class="kv"><span class="k">Content-Security-Policy</span><span class="v">Restrict script/style sources via a CSP header (or meta tag) to blunt XSS.</span></div>
+          <div class="kv"><span class="k">Sandbox iframes</span><span class="v">Embeds get <code class="ic">sandbox="allow-scripts allow-same-origin"</code> only as needed.</span></div>
+          <div class="kv"><span class="k">Don't store secrets in HTML</span><span class="v">API keys, tokens and personal data in markup are public. Comments too.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 15 ELEMENT GRAPH ===================== -->
+  <section class="panel" id="elementgraph">
+    <header class="panel-head">
+      <h2>15 · Element Graph<sup>interactive</sup></h2>
+      <p class="sub">Every HTML element as a cell, coloured by category — click one to jump to its reference row.</p>
+    </header>
+    <div class="block">
+      <div class="graph-box" id="elementGraph"></div>
+      <div class="legend" id="graphLegend"></div>
+      <p class="small muted" style="margin-top:14px">Inspired by GitHub's contribution graph. Cells are grouped by category; hover for the tag name.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 16 ELEMENT REFERENCE ===================== -->
+  <section class="panel" id="elements">
+    <header class="panel-head">
+      <h2>16 · Element Reference<sup>(133)</sup></h2>
+      <p class="sub">Every standard HTML element, grouped by category. Obsolete tags are struck through.</p>
+    </header>
+    <div class="block">
+      <div class="ref-tools">
+        <input type="search" id="elementFilter" placeholder="Filter elements… e.g. input, video, obsolete" aria-label="Filter elements">
+        <span class="count" id="elementCount"></span>
+      </div>
+      <div id="elementGroups"></div>
+
+      <hr class="sep">
+      <h3>Common character references</h3>
+      <div class="entities" id="entities"></div>
+      <p class="small muted" style="margin-top:12px">Tip: you can always use numeric references — <code class="ic">&amp;#60;</code> is <code class="ic">&lt;</code>, <code class="ic">&amp;#8203;</code> is a zero-width space.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="sitefoot">
+  <p>Complete HTML5 reference notes — foundations, elements, forms, APIs, accessibility &amp; more.</p>
+  <p>UI theme inspired by <a class="link" href="https://txt4nm4y.vercel.app/" target="_blank" rel="noopener noreferrer">txt4nm4y.vercel.app</a> · fonts: Geist &amp; Geist Mono · no frameworks, no tracking.</p>
+  <p>Built with HTML5 · CSS3 · Vanilla JS — © <span id="year">2026</span> · <a class="link" href="#top">back to top ↑</a></p>
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   HTML5 // notes — small amount of JS:
+   theme toggle, scroll progress, scrollspy, syntax highlight,
+   element graph + reference (generated from one data array)
+   ============================================================ */
+
+/* ---------- theme ---------- */
+(function theme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('h5-theme');
+  const sysDark = (window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false);
+  root.dataset.theme = stored || (sysDark ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('h5-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+  });
+})();
+
+/* ---------- scroll progress bar ---------- */
+(function progress() {
+  const bar = document.getElementById('progressBar');
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+})();
+
+/* ---------- scrollspy ---------- */
+(function scrollspy() {
+  const links = document.querySelectorAll('#navLinks a');
+  const panels = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  const set = (id) => links.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) set(en.target.id); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  panels.forEach(p => io.observe(p));
+})();
+
+/* ---------- syntax highlight for <code class="lang-html"> ---------- */
+(function highlight() {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function hl(code) {
+    const e = esc(code);
+    const token = /(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?[a-zA-Z][a-zA-Z0-9-]*)|(\/?&gt;)|("[^"]*")|([a-zA-Z-]+)(?==)/g;
+    return e.replace(token, (m, c, t, p, s, a) => {
+      if (c) return '<span class="cb-com">' + c + '</span>';
+      if (t) return '<span class="cb-tag">' + t + '</span>';
+      if (p) return '<span class="cb-pun">' + p + '</span>';
+      if (s) return '<span class="cb-str">' + s + '</span>';
+      if (a) return '<span class="cb-attr">' + a + '</span>';
+      return m;
+    });
+  }
+  document.querySelectorAll('code.lang-html').forEach(el => {
+    el.innerHTML = hl(el.textContent);
+  });
+})();
+
+/* ---------- element data (single source of truth) ---------- */
+const CATS = {
+  root:     'Root',       meta: 'Metadata',  section: 'Sectioning',
+  group:    'Grouping',   text: 'Text-level', edit: 'Edits',
+  media:    'Embedded',   table: 'Tables',    form: 'Forms',
+  interact: 'Interactive', script: 'Scripting', obsolete: 'Obsolete'
+};
+
+const ELEMENTS = [
+  /* root + metadata */
+  ['html','root','Root element; carries lang="…"'],
+  ['head','meta','Metadata container (not rendered)'],
+  ['title','meta','Required page title (tab / SEO)'],
+  ['base','meta','Base URL / default target for links'],
+  ['link','meta','Stylesheet, icon, canonical, preload…'],
+  ['meta','meta','Metadata: charset, viewport, description…'],
+  ['style','meta','Embedded CSS'],
+  /* sectioning */
+  ['body','section','Document body — everything visible'],
+  ['header','section','Introductory content for a section/page'],
+  ['nav','section','Major navigation (landmark)'],
+  ['main','section','Unique main content (landmark)'],
+  ['section','section','Thematic grouping, normally with a heading'],
+  ['article','section','Self-contained composition (post, card)'],
+  ['aside','section','Tangentially related content'],
+  ['footer','section','Closing info: author, copyright'],
+  ['h1','section','Top-level heading (one per page)'],
+  ['h2','section','Heading level 2'],
+  ['h3','section','Heading level 3'],
+  ['h4','section','Heading level 4'],
+  ['h5','section','Heading level 5'],
+  ['h6','section','Heading level 6'],
+  ['hgroup','section','Heading + subheadings group'],
+  ['search','section','Site-search landmark (2023)'],
+  /* grouping */
+  ['div','group','Generic block container (no semantics)'],
+  ['p','group','Paragraph'],
+  ['hr','group','Thematic break (renders as a line)'],
+  ['pre','group','Preformatted text — whitespace preserved'],
+  ['blockquote','group','Extended quotation'],
+  ['ol','group','Ordered list'],
+  ['ul','group','Unordered list'],
+  ['li','group','List item'],
+  ['dl','group','Description list'],
+  ['dt','group','Description term'],
+  ['dd','group','Description details'],
+  ['menu','group','Toolbar/command list (rarely used)'],
+  ['figure','group','Self-contained content unit'],
+  ['figcaption','group','Caption for a figure'],
+  /* text-level */
+  ['a','text','Hyperlink — href, target, rel'],
+  ['abbr','text','Abbreviation (title = expansion)'],
+  ['b','text','Attention without importance'],
+  ['bdi','text','Bidirectional-isolated text'],
+  ['bdo','text','Explicit text direction'],
+  ['br','text','Line break'],
+  ['cite','text','Title of a cited work'],
+  ['code','text','Inline code'],
+  ['data','text','Machine-readable value'],
+  ['dfn','text','Defining instance of a term'],
+  ['em','text','Stress emphasis'],
+  ['i','text','Alternate voice / technical term'],
+  ['kbd','text','Keyboard input'],
+  ['mark','text','Highlighted text'],
+  ['q','text','Inline quotation'],
+  ['rp','text','Ruby fallback parentheses'],
+  ['rt','text','Ruby text (pronunciation)'],
+  ['ruby','text','Ruby annotation container'],
+  ['s','text','No-longer-accurate content'],
+  ['samp','text','Sample / program output'],
+  ['small','text','Fine print, side comments'],
+  ['span','text','Generic inline container'],
+  ['strong','text','Importance'],
+  ['sub','text','Subscript'],
+  ['sup','text','Superscript'],
+  ['time','text','Machine-readable date/time'],
+  ['u','text','Unarticulated annotation'],
+  ['var','text','Variable name'],
+  ['wbr','text','Optional word-break point'],
+  /* edits */
+  ['del','edit','Deleted content'],
+  ['ins','edit','Inserted content'],
+  /* embedded */
+  ['img','media','Image — src, alt, srcset, loading'],
+  ['picture','media','Responsive image: source + img fallback'],
+  ['source','media','Media source for picture/audio/video'],
+  ['audio','media','Native audio player'],
+  ['video','media','Native video player'],
+  ['track','media','WebVTT captions/subtitles'],
+  ['embed','media','Legacy plugin embedding'],
+  ['iframe','media','Embedded browsing context'],
+  ['object','media','Generic external resource embedding'],
+  ['svg','media','Inline vector graphics'],
+  ['map','media','Image-map regions container'],
+  ['area','media','Clickable image-map region'],
+  /* tables */
+  ['table','table','Tabular data container'],
+  ['caption','table','Table title'],
+  ['colgroup','table','Column group'],
+  ['col','table','Single column'],
+  ['thead','table','Header row group'],
+  ['tbody','table','Body row group'],
+  ['tfoot','table','Footer row group'],
+  ['tr','table','Table row'],
+  ['th','table','Header cell — use scope'],
+  ['td','table','Data cell'],
+  /* forms */
+  ['form','form','Submittable control group'],
+  ['label','form','Control caption (for / wrapping)'],
+  ['input','form','The all-purpose control — 22 types'],
+  ['button','form','Submit / reset / plain button'],
+  ['select','form','Dropdown picker'],
+  ['option','form','Select option'],
+  ['optgroup','form','Option group'],
+  ['textarea','form','Multi-line text input'],
+  ['fieldset','form','Control group with legend'],
+  ['legend','form','Fieldset caption'],
+  ['datalist','form','Suggested values for inputs'],
+  ['output','form','Result of a calculation'],
+  ['progress','form','Task progress indicator'],
+  ['meter','form','Scalar measurement gauge'],
+  /* interactive */
+  ['details','interact','Native disclosure widget'],
+  ['summary','interact','Details toggle heading'],
+  ['dialog','interact','Native modal / dialog'],
+  /* scripting */
+  ['script','script','JavaScript (defer/async/module)'],
+  ['noscript','script','Fallback when JS is off'],
+  ['canvas','script','Bitmap drawing surface'],
+  ['template','script','Inert markup template (web components)'],
+  ['slot','script','Shadow-DOM insertion point'],
+  /* obsolete */
+  ['acronym','obsolete','Use <abbr> instead'],
+  ['applet','obsolete','Use <object>/<embed>'],
+  ['basefont','obsolete','Use CSS'],
+  ['bgsound','obsolete','Use <audio>'],
+  ['big','obsolete','Use CSS font-size'],
+  ['blink','obsolete','Use CSS animation'],
+  ['center','obsolete','Use CSS text-align'],
+  ['dir','obsolete','Use <ul>'],
+  ['font','obsolete','Use CSS'],
+  ['frame','obsolete','Use <iframe>'],
+  ['frameset','obsolete','Use normal page structure'],
+  ['isindex','obsolete','Removed'],
+  ['keygen','obsolete','Use standard crypto APIs'],
+  ['marquee','obsolete','Use CSS animation'],
+  ['menuitem','obsolete','Removed from spec'],
+  ['nobr','obsolete','Use CSS white-space'],
+  ['noembed','obsolete','Removed'],
+  ['plaintext','obsolete','Removed'],
+  ['spacer','obsolete','Use CSS'],
+  ['strike','obsolete','Use <del>'],
+  ['tt','obsolete','Use <code>/<kbd>/<samp>'],
+  ['xmp','obsolete','Use <pre><code>']
+];
+
+/* ---------- element graph (GitHub-style cells) ---------- */
+(function graph() {
+  const box = document.getElementById('elementGraph');
+  box.innerHTML = ELEMENTS.map(([tag, cat]) =>
+    '<button class="graph-cell g-' + cat + '" data-tag="' + tag + '" title="&lt;' + tag + '&gt; — ' + CATS[cat] + '"></button>'
+  ).join('');
+
+  const legend = document.getElementById('graphLegend');
+  legend.innerHTML = Object.entries(CATS).map(([k, label]) =>
+    '<span><i class="g-' + k + '"></i>' + label + '</span>'
+  ).join('');
+
+  box.addEventListener('click', (e) => {
+    const cell = e.target.closest('.graph-cell');
+    if (!cell) return;
+    const input = document.getElementById('elementFilter');
+    input.value = cell.dataset.tag;
+    input.dispatchEvent(new Event('input'));
+    document.getElementById('elements').scrollIntoView({ behavior: 'smooth' });
+    input.focus();
+  });
+})();
+
+/* ---------- element reference (filterable groups) ---------- */
+(function reference() {
+  const wrap = document.getElementById('elementGroups');
+  const input = document.getElementById('elementFilter');
+  const countEl = document.getElementById('elementCount');
+
+  const order = ['root','meta','section','group','text','edit','media','table','form','interact','script','obsolete'];
+  const groups = {};
+  ELEMENTS.forEach(([tag, cat, desc]) => {
+    (groups[cat] = groups[cat] || []).push({ tag, desc });
+  });
+
+  wrap.innerHTML = order.map(cat => {
+    const rows = groups[cat].map(({ tag, desc }) =>
+      '<div class="el-row' + (cat === 'obsolete' ? ' obsolete' : '') + '" data-row="' + tag + '">' +
+        '<span class="el-tag">&lt;' + tag + '&gt;</span>' +
+        '<span class="el-desc">' + desc + '</span>' +
+      '</div>'
+    ).join('');
+    return '<div class="el-group" data-group="' + cat + '"><h3>' + CATS[cat] + ' · ' + groups[cat].length + '</h3>' + rows + '</div>';
+  }).join('');
+
+  const visibleCount = () => {
+    const shown = wrap.querySelectorAll('.el-row:not(.hidden)').length;
+    countEl.textContent = shown + ' / ' + ELEMENTS.length + ' shown';
+  };
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    wrap.querySelectorAll('.el-group').forEach(g => {
+      let any = false;
+      g.querySelectorAll('.el-row').forEach(r => {
+        const match = !q || r.dataset.row.includes(q) || r.querySelector('.el-desc').textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden', !match);
+        if (match) any = true;
+      });
+      g.classList.toggle('hidden', !any);
+    });
+    visibleCount();
+  });
+  visibleCount();
+})();
+
+/* ---------- character references ---------- */
+(function entities() {
+  const data = [
+    ['&amp;', '&amp;amp;'], ['&lt;', '&amp;lt;'], ['&gt;', '&amp;gt;'], ['&quot;', '&amp;quot;'],
+    ['&apos;', '&amp;apos;'], ['&nbsp;', '&amp;nbsp;'], ['&copy;', '&amp;copy;'], ['&reg;', '&amp;reg;'],
+    ['&trade;', '&amp;trade;'], ['&mdash;', '&amp;mdash;'], ['&ndash;', '&amp;ndash;'], ['&hellip;', '&amp;hellip;'],
+    ['&times;', '&amp;times;'], ['&divide;', '&amp;divide;'], ['&deg;', '&amp;deg;'], ['&micro;', '&amp;micro;'],
+    ['&euro;', '&amp;euro;'], ['&pound;', '&amp;pound;'], ['&yen;', '&amp;yen;'], ['&cent;', '&amp;cent;'],
+    ['&rarr;', '&amp;rarr;'], ['&larr;', '&amp;larr;'], ['&uarr;', '&amp;uarr;'], ['&darr;', '&amp;darr;'],
+    ['&sect;', '&amp;sect;'], ['&middot;', '&amp;middot;'], ['&bull;', '&amp;bull;'], ['&check;', '&amp;check;']
+  ];
+  document.getElementById('entities').innerHTML = data.map(([ch, code]) =>
+    '<div class="ent"><span class="ch">' + ch + '</span><span class="code">' + code + '</span></div>'
+  ).join('');
+})();
+
+/* ---------- mini form demo ---------- */
+(function demo() {
+  const vol = document.getElementById('vol');
+  const out = document.getElementById('volOut');
+  const prog = document.getElementById('prog');
+  if (!vol || !out || !prog) return;
+  const sync = () => { out.value = vol.value; prog.value = vol.value; };
+  vol.addEventListener('input', sync);
+  sync();
+})();
+
+/* ---------- year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete DSA with Python roadmap and reference notes — complexity analysis, arrays, hash tables, linked lists, stacks & queues, trees, heaps, graphs, sorting, searching, recursion & dynamic programming, patterns and more. Single-file notes page with live visualizers.">
+<meta name="theme-color" content="#09090b">
+<title>DSA with Python // Complete Roadmap &amp; Notes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2309090b'/><text x='50' y='72' font-size='40' text-anchor='middle' fill='%23a3e635' font-family='monospace' font-weight='bold'>&lt;/&gt;</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DSA with Python // Complete Roadmap & Notes
+   UI theme inspired by txt4nm4y.vercel.app
+   (zinc palette, Geist + Geist Mono, screen-line panels)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root, [data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #71717b;
+  --edge: #27272a;
+  --edge-strong: #3f3f46;
+  --ring: #9f9fa9;
+  --sel-bg: rgba(250, 250, 250, .20);
+
+  --code-c: #71717b; --code-t: #7dd3fc; --code-a: #86efac;
+  --code-s: #fde68a; --code-f: #fda4af; --code-p: var(--foreground);
+
+  --g-bigo: #39d353;    --g-array: #60a5fa;  --g-hash: #2dd4bf;
+  --g-linked: #c084fc;  --g-stack: #fb923c;  --g-tree: #f472b6;
+  --g-heap: #facc15;    --g-graph: #f87171;  --g-sort: #a3e635;
+  --g-search: #22d3ee;  --g-dp: #e879f9;     --g-misc: #71717b;
+}
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --edge: #e4e4e7;
+  --edge-strong: #d4d4d8;
+  --ring: #a1a1aa;
+  --sel-bg: rgba(9, 9, 11, .12);
+
+  --code-c: #71717b; --code-t: #0369a1; --code-a: #15803d;
+  --code-s: #b45309; --code-f: #be123c; --code-p: var(--foreground);
+
+  --g-bigo: #1a7f37;    --g-array: #2563eb;  --g-hash: #0d9488;
+  --g-linked: #7c3aed;  --g-stack: #ea580c;  --g-tree: #db2777;
+  --g-heap: #a16207;    --g-graph: #dc2626;  --g-sort: #4d7c0f;
+  --g-search: #0e7490;  --g-dp: #a21caf;     --g-misc: #a1a1aa;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+::selection { background: var(--sel-bg); }
+
+.mono, code, pre, kbd, .el-tag { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+a { color: inherit; }
+.link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted-foreground); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.link:hover { text-decoration-color: var(--foreground); }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
+
+#progressBar { position: fixed; top: 0; left: 0; height: 5px; width: 0%; background: var(--foreground); z-index: 200; transition: width .05s linear; }
+
+/* ---------- header ---------- */
+.sitehead {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 48px; padding: 0 8px;
+  border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.sitehead .logo { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sitehead .logo .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--g-sort); display: inline-block; }
+.sitehead .logo .slash { color: var(--muted-foreground); }
+.nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--foreground); background: var(--muted); }
+.nav-links a.active { color: var(--foreground); background: var(--muted); }
+.theme-btn {
+  flex-shrink: 0; width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 8px; cursor: pointer;
+  transition: border-color .2s, transform .15s;
+}
+.theme-btn:hover { border-color: var(--edge-strong); transform: translateY(-1px); }
+.theme-btn svg { width: 15px; height: 15px; }
+[data-theme="dark"] .icon-sun { display: block; } [data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; } [data-theme="light"] .icon-moon { display: block; }
+
+/* ---------- layout shell ---------- */
+.main { padding: 0 8px; }
+.panel { position: relative; border-left: 1px solid var(--edge); border-right: 1px solid var(--edge); }
+.panel::before, .panel::after { content: ""; position: absolute; left: -100vw; width: 200vw; height: 1px; background: var(--edge); z-index: -1; }
+.panel::before { top: 0; } .panel::after { bottom: 0; }
+
+.panel-head { position: relative; padding: 18px 16px 14px; border-bottom: 1px solid var(--edge); }
+.panel-head::after { content: ""; display: block; height: 8px; margin-top: 12px; background: repeating-linear-gradient(315deg, var(--edge) 0, var(--edge) 1px, transparent 1px, transparent 10px); opacity: .85; }
+.panel-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; line-height: 1.1; }
+.panel-head h2 sup { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 500; color: var(--muted-foreground); margin-left: 6px; user-select: none; }
+.panel-head .sub { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 62ch; }
+.panel-body { padding: 16px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; flex-direction: column; gap: 14px; padding: 34px 16px 30px; }
+.hero .kicker { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--g-bigo); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.hero .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--g-bigo); }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; letter-spacing: -.03em; line-height: 1.02; }
+.hero h1 .slash { color: var(--muted-foreground); }
+.hero .tagline { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--muted-foreground); max-width: 60ch; }
+.hero p.lede { max-width: 62ch; color: var(--foreground); opacity: .85; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+.stat { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; }
+.stat .n { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 11px; color: var(--muted-foreground); font-family: "Geist Mono", monospace; margin-top: 2px; }
+
+/* ---------- TOC ---------- */
+.toc { display: flex; flex-direction: column; }
+.toc a { display: flex; align-items: baseline; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--edge); text-decoration: none; transition: background .15s; }
+.toc a:last-child { border-bottom: none; }
+.toc a:hover { background: var(--muted); }
+.toc .no { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); width: 26px; flex-shrink: 0; }
+.toc .t { font-weight: 500; font-size: 14.5px; }
+.toc .c { margin-left: auto; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); flex-shrink: 0; }
+
+/* ---------- content ---------- */
+.block { padding: 12px 16px 16px; }
+.block > * + * { margin-top: 12px; }
+.block p { max-width: 72ch; }
+.block h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 20px; }
+.block h3:first-child { margin-top: 0; }
+.block h3 + * { margin-top: 8px; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12.5px; }
+
+.dl { display: flex; flex-direction: column; }
+.kv { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+.kv:last-child { border-bottom: none; }
+.kv .k { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .05em; color: var(--muted-foreground); text-transform: uppercase; }
+.kv .v { font-size: 14.5px; max-width: 72ch; }
+.kv .v strong { font-weight: 600; }
+.dl .kv .k { text-transform: none; font-size: 13px; color: var(--foreground); font-weight: 500; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+code.ic { background: var(--muted); border: 1px solid var(--edge); border-radius: 5px; padding: 1px 6px; font-size: .88em; white-space: nowrap; }
+.el-tag { background: var(--muted); border: 1px solid var(--edge); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--code-t); white-space: nowrap; }
+
+.codeblock { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+.codeblock .cb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--edge); font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.codeblock .cb-head .dots { display: inline-flex; gap: 5px; }
+.codeblock .cb-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge-strong); display: inline-block; }
+.codeblock pre { padding: 14px 16px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.6; color: var(--foreground); tab-size: 4; }
+.cb-com { color: var(--code-c); font-style: italic; }
+.cb-tag { color: var(--code-t); }
+.cb-attr { color: var(--code-a); }
+.cb-str { color: var(--code-s); }
+.cb-fn { color: var(--code-f); }
+.cb-pun { color: var(--code-p); }
+
+pre.ascii { font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.5; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; overflow-x: auto; color: var(--code-a); }
+pre.ascii .dim { color: var(--muted-foreground); }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
+table.ref { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+table.ref th, table.ref td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+table.ref th { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; background: var(--muted); }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td code { color: var(--code-t); font-size: 12.5px; white-space: nowrap; }
+table.ref td:first-child { white-space: nowrap; }
+
+.note { display: flex; gap: 10px; background: var(--muted); border: 1px solid var(--edge); border-left: 3px solid var(--g-dp); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+.note .nt { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--g-dp); font-weight: 600; text-transform: uppercase; flex-shrink: 0; }
+.note p { max-width: 72ch; }
+
+/* ---------- playground ---------- */
+.playground { display: flex; flex-direction: column; gap: 12px; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; }
+.btn-run {
+  align-self: flex-start;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 600;
+  background: var(--g-bigo); color: #09090b;
+  border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+  transition: transform .1s, filter .15s;
+}
+.btn-run:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-run:active { transform: translateY(0); }
+.btn-run.secondary { background: var(--edge-strong); color: var(--foreground); }
+.btn-run.danger { background: #f87171; color: #09090b; }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.ctl-row label { display: inline-flex; align-items: center; gap: 8px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .03em; }
+.ctl-row select, .ctl-row input[type="text"], .ctl-row input[type="number"] {
+  background: var(--background); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 7px;
+  padding: 7px 10px; font-family: "Geist Mono", monospace; font-size: 12.5px;
+}
+.ctl-row select:focus, .ctl-row input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ctl-row input[type="range"] { accent-color: var(--g-bigo); }
+.console-box {
+  background: var(--background); border: 1px solid var(--edge); border-radius: 10px;
+  font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.7;
+  padding: 12px 14px; min-height: 60px; max-height: 240px; overflow-y: auto;
+  color: var(--foreground); white-space: pre-wrap;
+}
+.console-box .ok { color: var(--g-bigo); }
+.console-box .warn { color: var(--g-stack); }
+.console-box .err { color: #f87171; }
+.console-box .dim { color: var(--muted-foreground); }
+.console-box .prompt { color: var(--g-array); }
+
+/* ---------- sort visualizer ---------- */
+.sort-stage {
+  display: flex; align-items: flex-end; gap: 3px;
+  height: 220px; padding: 10px;
+  background: var(--background); border: 1px solid var(--edge); border-radius: 12px;
+}
+.sort-bar {
+  flex: 1; min-width: 2px;
+  background: var(--g-array); border-radius: 2px 2px 0 0;
+  transition: height .03s linear, background .08s;
+}
+.sort-bar.cmp { background: var(--g-stack); }
+.sort-bar.swp { background: var(--g-heap); }
+.sort-bar.done { background: var(--g-bigo); }
+.sort-bar.merged { background: var(--g-hash); }
+.sort-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.sort-stat {
+  font-family: "Geist Mono", monospace; font-size: 12px;
+  background: var(--background); border: 1px solid var(--edge); border-radius: 8px;
+  padding: 7px 12px;
+}
+.sort-stat b { color: var(--g-bigo); }
+
+/* ---------- binary search ---------- */
+.bs-array { display: flex; flex-wrap: wrap; gap: 6px; }
+.bs-cell {
+  width: 44px; height: 44px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--background); border: 1px solid var(--edge); border-radius: 8px;
+  font-family: "Geist Mono", monospace; font-size: 14px;
+  transition: background .15s, border-color .15s;
+}
+.bs-cell .idx { font-size: 9px; color: var(--muted-foreground); }
+.bs-cell.lo { background: rgba(96, 165, 250, .25); border-color: var(--g-array); }
+.bs-cell.mid { background: rgba(250, 204, 21, .25); border-color: var(--g-heap); }
+.bs-cell.hi { background: rgba(244, 114, 182, .22); border-color: var(--g-tree); }
+.bs-cell.found { background: rgba(57, 211, 83, .28); border-color: var(--g-bigo); }
+
+/* ---------- big-o chart ---------- */
+.bigo-chart { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; background: var(--background); border: 1px solid var(--edge); border-radius: 12px; }
+.bigo-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.bigo-legend i { width: 18px; height: 3px; display: inline-block; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- fib demo ---------- */
+.fib-bars { display: flex; flex-direction: column; gap: 10px; }
+.fib-bar-row { display: flex; align-items: center; gap: 12px; }
+.fib-bar-row .label { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); width: 60px; flex-shrink: 0; }
+.fib-bar { height: 26px; border-radius: 4px; display: flex; align-items: center; padding: 0 10px; font-family: "Geist Mono", monospace; font-size: 12px; color: #09090b; font-weight: 700; min-width: 40px; transition: width .2s; }
+.fib-bar.rec { background: var(--g-graph); }
+.fib-bar.mem { background: var(--g-bigo); }
+.fib-log { font-family: "Geist Mono", monospace; font-size: 13px; line-height: 1.7; }
+
+/* ---------- roadmap ---------- */
+.roadmap { display: flex; flex-direction: column; }
+.rm-step { position: relative; padding: 14px 16px 14px 56px; border-bottom: 1px solid var(--edge); }
+.rm-step:last-child { border-bottom: none; }
+.rm-step::before {
+  content: attr(data-n);
+  position: absolute; left: 14px; top: 14px;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700;
+  background: var(--muted); color: var(--g-sort);
+  border: 1px solid var(--edge); border-radius: 50%;
+}
+.rm-step::after { content: ""; position: absolute; left: 28px; top: 44px; bottom: -1px; width: 1px; background: var(--edge); }
+.rm-step:last-child::after { display: none; }
+.rm-step h3 { font-size: 15.5px; font-weight: 600; }
+.rm-step .when { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--g-sort); letter-spacing: .05em; text-transform: uppercase; }
+.rm-step .topics { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 70ch; }
+.rm-step .outcome { margin-top: 6px; font-size: 13px; }
+.rm-step .outcome b { color: var(--g-bigo); font-family: "Geist Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ---------- quiz ---------- */
+.quiz-q { border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; background: var(--muted); }
+.quiz-q + .quiz-q { margin-top: 12px; }
+.quiz-q .qcode { font-family: "Geist Mono", monospace; font-size: 13px; line-height: 1.6; background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; white-space: pre; overflow-x: auto; color: var(--foreground); }
+.quiz-q .qa { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.quiz-reveal {
+  font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 600;
+  background: var(--edge-strong); color: var(--foreground);
+  border: none; border-radius: 7px; padding: 7px 12px; cursor: pointer;
+  transition: filter .15s;
+}
+.quiz-reveal:hover { filter: brightness(1.15); }
+.quiz-answer { display: none; margin-top: 10px; font-size: 13.5px; border-top: 1px dashed var(--edge); padding-top: 10px; }
+.quiz-answer.open { display: block; }
+.quiz-answer .out { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--g-bigo); font-weight: 600; white-space: pre; }
+.quiz-answer .why { color: var(--muted-foreground); font-size: 13px; margin-top: 6px; }
+
+/* ---------- graph ---------- */
+.graph-box { display: flex; flex-wrap: wrap; gap: 3px; }
+.graph-cell { width: 11px; height: 11px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: transform .1s; }
+.graph-cell:hover { transform: scale(1.45); z-index: 2; }
+.g-bigo { background: var(--g-bigo); } .g-array { background: var(--g-array); }
+.g-hash { background: var(--g-hash); } .g-linked { background: var(--g-linked); }
+.g-stack { background: var(--g-stack); } .g-tree { background: var(--g-tree); }
+.g-heap { background: var(--g-heap); } .g-graph { background: var(--g-graph); }
+.g-sort { background: var(--g-sort); } .g-search { background: var(--g-search); }
+.g-dp { background: var(--g-dp); } .g-misc { background: var(--g-misc); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* ---------- reference ---------- */
+.ref-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.ref-tools input { flex: 1; min-width: 200px; background: var(--muted); color: var(--foreground); border: 1px solid var(--edge); border-radius: 8px; padding: 9px 12px; font-family: "Geist Mono", monospace; font-size: 12.5px; }
+.ref-tools input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ref-tools .count { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+.el-group h3 { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; padding: 10px 2px 6px; border-bottom: 1px solid var(--edge); margin-top: 18px; }
+.el-group h3:first-child { margin-top: 0; }
+.el-row { display: grid; grid-template-columns: 250px 1fr; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--edge); align-items: baseline; }
+.el-row:last-child { border-bottom: none; }
+.el-row .el-tag { font-size: 12.5px; color: var(--code-t); white-space: normal; word-break: break-word; }
+.el-row .el-desc { font-size: 13.5px; }
+.el-row.hidden { display: none; }
+.el-group.hidden { display: none; }
+@media (max-width: 640px) { .el-row { grid-template-columns: 1fr; gap: 2px; } }
+
+hr.sep { border: none; border-top: 1px solid var(--edge); margin: 16px 0; }
+
+.sitefoot { padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.sitefoot p { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); max-width: 60ch; }
+.sitefoot a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+@media print {
+  .sitehead, #progressBar, .nav-links, .toc, .playground { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel { border-color: #d4d4d8; }
+  .panel::before, .panel::after { display: none; }
+  .codeblock, .tbl-wrap { border-color: #d4d4d8; break-inside: avoid; }
+}
+
+@media (max-width: 720px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .panel-head h2 { font-size: 24px; }
+  .hero h1 { font-size: 36px; }
+  .sitehead { height: auto; padding: 8px; flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+/* ============================================================
+   RESPONSIVE — all devices (universal patch)
+   ============================================================ */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .main { padding: 0 6px; }
+  .hero .kicker { font-size: 11px; }
+  .hero .tagline { font-size: 12px; }
+  .toc .c { display: none; }
+  .ref-tools input { flex: 1 1 100%; min-width: 0; }
+  .rm-step { padding: 13px 12px 13px 50px; }
+  .rm-step::before { left: 10px; width: 26px; height: 26px; font-size: 11px; }
+  .rm-step::after { left: 22px; }
+  .tbl-wrap, .console-box { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  button, .btn, .chip, .swatch, a { touch-action: manipulation; }
+}
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+  .nav-links a { font-size: 11px; padding: 6px 7px; }
+  .btn-run { padding: 8px 13px; font-size: 11.5px; }
+  .ctl-row input, .ctl-row select, .ref-tools input { max-width: 100% !important; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 30px; }
+  .panel-head h2 { font-size: 21px; }
+  .panel-head h2 sup { font-size: 10px; }
+  .ctl-row { gap: 8px 10px; }
+  .ctl-row label { width: 100%; flex-wrap: wrap; }
+  .ctl-row input, .ctl-row select { flex: 1 1 auto; min-width: 0; width: 100% !important; }
+  input[type="text"], input[type="number"], input[type="search"], input[type="email"], select { max-width: 100% !important; }
+  .console-box { max-height: 220px; }
+  .graph-cell { width: 11px; height: 11px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 26px; }
+  .stat .n { font-size: 16px; }
+  .stat .l { font-size: 10px; }
+  .nav-links a { padding: 5px 6px; font-size: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="sitehead">
+  <a class="logo" href="#top"><span class="dot"></span>DSA<span class="slash">//</span>PYTHON</a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#roadmap" data-target="roadmap">Roadmap</a>
+    <a href="#foundations" data-target="foundations">Foundations</a>
+    <a href="#bigo" data-target="bigo">Big-O</a>
+    <a href="#arrays" data-target="arrays">Arrays</a>
+    <a href="#hashing" data-target="hashing">Hash Tables</a>
+    <a href="#linked" data-target="linked">Linked Lists</a>
+    <a href="#stackqueue" data-target="stackqueue">Stacks &amp; Queues</a>
+    <a href="#trees" data-target="trees">Trees</a>
+    <a href="#heaps" data-target="heaps">Heaps</a>
+    <a href="#graphs" data-target="graphs">Graphs</a>
+    <a href="#sorting" data-target="sorting">Sorting</a>
+    <a href="#searching" data-target="searching">Searching</a>
+    <a href="#recursion" data-target="recursion">Recursion &amp; DP</a>
+    <a href="#patterns" data-target="patterns">Patterns</a>
+    <a href="#toolkit" data-target="toolkit">Toolkit</a>
+    <a href="#quiz" data-target="quiz">Quiz</a>
+    <a href="#reference" data-target="reference">Reference</a>
+  </nav>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark / light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main class="main" id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="panel" id="overview">
+    <div class="hero">
+      <span class="kicker">ROADMAP · REFERENCE · STUDY NOTES · 2026</span>
+      <h1>DSA<span class="slash">//</span>PYTHON<br>The Complete Notes</h1>
+      <p class="tagline">One page. The roadmap, every core structure and algorithm — with live visualizers you can run.</p>
+      <p class="lede"><strong>Data structures</strong> organize data; <strong>algorithms</strong> transform it. Together they decide whether a program runs in milliseconds or never finishes — which is why interviews and real systems both revolve around them. This guide teaches DSA <strong>in Python</strong>, the language where the ideas are easiest to read, with complexity analysis, visual demos (sorting, binary search, Big-O, memoization), and a complete pattern reference.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">10+</div><div class="l">CORE STRUCTURES</div></div>
+        <div class="stat"><div class="n">5</div><div class="l">SORTING VISUALIZER</div></div>
+        <div class="stat"><div class="n">12</div><div class="l">PROBLEM PATTERNS</div></div>
+        <div class="stat"><div class="n">17</div><div class="l">SECTIONS</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOC ===================== -->
+  <section class="panel" id="toc">
+    <header class="panel-head">
+      <h2>Contents<sup>(17)</sup></h2>
+      <p class="sub">Jump straight to any section.</p>
+    </header>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#roadmap"><span class="no">01</span><span class="t">The roadmap — zero to interview-ready</span><span class="c">6 stages</span></a>
+      <a href="#foundations"><span class="no">02</span><span class="t">Foundations — why DSA, how to practice</span><span class="c">7 topics</span></a>
+      <a href="#bigo"><span class="no">03</span><span class="t">Big-O &amp; complexity analysis</span><span class="c">+ growth chart</span></a>
+      <a href="#arrays"><span class="no">04</span><span class="t">Arrays &amp; strings in Python</span><span class="c">10 topics</span></a>
+      <a href="#hashing"><span class="no">05</span><span class="t">Hash tables — dicts &amp; sets</span><span class="c">9 topics</span></a>
+      <a href="#linked"><span class="no">06</span><span class="t">Linked lists</span><span class="c">8 topics</span></a>
+      <a href="#stackqueue"><span class="no">07</span><span class="t">Stacks &amp; queues</span><span class="c">8 topics</span></a>
+      <a href="#trees"><span class="no">08</span><span class="t">Trees &amp; binary search trees</span><span class="c">10 topics</span></a>
+      <a href="#heaps"><span class="no">09</span><span class="t">Heaps &amp; priority queues</span><span class="c">8 topics</span></a>
+      <a href="#graphs"><span class="no">10</span><span class="t">Graphs — BFS, DFS &amp; friends</span><span class="c">10 topics</span></a>
+      <a href="#sorting"><span class="no">11</span><span class="t">Sorting algorithms</span><span class="c">+ live visualizer</span></a>
+      <a href="#searching"><span class="no">12</span><span class="t">Searching — linear &amp; binary</span><span class="c">+ visualizer</span></a>
+      <a href="#recursion"><span class="no">13</span><span class="t">Recursion &amp; dynamic programming</span><span class="c">+ memo demo</span></a>
+      <a href="#patterns"><span class="no">14</span><span class="t">Problem-solving patterns</span><span class="c">12 patterns</span></a>
+      <a href="#toolkit"><span class="no">15</span><span class="t">Python toolkit for DSA</span><span class="c">9 tools</span></a>
+      <a href="#quiz"><span class="no">16</span><span class="t">Quiz — think it through</span><span class="c">6 questions</span></a>
+      <a href="#reference"><span class="no">17</span><span class="t">Reference — complexities, sorts, patterns</span><span class="c">interactive</span></a>
+    </nav>
+  </section>
+
+  <!-- ===================== 01 ROADMAP ===================== -->
+  <section class="panel" id="roadmap">
+    <header class="panel-head">
+      <h2>01 · The Roadmap<sup>(6)</sup></h2>
+      <p class="sub">A staged path from your first array to interview-ready. Practice ≈ 30–60 min daily, spaced repetition beats cramming.</p>
+    </header>
+    <div class="roadmap">
+      <div class="rm-step" data-n="1">
+        <span class="when">Weeks 1–2 · Foundations &amp; linear structures</span>
+        <h3>Python basics + arrays, strings, hash tables</h3>
+        <p class="topics">Python syntax refresher · list/dict/set operations &amp; their costs · two-pointer and sliding-window basics · string manipulation · <code class="ic">collections.Counter/defaultdict</code>. Practice: two-sum, valid anagram, palindrome, contains-duplicate.</p>
+        <p class="outcome"><b>Done when</b> you can explain why <code class="ic">x in list</code> is O(n) but <code class="ic">x in set</code> is O(1).</p>
+      </div>
+      <div class="rm-step" data-n="2">
+        <span class="when">Weeks 3–4 · Stacks, queues &amp; linked lists</span>
+        <h3>Linear structures done right</h3>
+        <p class="topics"><code class="ic">collections.deque</code> for stack/queue · parentheses matching, monotonic stacks · implementing and reversing linked lists · fast/slow pointers · detecting cycles. Practice: valid parentheses, min stack, reverse linked list, merge two sorted lists.</p>
+        <p class="outcome"><b>Done when</b> you can reverse a linked list and explain deque's O(1) both ends.</p>
+      </div>
+      <div class="rm-step" data-n="3">
+        <span class="when">Weeks 5–6 · Trees &amp; recursion</span>
+        <h3>Binary trees, BSTs, recursion, DFS</h3>
+        <p class="topics">Tree terminology &amp; traversals (pre/in/post/level) · BST search/insert · recursion thinking (base case + recurrence) · recursion on trees · <code class="ic">max depth</code>, <code class="ic">invert tree</code>, <code class="ic">validate BST</code>. Practice: the ~15 classic binary tree problems.</p>
+        <p class="outcome"><b>Done when</b> recursion on trees feels like iteration to you.</p>
+      </div>
+      <div class="rm-step" data-n="4">
+        <span class="when">Weeks 7–8 · Heaps, graphs &amp; searching</span>
+        <h3>Priority queues, BFS/DFS, binary search</h3>
+        <p class="topics"><code class="ic">heapq</code> for k-largest/top-k · graph representations (adjacency list) · BFS for shortest path on unweighted graphs · DFS for connectivity · topological sort · binary search &amp; its variants (first/last occurrence). Practice: top-K elements, number of islands, course schedule, binary search template.</p>
+        <p class="outcome"><b>Done when</b> you can code BFS/DFS from memory and binary search in your sleep.</p>
+      </div>
+      <div class="rm-step" data-n="5">
+        <span class="when">Weeks 9–12 · Sorting &amp; dynamic programming</span>
+        <h3>Sorting, backtracking, DP</h3>
+        <p class="topics">Sorting algorithms &amp; complexity · when Python's Timsort beats hand-rolled sorts · backtracking (subsets, permutations, combinations, N-queens) · DP thinking: memoization top-down vs tabulation bottom-up · classic DP: climbing stairs, house robber, coin change, longest common subsequence, knapsack.</p>
+        <p class="outcome"><b>Done when</b> you can recognize DP (overlapping subproblems) and choose memo vs tabulation.</p>
+      </div>
+      <div class="rm-step" data-n="6">
+        <span class="when">Weeks 13+ · Patterns &amp; interview practice</span>
+        <h3>Pattern recognition, mock interviews, optimization</h3>
+        <p class="topics">The 12 patterns (§14) — two pointers, sliding window, prefix sum, fast/slow, merge intervals, monotonic stack, BFS/DFS grid, topological, binary search variants, backtracking, DP, union-find · time/space optimization pass · mock interviews with thinking-out-loud · 2–3 problems a day.</p>
+        <p class="outcome"><b>Done when</b> you can look at a problem and name its pattern in under a minute.</p>
+      </div>
+    </div>
+    <div class="block">
+      <div class="note"><span class="nt">Golden rule</span><p>Don't memorize solutions — memorize <strong>complexities and patterns</strong>. If you know the cost of every operation and the shape of every pattern, you can derive solutions you've never seen.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 FOUNDATIONS ===================== -->
+  <section class="panel" id="foundations">
+    <header class="panel-head">
+      <h2>02 · Foundations<sup>(7)</sup></h2>
+      <p class="sub">What DSA actually is, and how to get good at it.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Definitions</span><span class="v">A <strong>data structure</strong> is a way to store and organize data (array, hash table, tree…). An <strong>algorithm</strong> is a step-by-step procedure for a computation (sort, search, shortest path…). A data structure is chosen for the <em>operations</em> you need and their <em>costs</em>; an algorithm is chosen for its <em>complexity</em> and <em>correctness</em>.</span></div>
+        <div class="kv"><span class="k">Why it matters</span><span class="v">The same problem can be O(n) or O(n²) based on the structure you pick (a <code class="ic">set</code> instead of a <code class="ic">list</code> for membership tests). At n = 1M, an O(n) pass takes milliseconds; an O(n²) pass takes ~17 minutes. Databases, search engines, and compilers are all DSA applied at scale.</span></div>
+        <div class="kv"><span class="k">The two axes of evaluation</span><span class="v"><strong>Correctness</strong> — does it always produce the right answer? (test with edge cases) · <strong>Efficiency</strong> — time complexity (how steps grow with input) and space complexity (extra memory). Interviews and real code judge both.</span></div>
+        <div class="kv"><span class="k">Why Python for DSA</span><span class="v">Python reads like pseudocode, so the <em>idea</em> stays visible: <code class="ic">while l &lt; r:</code> instead of pointer ceremony. Built-ins (<code class="ic">list, dict, set, deque, heapq, bisect, lru_cache</code>) implement most structures for you — you focus on the algorithm. Caveat: Python is slow per-operation, so asymptotics matter even more (a "fast" O(n²) loop may time out where C++ wouldn't).</span></div>
+        <div class="kv"><span class="k">How to practice</span><span class="v">Spaced repetition · solve on paper first (dry-run with small inputs) · <strong>think out loud</strong> (interviews measure process) · after solving, read others' solutions — there's usually a cleaner way · keep a personal "pattern log" of problem → pattern → technique. Target 2–3 problems/day, 6 days/week.</span></div>
+        <div class="kv"><span class="k">The problem-solving loop</span><span class="v">1. Restate the problem &amp; constraints (n up to how many? hints the intended complexity) · 2. Examples &amp; edge cases (empty, one, duplicates, negatives) · 3. Brute force first — always · 4. Identify the pattern (§14) · 5. Optimize with the right structure/technique · 6. Complexity check · 7. Code cleanly, then test.</span></div>
+        <div class="kv"><span class="k">Reading complexity from constraints</span><span class="v">A handy heuristic: n ≤ 10 → O(n!) backtracking ok · n ≤ 20 → O(2ⁿ) · n ≤ 500 → O(n³) · n ≤ 5000 → O(n²) · n ≤ 10⁶ → O(n) or O(n log n) · n ≤ 10⁹ → O(log n) or O(1). The constraints tell you which algorithms are even viable.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 BIG-O ===================== -->
+  <section class="panel" id="bigo">
+    <header class="panel-head">
+      <h2>03 · Big-O &amp; Complexity Analysis<sup>(9)</sup></h2>
+      <p class="sub">How fast does it grow? Growth chart below.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">What Big-O is</span><span class="v">An asymptotic upper bound: how the <strong>number of operations</strong> grows as input size n → large. We drop constants and lower-order terms: <code class="ic">3n² + 40n + 7</code> is <code class="ic">O(n²)</code>. It answers "what happens when n doubles?" — not "how many milliseconds".</span></div>
+          <div class="kv"><span class="k">Common classes (fast → slow)</span><span class="v"><code class="ic">O(1)</code> constant (dict lookup, arithmetic) · <code class="ic">O(log n)</code> logarithmic (binary search, balanced BST) · <code class="ic">O(n)</code> linear (single pass) · <code class="ic">O(n log n)</code> linearithmic (good sorts, mergesort) · <code class="ic">O(n²)</code> quadratic (nested loops, bubble sort) · <code class="ic">O(2ⁿ)</code> exponential (subsets, naive Fibonacci) · <code class="ic">O(n!)</code> factorial (permutations).</span></div>
+          <div class="kv"><span class="k">The rules</span><span class="v">Loops multiply: two nested loops over n = O(n²) · sequential blocks add (keep the biggest) · recursion: count the <strong>number of calls × work per call</strong> · <code class="ic">log n</code> appears when the problem halves each step · amortized analysis: Python's list append is O(1) <em>amortized</em> (occasional resize).</span></div>
+          <div class="kv"><span class="k">Common mistakes</span><span class="v">Treating <code class="ic">x in list</code> as O(1) (it's O(n)) · forgetting hidden costs (<code class="ic">string += </code> in a loop is O(n²); use a list + join) · saying O(2n) (it's O(n)) · ignoring the sort inside your algorithm (<code class="ic">sorted()</code> is O(n log n)).</span></div>
+          <div class="kv"><span class="k">Space complexity</span><span class="v">Extra memory beyond the input: an auxiliary array = O(n), recursion depth = O(n) (can blow the stack — Python's default limit ~1000), memoization table = O(n) or O(n²). Trade space for time is the DP trade.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Reading a Python loop</span><span class="v"><code class="ic">for x in arr: ...</code> = O(n) · <code class="ic">for i in range(n): for j in range(n):</code> = O(n²) · <code class="ic">while l &lt; r:</code> shrinking a range = O(n) total · <code class="ic">dict/set</code> ops = O(1) average · <code class="ic">sort/sorted/heapify</code> = O(n log n) · <code class="ic">list.insert(0, x)</code> = O(n) (use deque).</span></div>
+          <div class="kv"><span class="k">Worst vs average vs amortized</span><span class="v">Big-O usually means worst case. Dict lookups are O(1) <em>average</em> (O(n) worst with hash collisions). <code class="ic">list.append</code> is O(1) amortized. State which you mean when it matters (interviews love this nuance).</span></div>
+          <div class="kv"><span class="k">The doubling test</span><span class="v">Quick intuition: if doubling n roughly doubles runtime → O(n) · quadruples → O(n²) · adds a constant → O(log n) · adds one step → O(1)-ish for practical n · doubles runtime → O(2ⁿ) (run away).</span></div>
+          <div class="kv"><span class="k">Growth chart</span><span class="v">Below: the classic curves on a log scale (each gridline = 10×). Note how O(2ⁿ) rockets past everything and O(n log n) hugs O(n) for small n — that's why it's "fast enough".</span></div>
+        </div>
+      </div>
+
+      <h3>Big-O growth chart (log scale)</h3>
+      <div class="playground">
+        <svg class="bigo-chart" id="bigoChart" viewBox="0 0 640 320" role="img" aria-label="Big O growth chart"></svg>
+        <div class="bigo-legend" id="bigoLegend"></div>
+        <p class="small muted">Y axis is logarithmic (gridlines at 1, 10, 100, 1000) so every curve is visible. The steepest slope wins as n grows — that's the whole point.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 ARRAYS ===================== -->
+  <section class="panel" id="arrays">
+    <header class="panel-head">
+      <h2>04 · Arrays &amp; Strings<sup>(10)</sup></h2>
+      <p class="sub">The workhorse — contiguous memory, O(1) index access.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Python list = dynamic array</span><span class="v"><code class="ic">arr[i]</code> O(1) · <code class="ic">arr.append(x)</code> O(1) amortized · <code class="ic">arr.pop()</code> O(1) · <code class="ic">arr.pop(0)</code> / <code class="ic">arr.insert(0, x)</code> <strong>O(n)</strong> (shifts everything — use deque) · <code class="ic">arr[i:j]</code> O(k) copy · <code class="ic">x in arr</code> O(n) · <code class="ic">arr.sort()</code> O(n log n) · <code class="ic">len(arr)</code> O(1).</span></div>
+          <div class="kv"><span class="k">Array problems live on indices</span><span class="v">Most array patterns are about <em>two pointers</em> moving across sorted/unsorted data: <code class="ic">l, r = 0, len(a) - 1</code> and shrink based on a comparison. Classic: two-sum (sorted), container with most water, remove duplicates.</span></div>
+          <div class="kv"><span class="k">Slicing is your friend</span><span class="v"><code class="ic">a[::-1]</code> reverse · <code class="ic">a[::2]</code> evens · <code class="ic">a[-3:]</code> last 3 · <code class="ic">a[:k]</code> first k. Readable and C-fast — prefer slicing over manual index loops where it fits. For rotation: <code class="ic">a[k:] + a[:k]</code>.</span></div>
+          <div class="kv"><span class="k">Strings are immutable</span><span class="v">Every "modification" copies — <code class="ic">s += c</code> in a loop is O(n²). Build with a list: <code class="ic">chars = []; chars.append(c); ''.join(chars)</code>, or a list comprehension. For counting: <code class="ic">collections.Counter(s)</code>. For searching: <code class="ic">s.find(sub)</code>, <code class="ic">s.startswith</code>.</span></div>
+          <div class="kv"><span class="k">The sliding window</span><span class="v">For subarray/substring problems ("longest window where…"): keep <code class="ic">left</code> and <code class="ic">right</code> pointers, expand right, shrink left while the constraint is violated. Each element enters and leaves once → <strong>O(n)</strong> total. Classic: longest substring without repeating characters, minimum window substring.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Prefix sums</span><span class="v">Precompute cumulative sums so any range sum is O(1): <code class="ic">prefix[i] = prefix[i-1] + arr[i]</code>, then <code class="ic">sum(a[l:r]) = prefix[r] - prefix[l-1]</code>. Powerhouse for "subarray sum equals k" and range-query problems.</span></div>
+          <div class="kv"><span class="k">Sorting + two pointers</span><span class="v">Many "find a pair/triplet" problems: sort first (O(n log n)), then walk pointers from both ends — O(n) per pass. Three-sum: fix one element, two-pointer the rest.</span></div>
+          <div class="kv"><span class="k">In-place mutation</span><span class="v">Problems say "do it in place" — write through a slow pointer while a fast pointer reads: <code class="ic">write = 0; for x in arr: if keep(x): arr[write] = x; write += 1</code>. Classic: remove duplicates, move zeros.</span></div>
+          <div class="kv"><span class="k">Matrix = array of arrays</span><span class="v"><code class="ic">grid[r][c]</code>, rows <code class="ic">len(grid)</code>, cols <code class="ic">len(grid[0])</code>. Traversals (spiral, diagonal) are index math — dry-run with a tiny example first. Grid BFS/DFS in §10 uses the same cells.</span></div>
+          <div class="kv"><span class="k">Amortized tricks</span><span class="v">The "stack of indices" pattern: maintain a stack of array indices to answer "next greater element" etc. in O(n) (monotonic stack, §7). And the "two passes" trick (left products × right products) for product-of-array-except-self in O(n) with O(1) extra.</span></div>
+        </div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>two-pointer + prefix-sum essentials</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">def two_sum_sorted(nums, target):
+    l, r = 0, len(nums) - 1
+    while l &lt; r:                          # O(n), sorted input
+        s = nums[l] + nums[r]
+        if s == target: return [l, r]
+        if s &lt; target: l += 1
+        else: r -= 1
+    return []
+
+def prefix_range_sum(arr):
+    p = [0]
+    for x in arr: p.append(p[-1] + x)     # O(n) build
+    return p
+# range sum arr[l:r] == p[r] - p[l]        # O(1) query</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 HASHING ===================== -->
+  <section class="panel" id="hashing">
+    <header class="panel-head">
+      <h2>05 · Hash Tables — dicts &amp; Sets<sup>(9)</sup></h2>
+      <p class="sub">O(1) average lookups — the single most impactful structure in Python.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The idea</span><span class="v">A hash function maps a key to a bucket; the bucket stores the value. Average O(1) for <code class="ic">get/set/delete/in</code>. Python's <code class="ic">dict</code> (key → value) and <code class="ic">set</code> (keys only) are both hash tables — insertion-ordered dicts since 3.7.</span></div>
+        <div class="kv"><span class="k">When to reach for it</span><span class="v"><strong>Lookup/convert</strong> — turn O(n) "find in list" into O(1): two-sum, contains-duplicate, first-unique-char · <strong>counting</strong> — <code class="ic">Counter</code> for frequencies · <strong>grouping</strong> — map keys to lists (anagrams, group by property) · <strong>caching/memoization</strong> — the DP backbone (§13).</span></div>
+        <div class="kv"><span class="k">The patterns</span><span class="v"><code class="ic">seen = set()</code> for visited-tracking (BFS/DFS, cycle detection) · <code class="ic">counts = Counter(s)</code> for frequencies · <code class="ic">d.get(k, 0) + 1</code> manual counting · <code class="ic">index = {v: i for i, v in enumerate(arr)}</code> for value→index maps · <code class="ic">defaultdict(list)</code> for grouping.</span></div>
+        <div class="kv"><span class="k">Keys must be hashable</span><span class="v">Immutable types only: int, str, tuple, frozenset. Lists/dicts/sets are unhashable — convert with <code class="ic">tuple(sorted(...))</code> or <code class="ic">frozenset</code>. Strings, sorted tuples, and frozen counters are the classic "canonical form" keys for anagram/duplicate-group problems.</span></div>
+        <div class="kv"><span class="k">The canonical-form trick</span><span class="v">Group things by a normalized representation: anagrams → <code class="ic">sorted(s)</code> or a character-count tuple · duplicate lines → <code class="ic">(r, c)</code> coordinate tuples · isomorphic strings → map pairs both ways.</span></div>
+        <div class="kv"><span class="k">Trade-offs</span><span class="v">Space O(n) for the table. Worst-case O(n) per op on pathological collisions (rare; Python randomizes hashes). Iteration order = insertion order in dicts. For memory-critical work, consider whether a sorted array + binary search (O(log n), O(1) space) suffices.</span></div>
+        <div class="kv"><span class="k">Counter methods worth knowing</span><span class="v"><code class="ic">c.most_common(k)</code> · <code class="ic">c - other</code> (multiset difference) · <code class="ic">c &amp; other</code> (intersection) · <code class="ic">c.update(iterable)</code> · <code class="ic">c.total()</code> (3.10+). Perfect for frequency puzzles and multiset comparisons.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>two-sum O(n) with a hash map</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">def two_sum(nums, target):
+    seen = {}                       # value -> index
+    for i, x in enumerate(nums):
+        want = target - x
+        if want in seen:
+            return [seen[want], i]  # O(1) lookup
+        seen[x] = i
+    return []                       # O(n) time, O(n) space</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 LINKED LISTS ===================== -->
+  <section class="panel" id="linked">
+    <header class="panel-head">
+      <h2>06 · Linked Lists<sup>(8)</sup></h2>
+      <p class="sub">Nodes chained by pointers — O(1) inserts, O(n) access.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The model</span><span class="v">Each node holds a value and a pointer to the next (<code class="ic">next</code>); a doubly linked list also points <code class="ic">prev</code>. No built-in in Python — you write the class (or use <code class="ic">collections.deque</code>, a doubly linked list). Access is O(n); insertion/deletion <em>given a node</em> is O(1) — the opposite trade of arrays.</span></div>
+        <div class="kv"><span class="k">The node class</span><span class="v"><code class="ic">class ListNode: def __init__(self, val=0, nxt=None): self.val = val; self.next = nxt</code>. Interviewees are often given this. Practice writing it and the boilerplate traversals from memory.</span></div>
+        <div class="kv"><span class="k">Dummy-head trick</span><span class="v">When the head might change (deletions, reordering), create <code class="ic">dummy = ListNode(0); dummy.next = head</code> and return <code class="ic">dummy.next</code> — removes all the "is it the first node?" special cases. Use it in almost every linked-list problem.</span></div>
+        <div class="kv"><span class="k">Reversal — the rite of passage</span><span class="v">Iterative: three pointers <code class="ic">prev, curr, nxt</code>, flip links, advance. Recursive: reverse the rest, point the tail at the current. Reverse a sub-list (between positions) and reverse-k-groups are the advanced versions.</span></div>
+        <div class="kv"><span class="k">Fast &amp; slow pointers</span><span class="v"><code class="ic">slow</code> moves 1 step, <code class="ic">fast</code> moves 2: when fast reaches the end, slow is at the <strong>middle</strong> · to detect a <strong>cycle</strong>, if fast ever meets slow there's a loop (Floyd's) · to find the k-th from the end, start fast k ahead. These convert O(n²) patterns into one O(n) pass.</span></div>
+        <div class="kv"><span class="k">Merging &amp; comparing</span><span class="v">Merge two sorted lists with a dummy head and two walkers · detect intersection by walking both lists (or aligning lengths) · palindrome check: reverse the second half via fast/slow then compare.</span></div>
+        <div class="kv"><span class="k">Complexity notes</span><span class="v">Access/search O(n) · insert/delete at known node O(1) · insert/delete at end O(n) for singly (must walk) — use a tail pointer or deque · space O(n) for the nodes themselves; reversal/cycle-detection use O(1) extra.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>reverse a linked list (iterative)</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">class ListNode:
+    def __init__(self, val=0, nxt=None):
+        self.val, self.next = val, nxt
+
+def reverse_list(head):
+    prev, curr = None, head
+    while curr:
+        nxt = curr.next        # save before breaking the link
+        curr.next = prev       # flip
+        prev, curr = curr, nxt # advance
+    return prev                # new head — O(n) time, O(1) space</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 STACKS & QUEUES ===================== -->
+  <section class="panel" id="stackqueue">
+    <header class="panel-head">
+      <h2>07 · Stacks &amp; Queues<sup>(8)</sup></h2>
+      <p class="sub">LIFO and FIFO — small rules, huge power.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Stack (LIFO)</span><span class="v">Push/pop at the same end. Python: a plain <code class="ic">list</code> (<code class="ic">append/pop</code> both O(1)) or <code class="ic">deque</code>. Use for: matching/balancing (parentheses), undo stacks, DFS (explicit), backtracking, monotonic patterns, "next greater element", and expression evaluation.</span></div>
+        <div class="kv"><span class="k">Queue (FIFO)</span><span class="v">Push at one end, pop at the other. <code class="ic">collections.deque</code>: <code class="ic">append / popleft</code> both O(1). Use for: BFS (§10), level-order traversal, task scheduling, sliding-window maximum (monotonic deque). Never <code class="ic">list.pop(0)</code> — O(n).</span></div>
+        <div class="kv"><span class="k">The matching pattern</span><span class="v">For "does it balance?" — push openers, pop and compare on closers; any mismatch or leftover = invalid. Parentheses, brackets, XML tags, "is this sequence well-formed". One stack, O(n), O(n) space.</span></div>
+        <div class="kv"><span class="k">Monotonic stack</span><span class="v">Keep the stack sorted (increasing or decreasing) by value. O(n) total because each element is pushed and popped once. Solves "next greater element", "daily temperatures", "largest rectangle in histogram" in O(n) where brute force is O(n²).</span></div>
+        <div class="kv"><span class="k">Deque as both</span><span class="v"><code class="ic">from collections import deque; d = deque()</code> — <code class="ic">append, appendleft, pop, popleft</code> all O(1). Rotate: <code class="ic">d.rotate(k)</code>. Bounded: <code class="ic">deque(maxlen=n)</code> auto-drops the oldest — handy for rolling windows.</span></div>
+        <div class="kv"><span class="k">Two-stack tricks</span><span class="v">"Min stack" (push + keep a parallel min stack) · "queue from two stacks" (one for push, one for pop, empty into the pop stack on demand) · "implement stack with queues" — classic interview warm-ups that teach structure reuse.</span></div>
+        <div class="kv"><span class="k">Priority variant</span><span class="v">A queue that pops the <em>highest priority</em> item is a priority queue — that's a heap (§9), implemented with <code class="ic">heapq</code>. Different animal from FIFO; don't confuse them in design discussions.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>valid parentheses + monotonic stack</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">def is_valid(s: str) -&gt; bool:
+    pairs = {')': '(', ']': '[', '}': '{'}
+    stack = []
+    for ch in s:
+        if ch in pairs:                      # closer
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+        else:
+            stack.append(ch)                 # opener
+    return not stack                         # nothing left open
+
+def next_greater(nums):
+    stack, out = [], [-1] * len(nums)        # monotonic decreasing
+    for i, x in enumerate(nums):
+        while stack and nums[stack[-1]] &lt; x:
+            out[stack.pop()] = x
+        stack.append(i)
+    return out                               # O(n)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 TREES ===================== -->
+  <section class="panel" id="trees">
+    <header class="panel-head">
+      <h2>08 · Trees &amp; Binary Search Trees<sup>(10)</sup></h2>
+      <p class="sub">Hierarchies, sorted containers, and the recursion playground.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Terminology</span><span class="v"><strong>root</strong> (top) · <strong>node</strong> with <code class="ic">left/right</code> children · <strong>leaf</strong> (no children) · <strong>height</strong> (longest root→leaf path) · <strong>depth</strong> of a node · <strong>balanced</strong> (left/right heights differ ≤ 1 — guarantees O(log n) ops). A <strong>binary tree</strong> has ≤ 2 children per node.</span></div>
+          <div class="kv"><span class="k">Traversals</span><span class="v"><strong>Pre-order</strong> (root, left, right) — copy/serialize · <strong>In-order</strong> (left, root, right) — sorted output for a BST! · <strong>Post-order</strong> (left, right, root) — delete/teardown, bottom-up DP · <strong>Level-order</strong> (BFS by depth) — "right side view", min depth. All are the same recursion with the visit line moved.</span></div>
+          <div class="kv"><span class="k">The recursion template</span><span class="v">Every tree problem is: <code class="ic">def solve(node): if not node: return base; left = solve(node.left); right = solve(node.right); return combine(node, left, right)</code>. Learn it once — it solves depth, balance, LCA, diameter, and most tree problems.</span></div>
+          <div class="kv"><span class="k">BST invariant</span><span class="v">Left subtree values &lt; node &lt; right subtree values (for all nodes). This ordering gives O(h) search/insert/delete — O(log n) balanced, O(n) worst-case degenerate (sorted insertion = a linked list). Search: compare and descend — the binary-search structure made concrete.</span></div>
+          <div class="kv"><span class="k">BST ops</span><span class="v">Search: loop left/right by comparison · insert: search for the gap, attach · delete: find the node; if it has two children, replace with the in-order successor · validate: carry a (low, high) range down the recursion, or check in-order is sorted.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Balanced trees</span><span class="v">AVL and Red-Black trees self-balance on insert/delete to keep O(log n). Python's <code class="ic">sortedcontainers.SortedList</code> (third-party) is a balanced tree — in interviews you'd mention the structure, not implement it.</span></div>
+          <div class="kv"><span class="k">Heaps are trees too</span><span class="v">A binary <strong>heap</strong> (§9) is a complete binary tree stored in an array — min at the root, parents ≤ children. Priority queues are heaps.</span></div>
+          <div class="kv"><span class="k">N-ary &amp; trie</span><span class="v">Trees with arbitrary children (<code class="ic">children: list</code>) — generic recursion still applies. A <strong>trie</strong> (prefix tree) stores strings char-by-char for prefix lookups and autocomplete — O(L) per op where L = word length.</span></div>
+          <div class="kv"><span class="k">Common problems</span><span class="v">Max depth (height) · invert tree · symmetric tree · diameter (longest path) · lowest common ancestor · path sum (with backtracking) · serialize/deserialize · k-th smallest in BST (in-order) · validate BST · level-order with a queue · right side view.</span></div>
+          <div class="kv"><span class="k">Iterative traversals</span><span class="v">Recursion is fine for balanced trees (depth O(log n)); a degenerate tree can blow the stack. The iterative versions use an explicit stack (DFS) or queue (BFS) — know at least the level-order queue version and the in-order stack version.</span></div>
+        </div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>tree recursion — max depth + validate BST</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def max_depth(root):
+    if not root: return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))
+
+def is_valid_bst(root, lo=float('-inf'), hi=float('inf')):
+    if not root: return True
+    if not (lo &lt; root.val &lt; hi): return False
+    return (is_valid_bst(root.left, lo, root.val)
+            and is_valid_bst(root.right, root.val, hi))</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 HEAPS ===================== -->
+  <section class="panel" id="heaps">
+    <header class="panel-head">
+      <h2>09 · Heaps &amp; Priority Queues<sup>(8)</sup></h2>
+      <p class="sub">Always grab the min/max — O(log n) at a time.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The heap property</span><span class="v">A complete binary tree where every parent ≤ its children (min-heap). The smallest value is always at the root, retrievable in O(1); insert and extract-min cost O(log n). Python's <code class="ic">heapq</code> is a min-heap; negate values for a max-heap.</span></div>
+        <div class="kv"><span class="k">heapq in practice</span><span class="v"><code class="ic">heapq.heappush(h, x)</code> O(log n) · <code class="ic">heapq.heappop(h)</code> O(log n) · <code class="ic">heapq.heapify(list)</code> O(n) · <code class="ic">heapq.nlargest(k, it)</code> / <code class="ic">nsmallest</code> · <code class="ic">heapreplace</code>, <code class="ic">heappushpop</code>. Tuples work as items (compare by first element) — great for <code class="ic">(priority, value)</code>.</span></div>
+        <div class="kv"><span class="k">Top-K pattern</span><span class="v">"k largest/smallest/frequent elements": keep a heap of size k — push and pop the extreme each time → O(n log k) instead of O(n log n) for a full sort. k-th largest, top k frequent words, median from data stream (two heaps: max-heap + min-heap).</span></div>
+        <div class="kv"><span class="k">Merging &amp; scheduling</span><span class="v">Merge k sorted lists/arrays: push each list's head, pop the min, push its next — O(total log k) · task scheduling with cooldowns · Dijkstra's shortest path (§10) is a priority-queue algorithm.</span></div>
+        <div class="kv"><span class="k">Heap vs sort</span><span class="v">Need everything sorted → <code class="ic">sorted()</code> (O(n log n), done). Need only the top k, or items arrive incrementally → heap. Need the min repeatedly with interleaved pushes (Dijkstra, merging) → heap. Heaps are about <em>streaming</em> order, sorts about <em>complete</em> order.</span></div>
+        <div class="kv"><span class="k">Heap sort</span><span class="v">Build a heap (O(n)), extract-min n times (O(n log n)). In-place, O(1) extra space, not stable. Mostly a conceptual building block — Python's Timsort beats it in practice for real data.</span></div>
+        <div class="kv"><span class="k">Complexity recap</span><span class="v">Access min O(1) · insert/extract O(log n) · build O(n) · space O(n). Compared with a sorted array: heap has slower "find exact element" (O(n) vs O(log n) via bisect) but faster insert (O(log n) vs O(n)). Choose by operation mix.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>k largest elements with a heap</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">import heapq
+
+def top_k(nums, k):
+    heap = []
+    for x in nums:                       # O(n) total
+        heapq.heappush(heap, x)          # O(log k)
+        if len(heap) &gt; k:
+            heapq.heappop(heap)          # keep the k largest
+    return heap                          # heap[0] is the k-th largest
+
+def top_k_clean(nums, k):
+    return heapq.nlargest(k, nums)       # same idea, built in</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 GRAPHS ===================== -->
+  <section class="panel" id="graphs">
+    <header class="panel-head">
+      <h2>10 · Graphs — BFS, DFS &amp; Friends<sup>(10)</sup></h2>
+      <p class="sub">Everything connected: grids, networks, dependencies.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Representations</span><span class="v"><strong>Adjacency list</strong> — the default: <code class="ic">{node: [neighbors]}</code> or <code class="ic">defaultdict(list)</code>. <strong>Edge list</strong> — pairs. <strong>Adjacency matrix</strong> — dense graphs, O(V²) space. Grids are implicit graphs: cells are nodes, 4/8 neighbors are edges. Build the adjacency list from edges: <code class="ic">g[a].append(b); g[b].append(a)</code> (undirected).</span></div>
+          <div class="kv"><span class="k">DFS (depth-first)</span><span class="v">Explore as deep as possible, backtrack. Recursive (simple) or explicit stack. Use for: connectivity/component counting, cycle detection, topological sort, path existence, and grid "islands". Track <code class="ic">visited</code> to avoid revisits — O(V + E) time.</span></div>
+          <div class="kv"><span class="k">BFS (breadth-first)</span><span class="v">Explore level by level with a queue. Use for: <strong>shortest path in unweighted graphs</strong>, level-order, "minimum moves/steps", nearest-cell problems (multi-source BFS). Each node enqueued once → O(V + E). Distance tracking: <code class="ic">dist = {start: 0}</code>.</span></div>
+          <div class="kv"><span class="k">BFS vs DFS — the decision</span><span class="v">Shortest path / fewest steps / level order → <strong>BFS</strong> · any path / exhaustiveness / hierarchy / recursion-friendly → <strong>DFS</strong>. Grid problems: "number of islands" works with either; "shortest path to target" wants BFS.</span></div>
+          <div class="kv"><span class="k">Topological sort</span><span class="v">Linear order where every edge goes forward — for dependency graphs (course prerequisites, build steps). Two ways: DFS with a post-order stack, or Kahn's algorithm (repeatedly remove nodes with in-degree 0). A cycle means no valid order (detectable!).</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Shortest paths (weighted)</span><span class="v"><strong>Dijkstra</strong>: BFS with a priority queue, O((V+E) log V) — positive weights only · <strong>Bellman-Ford</strong>: handles negative weights, O(V·E) · <strong>Floyd-Warshall</strong>: all pairs, O(V³). BFS covers the common unweighted case; Dijkstra covers the weighted interview case.</span></div>
+          <div class="kv"><span class="k">Union-Find (disjoint set)</span><span class="v">Fast "are these two nodes connected?" with near-O(1) amortized ops. Classic for: dynamic connectivity, number of connected components, redundant connections, Kruskal's MST. Implementation: parent array + path compression + union by rank.</span></div>
+          <div class="kv"><span class="k">Cycles</span><span class="v">Directed: DFS with a recursion stack (a node on the current path reappears) or Kahn's (leftover nodes = cycle). Undirected: DFS skipping the parent, or union-find (an edge connecting two already-connected nodes is a cycle).</span></div>
+          <div class="kv"><span class="k">Grid BFS/DFS template</span><span class="v">Visited via a set of tuples or an in-place mark (<code class="ic">grid[r][c] = '0'</code>) · neighbors via the 4-direction deltas · bounds-check every neighbor · count components, flood-fill, or distance. The "number of islands" problem is this template.</span></div>
+          <div class="kv"><span class="k">Complexity</span><span class="v">Both traversals visit each node and edge once: <strong>O(V + E)</strong> time, O(V) space for visited + queue/stack. Building the adjacency list is also O(V + E). With n nodes and n² edges (dense), that's O(n²) — grid problems with n cells are O(n).</span></div>
+        </div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>BFS shortest path + grid islands</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">from collections import deque
+
+def bfs_shortest(graph, start, target):        # unweighted
+    q = deque([(start, 0)])
+    seen = {start}
+    while q:
+        node, d = q.popleft()
+        if node == target: return d
+        for nb in graph[node]:
+            if nb not in seen:
+                seen.add(nb)
+                q.append((nb, d + 1))
+    return -1
+
+def num_islands(grid):                          # grid DFS flood-fill
+    if not grid: return 0
+    R, C = len(grid), len(grid[0])
+    def dfs(r, c):
+        if not (0 &lt;= r &lt; R and 0 &lt;= c &lt; C) or grid[r][c] != '1':
+            return
+        grid[r][c] = '0'                        # mark visited in place
+        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):
+            dfs(r + dr, c + dc)
+    return sum(dfs(r, c) for r in range(R) for c in range(C) if grid[r][c] == '1')</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 SORTING ===================== -->
+  <section class="panel" id="sorting">
+    <header class="panel-head">
+      <h2>11 · Sorting Algorithms<sup>(8)</sup></h2>
+      <p class="sub">The classic five — and when to just call <code>sorted()</code>. Live visualizer below.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Bubble sort — O(n²)</span><span class="v">Repeatedly swap adjacent out-of-order pairs; the largest "bubbles" to the end each pass. Stable, in-place, O(1) space. Early-exit when a pass swaps nothing. Slow — you implement it to prove you understand swaps.</span></div>
+          <div class="kv"><span class="k">Selection sort — O(n²)</span><span class="v">Find the min of the unsorted part, swap it into place. O(n²) comparisons but only O(n) swaps — good when writes are expensive. Not stable. Simple, and the "always one element lands home" intuition.</span></div>
+          <div class="kv"><span class="k">Insertion sort — O(n²), O(n) best</span><span class="v">Take each element and insert it into the sorted prefix, shifting as needed. Nearly sorted data → O(n). Stable, in-place, great for small arrays (n ≤ ~50) — it's the base case inside Timsort and mergesort.</span></div>
+          <div class="kv"><span class="k">Merge sort — O(n log n)</span><span class="v">Divide, sort halves, merge with two pointers. Always O(n log n) — no bad cases. Stable. Needs O(n) auxiliary space. The template for "sort a linked list" and counting inversions.</span></div>
+          <div class="kv"><span class="k">Quick sort — O(n log n) avg</span><span class="v">Pick a pivot, partition (smaller | pivot | larger), recurse. In-place, average O(n log n), worst O(n²) on bad pivots (randomized pivot fixes). Not stable. Fastest in practice for in-memory arrays; also the basis for quick-select (k-th smallest in O(n) average).</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Stability</span><span class="v">A sort is <strong>stable</strong> if equal elements keep their relative order — essential when sorting by multiple keys ("by date, then by name": sort twice, stable second sort preserves the first). Bubble, insertion, merge are stable; selection, quick aren't.</span></div>
+          <div class="kv"><span class="k">Python's Timsort</span><span class="v"><code class="ic">list.sort()</code> and <code class="ic">sorted()</code> use <strong>Timsort</strong>: a hybrid of merge + insertion that exploits already-sorted runs. O(n log n) worst, <strong>O(n) on sorted/nearly-sorted data</strong>, stable, adaptive. In interviews: <em>always</em> reach for <code class="ic">sorted()</code> unless the problem is specifically about implementing sorting.</span></div>
+          <div class="kv"><span class="k">Sorting with keys</span><span class="v"><code class="ic">sorted(items, key=lambda x: x['age'])</code> · multi-key: <code class="ic">key=lambda x: (-x.score, x.name)</code> · reverse · <code class="ic">sort</code> in place vs <code class="ic">sorted</code> new list. Sorting a dict's items: <code class="ic">sorted(d.items(), key=lambda kv: kv[1])</code>.</span></div>
+          <div class="kv"><span class="k">When not to sort</span><span class="v">Counting/bucketing when values are small ints (O(n) counting sort conceptually) · hash-map grouping instead of sort for anagrams · heaps for top-k · <code class="ic">bisect</code> to insert into an already-sorted list.</span></div>
+          <div class="kv"><span class="k">Visualizer</span><span class="v">Below: run any of the five on a random array. Watch the comparisons (orange), swaps (yellow), and sorted prefix (green). Compare the step counters — merge sort's divide-and-conquer vs bubble's quadratic grind tells the whole story.</span></div>
+        </div>
+      </div>
+
+      <h3>Sorting visualizer</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>ALGORITHM
+            <select id="sortAlgo">
+              <option value="bubble">Bubble</option>
+              <option value="selection">Selection</option>
+              <option value="insertion">Insertion</option>
+              <option value="merge">Merge</option>
+              <option value="quick">Quick</option>
+            </select>
+          </label>
+          <label>SPEED
+            <select id="sortSpeed">
+              <option value="2">2× fast</option>
+              <option value="8" selected>1× normal</option>
+              <option value="30">slow-mo</option>
+            </select>
+          </label>
+          <button class="btn-run" id="sortRun" type="button">▶ SORT</button>
+          <button class="btn-run secondary" id="sortShuffle" type="button">⇄ SHUFFLE</button>
+          <button class="btn-run danger" id="sortStop" type="button">■ STOP</button>
+        </div>
+        <div class="sort-stage" id="sortStage"></div>
+        <div class="sort-stats">
+          <span class="sort-stat">steps <b id="sortSteps">0</b></span>
+          <span class="sort-stat">comparisons <b id="sortComps">0</b></span>
+          <span class="sort-stat">writes <b id="sortWrites">0</b></span>
+          <span class="sort-stat" style="color:var(--muted-foreground)">final array: <b id="sortCheck" style="color:var(--muted-foreground)">—</b></span>
+        </div>
+        <div class="console-box" id="sortLog" style="min-height:0;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 SEARCHING ===================== -->
+  <section class="panel" id="searching">
+    <header class="panel-head">
+      <h2>12 · Searching — Linear &amp; Binary<sup>(8)</sup></h2>
+      <p class="sub">Binary search halves the space each step — O(log n). Step visualizer below.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Linear search</span><span class="v">Scan every element: O(n). Python's <code class="ic">in</code>, <code class="ic">list.index</code>, <code class="ic">str.find</code> are linear. Optimal when the data is unsorted and you search once. If you search repeatedly, pay O(n log n) to sort or O(n) to build a set once, then O(1)/O(log n) per query.</span></div>
+        <div class="kv"><span class="k">Binary search — the invariant</span><span class="v">Works on <strong>sorted</strong> data: maintain <code class="ic">lo ≤ hi</code>, compute <code class="ic">mid = (lo + hi) // 2</code>, compare, and discard the half that can't contain the target. Each step halves the range → O(log n). The invariant to state out loud: "the answer is in [lo, hi]".</span></div>
+        <div class="kv"><span class="k">The template that never offends</span><span class="v"><code class="ic">lo, hi = 0, len(a) - 1; while lo &lt;= hi: mid = (lo + hi) // 2; if a[mid] == target: return mid; elif a[mid] &lt; target: lo = mid + 1; else: hi = mid - 1; return -1</code>. Off-by-ones come from the <code class="ic">while lo &lt;= hi</code> vs <code class="ic">lo &lt; hi</code> choice and whether you move past <code class="ic">mid</code>. Pick one template, memorize it, never improvise.</span></div>
+        <div class="kv"><span class="k">Variants</span><span class="v">First/last occurrence (don't return on match — keep searching) · lower/upper bound (<code class="ic">bisect_left / bisect_right</code>) · search in rotated sorted array (compare mid against the ends to find which half is sorted) · search in a sorted matrix (treat as one array, or walk from a corner) · binary search on the <em>answer</em> (minimize "feasible" — e.g. koko eats bananas, split array largest sum).</span></div>
+        <div class="kv"><span class="k">Python's bisect</span><span class="v"><code class="ic">bisect.bisect_left(a, x)</code> — index where x would go (first position ≥ x) · <code class="ic">bisect_right</code> — first position > x · <code class="ic">bisect.insort</code> — insert keeping order (O(n) due to the list shift). These implement lower/upper bound for you and are the tool for "insert into sorted list", "count of elements in a range", "closest value".</span></div>
+        <div class="kv"><span class="k">Why log n matters</span><span class="v">Searching 1 billion sorted items: linear = 10⁹ steps; binary = 30. That's the difference between 10 seconds and a blink. Any time you can halve the space, you win the log.</span></div>
+        <div class="kv"><span class="k">Searching in trees</span><span class="v">BST search is binary search on a tree — O(h) · balanced → O(log n) · heap doesn't support fast arbitrary search (O(n)) — use a dict for indexes if needed · hash tables give O(1) for exact keys but no ordering.</span></div>
+      </div>
+
+      <h3>Binary search visualizer</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>TARGET
+            <input type="number" id="bsTarget" value="25" style="width:90px;">
+          </label>
+          <button class="btn-run" id="bsRun" type="button">▶ SEARCH</button>
+          <button class="btn-run secondary" id="bsStep" type="button">STEP ▸</button>
+          <button class="btn-run danger" id="bsReset" type="button">RESET</button>
+          <span class="kbd-hint">sorted array: 1 … 49 step 3 (16 values)</span>
+        </div>
+        <div class="bs-array" id="bsArray"></div>
+        <div class="console-box" id="bsLog" style="min-height:0;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 13 RECURSION & DP ===================== -->
+  <section class="panel" id="recursion">
+    <header class="panel-head">
+      <h2>13 · Recursion &amp; Dynamic Programming<sup>(9)</sup></h2>
+      <p class="sub">Break big problems into the same smaller problem — then stop recomputing.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Recursion in three parts</span><span class="v">1. <strong>Base case</strong> — the smallest input, answered directly (stops the recursion) · 2. <strong>Recursive case</strong> — express f(n) in terms of f(smaller) · 3. <strong>Progress</strong> — every call moves toward the base. If a solution is missing any of these, it's wrong or infinite.</span></div>
+          <div class="kv"><span class="k">Thinking recursively</span><span class="v">Don't trace the whole call tree — trust the leap of faith: assume the smaller call works, combine its result. Practice on: factorial, Fibonacci, permutations, subsets, tree traversals, backtracking puzzles.</span></div>
+          <div class="kv"><span class="k">Backtracking</span><span class="v">Recursion + undo: make a choice, recurse, unmake it. The template for <strong>subsets, permutations, combinations, N-queens, sudoku, word search</strong>. Structure: <code class="ic">def bt(path, options): if complete: record; return; for choice in options: make; bt(path+choice, rest); undo</code>. Usually O(branching^depth) — the constraints heuristic (§2) applies.</span></div>
+          <div class="kv"><span class="k">Dynamic programming — what it is</span><span class="v">Optimization over <strong>overlapping subproblems</strong>: the same smaller problems get solved again and again (Fibonacci's exponential blow-up). DP stores their answers and reuses them. If your recursion recomputes the same states, you can memoize; if you can order states bottom-up, you can tabulate.</span></div>
+          <div class="kv"><span class="k">The 5-step recipe</span><span class="v">1. Define the <strong>state</strong> (what does dp[i] / dp[i][j] mean?) · 2. Write the <strong>recurrence</strong> (how dp[i] relates to smaller states) · 3. <strong>Base cases</strong> · 4. Compute order (top-down memo or bottom-up loop) · 5. Extract the answer. State definition is 80% of the difficulty.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Memoization (top-down)</span><span class="v">Recursion + cache: <code class="ic">@functools.lru_cache</code> or a dict keyed by the state. Easiest to write (it's just recursion + a dict); risk of recursion-depth limits. The demo below shows the call-count explosion it prevents.</span></div>
+          <div class="kv"><span class="k">Tabulation (bottom-up)</span><span class="v">Fill a table in dependency order: <code class="ic">dp = [0] * (n+1); dp[0], dp[1] = 0, 1; for i in range(2, n+1): dp[i] = dp[i-1] + dp[i-2]</code>. No recursion, predictable time/space, and you can often shrink the table to O(1) rolling variables (only the last few states matter).</span></div>
+          <div class="kv"><span class="k">Classic problems</span><span class="v">Climbing stairs · house robber (adjacent skip) · coin change (min coins / ways) · longest increasing subsequence · longest common subsequence (2D table) · knapsack (2D, item × capacity) · edit distance · partition equal subset sum. Each teaches a distinct state shape — learn them as <em>shapes</em>, not answers.</span></div>
+          <div class="kv"><span class="k">Recognizing DP</span><span class="v">"How many ways…", "minimum/maximum cost…", "can we partition…", "longest/shortest subsequence…" with overlapping subproblems and an optimal-substructure (best answer built from best sub-answers). Not every optimization is DP — greedy works when local choice is globally optimal (interval scheduling, coin change with canonical coins).</span></div>
+          <div class="kv"><span class="k">Complexity</span><span class="v">Time = number of states × work per state · space = table size (shrinkable). Fibonacci memo: O(n) time vs O(2ⁿ) naive. The demo proves it with real call counts.</span></div>
+        </div>
+      </div>
+
+      <h3>Fibonacci — recursion vs memoization (live call counts)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>n = <input type="number" id="fibN" value="25" min="5" max="30" style="width:80px;"></label>
+          <button class="btn-run" id="fibRun" type="button">▶ COUNT CALLS</button>
+        </div>
+        <div class="fib-bars" id="fibBars"></div>
+        <div class="fib-log" id="fibLog"></div>
+        <p class="small muted">Naive recursive fib(n) calls itself an exponential number of times; memoized, each state is computed once. For n = 25: ~240k calls vs ~49.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 14 PATTERNS ===================== -->
+  <section class="panel" id="patterns">
+    <header class="panel-head">
+      <h2>14 · Problem-Solving Patterns<sup>(12)</sup></h2>
+      <p class="sub">The twelve shapes most interview problems fit into. Name the pattern → the solution half-writes itself.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">1 · Two pointers</span><span class="v">Left + right closing in (sorted pairs, container with most water, three-sum) or same-direction fast/slow (remove duplicates in place). <strong>Detect:</strong> sorted array + pair/triplet · <strong>Cost:</strong> O(n), O(1) space.</span></div>
+        <div class="kv"><span class="k">2 · Sliding window</span><span class="v">Fixed or variable-length window over contiguous subarrays/substrings ("longest substring without repeating", "max sum of k", "minimum window"). <strong>Detect:</strong> "subarray/substring" + "longest/shortest/contains" · <strong>Cost:</strong> O(n).</span></div>
+        <div class="kv"><span class="k">3 · Hash map / counting</span><span class="v">O(1) lookup and frequency counting: two-sum, anagrams, first unique char, group anagrams, subarray-sum-equals-k (prefix sums in a map). <strong>Detect:</strong> "find/find all/count" + duplicates, frequencies, complements · <strong>Cost:</strong> O(n) time, O(n) space.</span></div>
+        <div class="kv"><span class="k">4 · Prefix sum</span><span class="v">Cumulative array for O(1) range sums; combined with a hash map for "subarray sum = k" and 2D range queries. <strong>Detect:</strong> range sum, subarray sum conditions.</span></div>
+        <div class="kv"><span class="k">5 · Fast &amp; slow pointers</span><span class="v">Cycle detection (linked lists, happy number), find middle, find k-th from end. <strong>Detect:</strong> linked lists, loops, "does it repeat?" · <strong>Cost:</strong> O(n), O(1) space.</span></div>
+        <div class="kv"><span class="k">6 · Merge intervals</span><span class="v">Sort by start, then merge overlaps: merge intervals, insert interval, meeting rooms, interval intersection. <strong>Detect:</strong> intervals/meetings/time ranges · <strong>Cost:</strong> O(n log n) (the sort).</span></div>
+        <div class="kv"><span class="k">7 · Monotonic stack / deque</span><span class="v">Next greater element, daily temperatures, largest rectangle in histogram, sliding window maximum (monotonic deque). <strong>Detect:</strong> "next greater/smaller", "maximum in window" · <strong>Cost:</strong> O(n).</span></div>
+        <div class="kv"><span class="k">8 · BFS / DFS on graphs &amp; grids</span><span class="v">Islands, shortest path, word ladder, rotten oranges, clone graph, course schedule (topological). <strong>Detect:</strong> grids, adjacency, "connected", "shortest", "dependencies" · <strong>Cost:</strong> O(V + E).</span></div>
+        <div class="kv"><span class="k">9 · Backtracking</span><span class="v">Subsets, permutations, combinations, letter combinations, N-queens, word search. <strong>Detect:</strong> "all combinations/permutations/subsets", constraint puzzles · <strong>Cost:</strong> exponential — prune hard.</span></div>
+        <div class="kv"><span class="k">10 · Dynamic programming</span><span class="v">Climbing stairs, house robber, coin change, LCS, knapsack, edit distance. <strong>Detect:</strong> "how many ways", "min/max cost", overlapping subproblems · <strong>Cost:</strong> states × work.</span></div>
+        <div class="kv"><span class="k">11 · Binary search (incl. on answer)</span><span class="v">Classic sorted search + "minimize the maximum" / "feasibility" problems (koko, split array, capacity-to-ship). <strong>Detect:</strong> sorted data, or monotone feasibility · <strong>Cost:</strong> O(log n) (× O(n) feasibility).</span></div>
+        <div class="kv"><span class="k">12 · Union-Find &amp; topological</span><span class="v">Dynamic connectivity, number of provinces, redundant connection, course schedule II. <strong>Detect:</strong> "connected components", "prerequisites/order" · <strong>Cost:</strong> near O(α(n)) per op.</span></div>
+      </div>
+      <div class="note"><span class="nt">Pattern-first practice</span><p>When you meet a new problem, ask: <em>sorted? → pointers/binary search · contiguous? → sliding window · counting/lookup? → hash · graph/grid? → BFS/DFS · all combinations? → backtracking · overlapping subproblems? → DP</em>. Naming the pattern is 50% of the solution.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 15 TOOLKIT ===================== -->
+  <section class="panel" id="toolkit">
+    <header class="panel-head">
+      <h2>15 · Python Toolkit for DSA<sup>(9)</sup></h2>
+      <p class="sub">The standard library pieces that implement data structures for you.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">list</span><span class="v">Dynamic array: <code class="ic">append/pop</code> O(1) · <code class="ic">insert(0, …)/pop(0)</code> O(n) — avoid · <code class="ic">sort()</code> O(n log n) Timsort · slicing O(k) · <code class="ic">reversed</code>, <code class="ic">enumerate</code>, <code class="ic">zip</code>.</span></div>
+          <div class="kv"><span class="k">dict / set</span><span class="v">O(1) average get/set/in · <code class="ic">setdefault</code>, <code class="ic">get(k, default)</code>, <code class="ic">Counter</code>, <code class="ic">defaultdict</code> · keys must be hashable (tuples/frozensets for compound keys).</span></div>
+          <div class="kv"><span class="k">collections.deque</span><span class="v">O(1) append/appendleft/pop/popleft — stacks, queues, BFS, sliding-window maximum. <code class="ic">maxlen</code> auto-drops. The <em>only</em> O(1) queue in the stdlib.</span></div>
+          <div class="kv"><span class="k">heapq</span><span class="v">Min-heap: <code class="ic">heappush, heappop, heapify, nlargest, nsmallest, heapreplace</code>. Max-heap by negating. Priority queues, Dijkstra, top-k, merge k lists.</span></div>
+          <div class="kv"><span class="k">bisect</span><span class="v"><code class="ic">bisect_left/right</code> — O(log n) search in sorted lists; <code class="ic">insort</code> — insert (O(n) shift). Lower/upper bound, range counts, insertion points.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">functools.lru_cache / cache</span><span class="v">One-line memoization: <code class="ic">@lru_cache(maxsize=None)</code> on a recursive function turns exponential DP into O(states). The fastest way to write top-down DP in Python.</span></div>
+          <div class="kv"><span class="k">itertools</span><span class="v"><code class="ic">combinations, permutations, product, accumulate, chain, groupby, pairwise, batched</code> — many "generate all X" problems are one itertools call (then filter). <code class="ic">accumulate</code> is prefix sums in one line.</span></div>
+          <div class="kv"><span class="k">sorted() &amp; key</span><span class="v"><code class="ic">sorted(xs, key=lambda x: (-x[1], x[0]))</code> — multi-key, negate for descending · <code class="ic">max/min(xs, key=…)</code> · <code class="ic">sorted(set(xs))</code> dedup+sort · stable — sort twice for "by date then by name".</span></div>
+          <div class="kv"><span class="k">strings</span><span class="v">Immutable — build with <code class="ic">[]</code> + <code class="ic">''.join</code> · <code class="ic">ord/chr</code> · <code class="ic">s.isalpha/isdigit</code> · <code class="ic">split/join</code> · <code class="ic">find/index</code> · counting via <code class="ic">Counter(s)</code> · char→index via <code class="ic">ord(c) - ord('a')</code> (freq arrays!).</span></div>
+          <div class="kv"><span class="k">math &amp; typing</span><span class="v"><code class="ic">math.inf</code> for initial mins · <code class="ic">math.gcd/lcm</code> · <code class="ic">math.comb/perm</code> · <code class="ic">divmod</code> · <code class="ic">float('inf')</code> · type hints keep DP state readable: <code class="ic">List[int], Dict[tuple, int]</code>.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 16 QUIZ ===================== -->
+  <section class="panel" id="quiz">
+    <header class="panel-head">
+      <h2>16 · Quiz — Think It Through<sup>(6)</sup></h2>
+      <p class="sub">Classic gotchas. Guess first, then reveal.</p>
+    </header>
+    <div class="block" id="quizWrap">
+      <div class="quiz-q">
+        <div class="qcode">def mystery(arr):
+    total = 0
+    for i, x in enumerate(arr):
+        for j in range(i):
+            total += arr[j]
+    return total
+# What is the time complexity?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">O(n²) — the inner loop runs 0 + 1 + 2 + … + (n−1) = n(n−1)/2 times.</div><div class="why">The inner loop sums <code>i</code> iterations for each i. That's n²/2 — quadratic. (It's also re-computing prefix sums badly — the pattern flag is "sum over ranges".)</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">nums = [1, 2, 3, 4]
+seen = set()
+for x in nums:
+    if x in seen: print("dup")
+    seen.add(x)
+# What is the time complexity of the `x in seen` check?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">O(1) average per check → the whole loop is O(n).</div><div class="why"><code>set</code> membership is hash-based. If this were <code>x in nums</code> (a list), each check would be O(n) and the loop O(n²). Structure choice = the whole complexity class.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">def f(n):
+    if n &lt;= 1: return n
+    return f(n - 1) + f(n - 2)
+# What's the time complexity? And after adding a memo dict?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">O(2ⁿ) naive; O(n) with memoization.</div><div class="why">Naive Fibonacci recomputes the same states exponentially (fib(20) = ~22k calls — try it in §13). Memoized, each state computes once: O(n) states × O(1) each. This is the canonical DP demo.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">def search(a, t):
+    lo, hi = 0, len(a) - 1
+    while lo &lt; hi:              # &lt; not &lt;=
+        mid = (lo + hi) // 2
+        if a[mid] == t: return mid
+        if a[mid] &lt; t: lo = mid + 1
+        else: hi = mid - 1
+    return -1
+# What's the bug?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">The <code>while lo &lt; hi</code> stops one step early — the last remaining element (when lo == hi) is never checked.</div><div class="why">With <code>lo &lt; hi</code>, a single-element range exits the loop unchecked. Use <code>while lo &lt;= hi</code> with this update scheme — one template, memorized, never improvised.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">s = ""
+for c in text:          # text has n characters
+    s += c
+# What is the time complexity, and the fix?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">O(n²) — strings are immutable, so each += copies the whole string. Fix: build a list and <code>''.join</code> it → O(n).</div><div class="why">Python's strings can't be modified in place, so concatenation in a loop is the classic hidden-quadratic trap. The list + join idiom is O(n) and C-fast.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Given an unweighted graph, you need the shortest path between two nodes.
+Which traversal, and what's the complexity?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">BFS with a distance map — O(V + E) time, O(V) space.</div><div class="why">BFS explores level by level, so the first time it reaches the target is the shortest path (in steps). DFS finds <em>a</em> path, not necessarily the shortest. Weighted edges → Dijkstra (priority queue).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 17 REFERENCE ===================== -->
+  <section class="panel" id="reference">
+    <header class="panel-head">
+      <h2>17 · Reference — Complexities, Sorts &amp; Patterns<sup>(~70)</sup></h2>
+      <p class="sub">Filterable reference. Cells on the graph are clickable and jump to their row.</p>
+    </header>
+    <div class="block">
+      <div class="graph-box" id="apiGraph"></div>
+      <div class="legend" id="graphLegend"></div>
+
+      <h3 style="margin-top:22px">Reference entries</h3>
+      <div class="ref-tools">
+        <input type="search" id="apiFilter" placeholder="Filter… e.g. heap, bfs, bubble, memo, deque, two pointers" aria-label="Filter reference entries">
+        <span class="count" id="apiCount"></span>
+      </div>
+      <div id="apiGroups"></div>
+
+      <hr class="sep">
+      <h3>Complexity of common operations</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Data structure</th><th>Access / Search</th><th>Insert</th><th>Delete</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Array (list)</td><td>O(1) / O(n)</td><td>O(n) middle, O(1) append</td><td>O(n) middle, O(1) pop-end</td><td>contiguous, cache-friendly</td></tr>
+            <tr><td>Linked list</td><td>O(n)</td><td>O(1) at known node</td><td>O(1) at known node</td><td>no random access</td></tr>
+            <tr><td>Hash table (dict/set)</td><td>— / O(1) avg</td><td>O(1) avg</td><td>O(1) avg</td><td>unordered-ish, O(n) worst</td></tr>
+            <tr><td>Stack / Queue (deque)</td><td>— / O(n)</td><td>O(1) ends</td><td>O(1) ends</td><td>LIFO / FIFO</td></tr>
+            <tr><td>Balanced BST</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>ordered ops</td></tr>
+            <tr><td>Heap</td><td>min O(1), else O(n)</td><td>O(log n)</td><td>O(log n) pop-min</td><td>priority queue</td></tr>
+            <tr><td>String (immutable)</td><td>O(1) index / O(n)</td><td>O(n) copy</td><td>—</td><td>build with list + join</td></tr>
+            <tr><td>Trie</td><td>O(L) per op</td><td>O(L)</td><td>O(L)</td><td>L = key length, prefix ops</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="sep">
+      <h3>Sorting algorithms at a glance</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr></thead>
+          <tbody>
+            <tr><td>Bubble</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✓</td></tr>
+            <tr><td>Selection</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✗</td></tr>
+            <tr><td>Insertion</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✓</td></tr>
+            <tr><td>Merge</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+            <tr><td>Quick</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>✗</td></tr>
+            <tr><td>Heap</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>✗</td></tr>
+            <tr><td>Timsort (Python)</td><td>O(n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="sitefoot">
+  <p>Complete DSA with Python roadmap and reference — complexity, arrays, hash tables, linked lists, stacks &amp; queues, trees, heaps, graphs, sorting, searching, recursion &amp; DP, patterns &amp; more, with live visualizers.</p>
+  <p>UI theme inspired by <a class="link" href="https://txt4nm4y.vercel.app/" target="_blank" rel="noopener noreferrer">txt4nm4y.vercel.app</a> · fonts: Geist &amp; Geist Mono · no frameworks, no tracking.</p>
+  <p>Built with HTML5 · CSS3 · Vanilla JS — © <span id="year">2026</span> · <a class="link" href="#top">back to top ↑</a></p>
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   DSA with Python // notes — theme, progress, scrollspy,
+   Python highlighter, sort visualizer, binary search visualizer,
+   Big-O chart, fib memo demo, quiz, filterable reference
+   ============================================================ */
+
+/* ---------- theme ---------- */
+(function theme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('dsa-theme');
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  root.dataset.theme = stored || (mq.matches ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('dsa-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+  });
+})();
+
+/* ---------- scroll progress ---------- */
+(function progress() {
+  const bar = document.getElementById('progressBar');
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  update();
+})();
+
+/* ---------- scrollspy ---------- */
+(function scrollspy() {
+  const links = document.querySelectorAll('#navLinks a');
+  const panels = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  const set = (id) => links.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) set(en.target.id); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    panels.forEach(p => io.observe(p));
+  } else {
+    const onScroll = () => {
+      let current = panels[0] && panels[0].id;
+      for (const p of panels) if (p.getBoundingClientRect().top <= 90) current = p.id;
+      set(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+
+/* ---------- Python syntax highlight ---------- */
+(function highlight() {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const KEYWORDS = /\b(?:def|class|if|elif|else|for|while|return|import|from|as|try|except|finally|raise|with|lambda|not|and|or|in|is|None|True|False|pass|break|continue|yield|global|nonlocal|del|assert|async|await)\b/;
+  const BUILTINS = /\b(?:print|len|range|sum|min|max|abs|round|int|float|str|bool|list|tuple|dict|set|sorted|reversed|enumerate|zip|any|all|chr|ord|pow|type|repr|isinstance|open|input|super|object)\b/;
+  const re = /("""[\s\S]*?"""|'''[\s\S]*?'''|#[^\n]*|(?:[rbfu]*)?"(?:[^"\\\n]|\\.)*"|(?:[rbfu]*)?'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?:j)?\b)/gm;
+  function hl(code) {
+    return esc(code)
+      .replace(re, (m, str, num) => {
+        if (str !== undefined) return '<span class="cb-str">' + str + '</span>';
+        if (num !== undefined) return '<span class="cb-str">' + num + '</span>';
+        return m;
+      })
+      .replace(KEYWORDS, '<span class="cb-tag">$&</span>')
+      .replace(BUILTINS, '<span class="cb-attr">$&</span>')
+      .replace(/([a-zA-Z_][\w$]*)(?=\s*\()/g, '<span class="cb-fn">$1</span>')
+      .replace(/(@[\w.]+)/g, '<span class="cb-tag">$1</span>');
+  }
+  document.querySelectorAll('code.lang-python').forEach(el => {
+    el.innerHTML = hl(el.textContent);
+  });
+})();
+
+/* ============================================================
+   DSA ENGINES (verified in node)
+   ============================================================ */
+'use strict';
+/* ============================================================
+   DSA with Python — visualization engines (tested in node)
+   Sorting step-generators, binary search steps, fib counts,
+   Big-O chart data.
+   ============================================================ */
+
+/* ---------------- sorting step generators ----------------
+   Each yields {a, cmp:[i,j], swp:[i,j], merged:[lo,hi], comps, writes, sorted}
+   `a` is a snapshot array; sorted = count of items fixed at the end. */
+const SORTS = {};
+
+SORTS.bubble = function* (arr) {
+  const a = arr.slice(), n = a.length;
+  let comps = 0, writes = 0;
+  for (let i = 0; i < n - 1; i++) {
+    let swapped = false;
+    for (let j = 0; j < n - 1 - i; j++) {
+      comps++;
+      yield { a: a.slice(), cmp: [j, j + 1], swp: [], merged: [], comps, writes, sorted: n - i };
+      if (a[j] > a[j + 1]) {
+        [a[j], a[j + 1]] = [a[j + 1], a[j]];
+        writes += 2; swapped = true;
+        yield { a: a.slice(), cmp: [], swp: [j, j + 1], merged: [], comps, writes, sorted: n - i };
+      }
+    }
+    if (!swapped) break;
+  }
+  yield { a: a.slice(), cmp: [], swp: [], merged: [], comps, writes, sorted: n };
+};
+
+SORTS.selection = function* (arr) {
+  const a = arr.slice(), n = a.length;
+  let comps = 0, writes = 0;
+  for (let i = 0; i < n - 1; i++) {
+    let min = i;
+    for (let j = i + 1; j < n; j++) {
+      comps++;
+      yield { a: a.slice(), cmp: [min, j], swp: [], merged: [], comps, writes, sorted: i };
+      if (a[j] < a[min]) min = j;
+    }
+    if (min !== i) {
+      [a[i], a[min]] = [a[min], a[i]];
+      writes += 2;
+      yield { a: a.slice(), cmp: [], swp: [i, min], merged: [], comps, writes, sorted: i + 1 };
+    } else {
+      yield { a: a.slice(), cmp: [], swp: [], merged: [], comps, writes, sorted: i + 1 };
+    }
+  }
+  yield { a: a.slice(), cmp: [], swp: [], merged: [], comps, writes, sorted: n };
+};
+
+SORTS.insertion = function* (arr) {
+  const a = arr.slice(), n = a.length;
+  let comps = 0, writes = 0;
+  for (let i = 1; i < n; i++) {
+    const key = a[i];
+    let j = i - 1;
+    while (j >= 0) {
+      comps++;
+      yield { a: a.slice(), cmp: [j, j + 1], swp: [], merged: [], comps, writes, sorted: 0 };
+      if (a[j] > key) {
+        a[j + 1] = a[j];
+        writes++;
+        yield { a: a.slice(), cmp: [], swp: [j, j + 1], merged: [], comps, writes, sorted: 0 };
+        j--;
+      } else break;
+    }
+    a[j + 1] = key;
+    writes++;
+    yield { a: a.slice(), cmp: [], swp: [], merged: [], comps, writes, sorted: i };
+  }
+  yield { a: a.slice(), cmp: [], swp: [], merged: [], comps, writes, sorted: n };
+};
+
+SORTS.merge = function* (arr) {
+  const a = arr.slice(), n = a.length;
+  const aux = a.slice();
+  let comps = 0, writes = 0;
+  function* ms(lo, hi) {
+    if (hi - lo <= 1) return;
+    const mid = (lo + hi) >> 1;
+    yield* ms(lo, mid);
+    yield* ms(mid, hi);
+    let i = lo, j = mid;
+    for (let k = lo; k < hi; k++) {
+      if (i < mid && (j >= hi || a[i] <= a[j])) {
+        comps++;
+        aux[k] = a[i++];
+      } else {
+        comps++;
+        aux[k] = a[j++];
+      }
+      writes++;
+      yield { a: a.slice(), cmp: [], swp: [], merged: [lo, hi], comps, writes, sorted: 0, aux: aux.slice() };
+    }
+    for (let k = lo; k < hi; k++) {
+      a[k] = aux[k];
+      writes++;
+    }
+    yield { a: a.slice(), cmp: [], swp: [], merged: [lo, hi], comps, writes, sorted: 0, aux: aux.slice() };
+  }
+  yield* ms(0, n);
+  yield { a: a.slice(), cmp: [], swp: [], merged: [], comps, writes, sorted: n };
+};
+
+SORTS.quick = function* (arr) {
+  const a = arr.slice(), n = a.length;
+  let comps = 0, writes = 0;
+  function* qs(lo, hi) {
+    if (lo >= hi) return;
+    const pivot = a[hi];
+    let i = lo;
+    for (let j = lo; j < hi; j++) {
+      comps++;
+      yield { a: a.slice(), cmp: [j, hi], swp: [], merged: [], comps, writes, sorted: 0 };
+      if (a[j] < pivot) {
+        [a[i], a[j]] = [a[j], a[i]];
+        writes += 2;
+        yield { a: a.slice(), cmp: [], swp: [i, j], merged: [], comps, writes, sorted: 0 };
+        i++;
+      }
+    }
+    [a[i], a[hi]] = [a[hi], a[i]];
+    writes += 2;
+    yield { a: a.slice(), cmp: [], swp: [i, hi], merged: [], comps, writes, sorted: 0 };
+    yield* qs(lo, i - 1);
+    yield* qs(i + 1, hi);
+  }
+  yield* qs(0, n - 1);
+  yield { a: a.slice(), cmp: [], swp: [], merged: [], comps, writes, sorted: n };
+};
+
+/* ---------------- binary search steps ---------------- */
+function bsSteps(arr, target) {
+  const steps = [];
+  let lo = 0, hi = arr.length - 1, found = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    steps.push({
+      lo, mid, hi, found: -1,
+      msg: `lo=${lo} hi=${hi} → mid=${mid} (value ${arr[mid]})${arr[mid] === target ? ' ✓' : arr[mid] < target ? ' → go right' : ' → go left'}`,
+    });
+    if (arr[mid] === target) { found = mid; break; }
+    if (arr[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  steps.push({ lo, mid: found === -1 ? -1 : found, hi: found === -1 ? hi : found, found, msg: found === -1 ? `target ${target} not found` : `found at index ${found}` });
+  return steps;
+}
+
+/* ---------------- fib call counts ---------------- */
+function fibCounts(n) {
+  let rec = 0;
+  (function r(x) { rec++; if (x <= 1) return x; return r(x - 1) + r(x - 2); })(n);
+  let mem = 0;
+  const memo = new Map();
+  (function m(x) {
+    mem++;
+    if (memo.has(x)) return memo.get(x);
+    if (x <= 1) return x;
+    const v = m(x - 1) + m(x - 2);
+    memo.set(x, v);
+    return v;
+  })(n);
+  return { n, rec, mem, ratio: rec / Math.max(mem, 1) };
+}
+
+/* ---------------- Big-O chart data (log-scale y) ---------------- */
+function bigOFunctions() {
+  return [
+    { name: 'O(1)', color: '#9f9fa9', fn: n => 1 },
+    { name: 'O(log n)', color: '#22d3ee', fn: n => Math.log2(n + 1) },
+    { name: 'O(n)', color: '#39d353', fn: n => n },
+    { name: 'O(n log n)', color: '#facc15', fn: n => n * Math.log2(n + 1) },
+    { name: 'O(n²)', color: '#fb923c', fn: n => n * n },
+    { name: 'O(2ⁿ)', color: '#f87171', fn: n => Math.pow(2, n) },
+  ];
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { SORTS, bsSteps, fibCounts, bigOFunctions };
+}
+
+
+/* ---------- sorting visualizer ---------- */
+(function sortVis() {
+  const stage = document.getElementById('sortStage');
+  const algoSel = document.getElementById('sortAlgo');
+  const speedSel = document.getElementById('sortSpeed');
+  const runBtn = document.getElementById('sortRun');
+  const shuffleBtn = document.getElementById('sortShuffle');
+  const stopBtn = document.getElementById('sortStop');
+  const stepsEl = document.getElementById('sortSteps');
+  const compsEl = document.getElementById('sortComps');
+  const writesEl = document.getElementById('sortWrites');
+  const checkEl = document.getElementById('sortCheck');
+  const logEl = document.getElementById('sortLog');
+
+  const N = 24;
+  let bars = [];
+  let current = [];
+  let running = false;
+  let token = 0;
+
+  function randomize() {
+    current = Array.from({ length: N }, () => 5 + Math.floor(Math.random() * 95));
+    renderBars(current, {});
+    stepsEl.textContent = 0; compsEl.textContent = 0; writesEl.textContent = 0;
+    checkEl.textContent = '—';
+    logEl.innerHTML = '';
+  }
+  function renderBars(arr, state) {
+    if (bars.length !== arr.length) {
+      stage.innerHTML = '';
+      bars = arr.map((v) => {
+        const d = document.createElement('div');
+        d.className = 'sort-bar';
+        stage.appendChild(d);
+        return d;
+      });
+    }
+    const max = Math.max(...arr);
+    arr.forEach((v, i) => {
+      const b = bars[i];
+      b.style.height = (v / max) * 100 + '%';
+      b.className = 'sort-bar';
+    });
+    (state.cmp || []).forEach(i => bars[i].classList.add('cmp'));
+    (state.swp || []).forEach(i => bars[i].classList.add('swp'));
+    (state.merged || []).forEach(i => bars[i].classList.add('merged'));
+    const done = state.sorted || 0;
+    for (let i = 0; i < done; i++) bars[i].classList.add('done');
+  }
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  async function run() {
+    stop();
+    const myToken = ++token;
+    running = true;
+    const algo = algoSel.value;
+    const speed = parseInt(speedSel.value, 10);
+    const gen = SORTS[algo](current);
+    let last = null, steps = 0;
+    logEl.innerHTML = '<span class="dim">running ' + algo + ' sort…</span>';
+    for (const s of gen) {
+      if (!running || myToken !== token) return;
+      last = s;
+      steps++;
+      renderBars(s.a, s);
+      stepsEl.textContent = steps;
+      compsEl.textContent = s.comps;
+      writesEl.textContent = s.writes;
+      await sleep(speed);
+    }
+    running = false;
+    if (myToken === token) {
+      const sortedOk = last.a.every((v, i) => i === 0 || last.a[i - 1] <= v);
+      checkEl.textContent = sortedOk ? '✓ sorted' : '✗ NOT sorted';
+      checkEl.style.color = sortedOk ? 'var(--g-bigo)' : '#f87171';
+      logEl.innerHTML = '<span class="ok">' + algo + ' sort finished in ' + steps + ' steps · ' + last.comps + ' comparisons · ' + last.writes + ' writes</span>';
+    }
+  }
+  function stop() {
+    running = false;
+    token++;
+  }
+
+  runBtn.addEventListener('click', run);
+  shuffleBtn.addEventListener('click', randomize);
+  stopBtn.addEventListener('click', stop);
+  randomize();
+})();
+
+/* ---------- binary search visualizer ---------- */
+(function bsVis() {
+  const arr = Array.from({ length: 16 }, (_, i) => 1 + i * 3); // 1,4,…,46
+  const container = document.getElementById('bsArray');
+  const targetInp = document.getElementById('bsTarget');
+  const runBtn = document.getElementById('bsRun');
+  const stepBtn = document.getElementById('bsStep');
+  const resetBtn = document.getElementById('bsReset');
+  const logEl = document.getElementById('bsLog');
+
+  let cells = [];
+  arr.forEach((v, i) => {
+    const d = document.createElement('div');
+    d.className = 'bs-cell';
+    d.innerHTML = '<span class="idx">' + i + '</span>' + v;
+    container.appendChild(d);
+    cells.push(d);
+  });
+  let steps = [];
+  let idx = -1; // steps consumed
+
+  function clearCells() {
+    cells.forEach(c => c.className = 'bs-cell');
+  }
+  function renderState(s) {
+    clearCells();
+    if (s.lo >= 0 && s.lo < cells.length) cells[s.lo].classList.add('lo');
+    if (s.hi >= 0 && s.hi < cells.length) cells[s.hi].classList.add('hi');
+    if (s.mid >= 0 && s.mid < cells.length) cells[s.mid].classList.add(s.found === -1 ? 'mid' : 'found');
+    logEl.innerHTML = '<span class="dim">' + (s.msg || '') + '</span>';
+  }
+  function compute() {
+    const t = parseInt(targetInp.value, 10);
+    steps = bsSteps(arr, isNaN(t) ? 25 : t);
+    idx = -1;
+    clearCells();
+    logEl.innerHTML = '<span class="dim">array is sorted — ready. Click SEARCH or STEP.</span>';
+  }
+  function next() {
+    if (idx + 1 >= steps.length) return;
+    idx++;
+    renderState(steps[idx]);
+  }
+  function runAll() {
+    compute();
+    let i = 0;
+    const tick = setInterval(() => {
+      if (i >= steps.length) { clearInterval(tick); return; }
+      renderState(steps[i++]);
+    }, 500);
+  }
+
+  runBtn.addEventListener('click', runAll);
+  stepBtn.addEventListener('click', () => { if (idx === -1) compute(); next(); });
+  resetBtn.addEventListener('click', compute);
+  compute();
+})();
+
+/* ---------- Big-O growth chart ---------- */
+(function bigoChart() {
+  const svg = document.getElementById('bigoChart');
+  const legend = document.getElementById('bigoLegend');
+  const NS = 'http://www.w3.org/2000/svg';
+  const fns = bigOFunctions();
+  const N_MAX = 16;
+  const W = 640, H = 320;
+  const padL = 44, padR = 16, padT = 18, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  // log-scale y: 1,10,100,1000
+  const yFor = (v) => padT + plotH - (Math.log10(Math.max(v, 1)) / 3) * plotH;
+  const xFor = (n) => padL + ((n - 1) / (N_MAX - 1)) * plotW;
+
+  // gridlines + labels
+  [1, 10, 100, 1000].forEach(v => {
+    const y = yFor(v);
+    const l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', padL); l.setAttribute('y1', y);
+    l.setAttribute('x2', W - padR); l.setAttribute('y2', y);
+    l.setAttribute('stroke', 'var(--edge)'); l.setAttribute('stroke-width', '1');
+    l.setAttribute('stroke-dasharray', '3 4');
+    svg.appendChild(l);
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', padL - 6); t.setAttribute('y', y + 4);
+    t.setAttribute('text-anchor', 'end'); t.setAttribute('font-size', '10');
+    t.setAttribute('fill', '#71717b'); t.setAttribute('font-family', 'Geist Mono, monospace');
+    t.textContent = v;
+    svg.appendChild(t);
+  });
+  // x labels
+  [1, 4, 8, 12, 16].forEach(n => {
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', xFor(n)); t.setAttribute('y', H - 8);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10');
+    t.setAttribute('fill', '#71717b'); t.setAttribute('font-family', 'Geist Mono, monospace');
+    t.textContent = 'n=' + n;
+    svg.appendChild(t);
+  });
+
+  const maxY = Math.pow(2, N_MAX); // 65536 → log10 ≈ 4.8, but we cap grid at 1000; values above map off-chart. Clamp:
+  fns.forEach(f => {
+    let path = '';
+    for (let n = 1; n <= N_MAX; n++) {
+      const v = f.fn(n);
+      const y = Math.max(yFor(v), padT - 2); // clamp to top
+      const x = xFor(n);
+      path += (n === 1 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+    }
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', path);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', f.color);
+    p.setAttribute('stroke-width', '2.5');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+  });
+
+  legend.innerHTML = fns.map(f => '<span><i style="background:' + f.color + '"></i>' + f.name + '</span>').join('');
+})();
+
+/* ---------- fibonacci memo demo ---------- */
+(function fibDemo() {
+  const nInp = document.getElementById('fibN');
+  const runBtn = document.getElementById('fibRun');
+  const barsEl = document.getElementById('fibBars');
+  const logEl = document.getElementById('fibLog');
+
+  function barRow(label, value, max, cls) {
+    const row = document.createElement('div');
+    row.className = 'fib-bar-row';
+    row.innerHTML = '<span class="label">' + label + '</span>';
+    const w = Math.max(4, (value / max) * 100);
+    const bar = document.createElement('div');
+    bar.className = 'fib-bar ' + cls;
+    bar.style.width = 'calc(' + w + '% - 0px)';
+    bar.style.maxWidth = '100%';
+    bar.textContent = value.toLocaleString();
+    row.appendChild(bar);
+    return row;
+  }
+  function fmt(n) { return n.toLocaleString(); }
+
+  function run() {
+    let n = parseInt(nInp.value, 10);
+    if (isNaN(n) || n < 1) n = 25;
+    if (n > 30) n = 30;
+    nInp.value = n;
+    const { rec, mem, ratio } = fibCounts(n);
+    const max = Math.max(rec, mem);
+    barsEl.innerHTML = '';
+    barsEl.appendChild(barRow('naive', rec, max, 'rec'));
+    barsEl.appendChild(barRow('memo', mem, max, 'mem'));
+    logEl.innerHTML =
+      '<span class="prompt">fib(' + n + ')</span> naive calls: <b>' + fmt(rec) + '</b> · memoized calls: <b>' + fmt(mem) + '</b> · ratio: <b>' + Math.round(ratio).toLocaleString() + '×</b>' +
+      '<br><span class="dim">memoization turns O(2ⁿ) into O(n) — the table grows by one entry per distinct state.</span>';
+  }
+  runBtn.addEventListener('click', run);
+  run();
+})();
+
+/* ---------- quiz ---------- */
+(function quiz() {
+  document.getElementById('quizWrap').addEventListener('click', (e) => {
+    const btn = e.target.closest('.quiz-reveal');
+    if (!btn) return;
+    const q = btn.closest('.quiz-q');
+    const ans = q.querySelector('.quiz-answer');
+    const open = ans.classList.toggle('open');
+    btn.textContent = open ? 'HIDE' : 'REVEAL';
+  });
+})();
+
+/* ---------- reference data ---------- */
+const CATS = {
+  bigo: 'Complexity', array: 'Arrays & strings', hash: 'Hash tables',
+  linked: 'Linked lists', stack: 'Stacks & queues', tree: 'Trees',
+  heap: 'Heaps', graph: 'Graphs', sort: 'Sorting', search: 'Searching',
+  dp: 'Recursion & DP', misc: 'Toolkit & misc'
+};
+
+const REF = [
+  /* complexity */
+  ['Big-O','bigo','Upper bound of growth; drop constants & lower terms'],
+  ['O(1)','bigo','Constant: dict get/set, array index, arithmetic'],
+  ['O(log n)','bigo','Halving: binary search, balanced BST ops'],
+  ['O(n)','bigo','Single pass: linear scan, BFS/DFS (V+E)'],
+  ['O(n log n)','bigo','Good sorts: mergesort, Timsort, heapsort'],
+  ['O(n²)','bigo','Nested loops: bubble, selection, insertion worst'],
+  ['O(2ⁿ)','bigo','Subsets, naive Fibonacci — avoid'],
+  ['O(n!)','bigo','Permutations — backtracking territory'],
+  ['Space complexity','bigo','Extra memory: aux arrays, recursion depth, memo tables'],
+  ['Amortized','bigo','Average over operations: list.append is O(1) amortized'],
+  /* arrays */
+  ['list[i]','array','O(1) index access'],
+  ['append / pop()','array','O(1) amortized — the stack side of a list'],
+  ['pop(0) / insert(0)','array','O(n) — use collections.deque instead'],
+  ['x in list','array','O(n) linear membership — use a set for repeated checks'],
+  ['list.sort()','array','O(n log n) Timsort, in place, stable'],
+  ['Slicing','array','a[::-1], a[::2], a[k:]; O(k) copy'],
+  ['String += in loop','array','O(n²) — strings immutable; use list + join'],
+  ['Two pointers','array','O(n) on sorted arrays: pairs, triplets, containers'],
+  ['Sliding window','array','O(n) subarray/substring windows'],
+  ['Prefix sum','array','O(1) range sums via cumulative array'],
+  /* hash */
+  ['dict / set','hash','O(1) average get/set/in; hashable keys only'],
+  ['Counter','hash','Frequency map: most_common, update, &, -'],
+  ['defaultdict','hash','Auto-default missing keys: defaultdict(list/int)'],
+  ['Canonical-form keys','hash','sorted(s), frozenset, char-count tuple for grouping'],
+  ['set for visited','hash','BFS/DFS visited tracking, cycle detection'],
+  ['Value→index map','hash','two-sum pattern: {v: i for i, v in enumerate(a)}'],
+  ['Hash collision worst','hash','O(n) worst case per op (rare in Python)'],
+  /* linked */
+  ['ListNode','linked','Self-defined: val + next (+ prev for doubly)'],
+  ['Dummy head','linked','Avoids head special cases in deletions/reorders'],
+  ['Reverse list','linked','Three pointers (prev/curr/nxt) — O(n), O(1)'],
+  ['Fast & slow pointers','linked','Middle, cycle detection, k-th from end — O(n)'],
+  ['Merge two lists','linked','Two walkers + dummy head — O(n+m)'],
+  ['Cycle detection','linked','Floyd: fast meets slow ⇒ loop'],
+  /* stacks & queues */
+  ['Stack (LIFO)','stack','list append/pop or deque — matching, undo, DFS'],
+  ['Queue (FIFO)','stack','deque append/popleft — BFS, level order'],
+  ['collections.deque','stack','O(1) both ends; maxlen bounded; rotate'],
+  ['Matching pattern','stack','Push openers, pop on closers — parentheses'],
+  ['Monotonic stack','stack','Next greater/smaller in O(n) — keep sorted stack'],
+  ['Two stacks','stack','Min stack, queue-from-stacks — classic warm-ups'],
+  /* trees */
+  ['TreeNode','tree','Self-defined: val + left + right'],
+  ['Pre-order','tree','root → left → right (serialize/copy)'],
+  ['In-order','tree','left → root → right (BST = sorted output)'],
+  ['Post-order','tree','left → right → root (teardown, bottom-up DP)'],
+  ['Level-order','tree','BFS with a queue (right side view, min depth)'],
+  ['BST search/insert','tree','Compare and descend — O(h), O(log n) balanced'],
+  ['Validate BST','tree','Carry (lo, hi) range or check in-order sorted'],
+  ['Balanced trees','tree','AVL / Red-Black — O(log n) guaranteed'],
+  ['Trie','tree','Prefix tree: O(L) per op, autocomplete'],
+  /* heaps */
+  ['heapq','heap','Min-heap: heappush/heappop O(log n), heapify O(n)'],
+  ['Max-heap','heap','Negate values for a max-heap'],
+  ['Top-K pattern','heap','Size-k heap → O(n log k); nlargest/nsmallest'],
+  ['Merge k lists','heap','Push heads, pop min, push next — O(total log k)'],
+  ['Dijkstra','heap','Weighted shortest path via priority queue'],
+  ['Median stream','heap','Two heaps (max + min) — O(log n) per insert'],
+  ['Heap sort','heap','heapify + n extract-mins — O(n log n), not stable'],
+  /* graphs */
+  ['Adjacency list','graph','Default: {node: [neighbors]}, defaultdict(list)'],
+  ['BFS','graph','Queue + visited — shortest path on unweighted'],
+  ['DFS','graph','Recursion or stack — connectivity, islands, cycles'],
+  ['Grid as graph','graph','Cells = nodes, 4/8 neighbors = edges'],
+  ['Topological sort','graph','Kahn (in-degree) or DFS post-order; cycle ⇒ none'],
+  ['Union-Find','graph','Connectivity, components, cycles — near O(1) ops'],
+  ['Dijkstra','graph','Positive weights; O((V+E) log V)'],
+  ['Bellman-Ford','graph','Negative weights ok; O(V·E)'],
+  /* sorting */
+  ['Bubble sort','sort','O(n²) worst; stable; educational'],
+  ['Selection sort','sort','O(n²) compares, O(n) swaps; not stable'],
+  ['Insertion sort','sort','O(n) best on nearly-sorted; stable; small arrays'],
+  ['Merge sort','sort','O(n log n) always; stable; O(n) space'],
+  ['Quick sort','sort','O(n log n) avg, O(n²) worst; in-place; not stable'],
+  ['Timsort','sort','Python\'s sort — merge+insertion hybrid, O(n) on runs'],
+  ['sorted() with key','sort','key=lambda, multi-key tuples, reverse — always reach for it'],
+  ['Stability','sort','Equal items keep order — matters for multi-key sorts'],
+  /* searching */
+  ['Linear search','search','O(n) — in, index, find'],
+  ['Binary search','search','O(log n) on sorted data — halves each step'],
+  ['bisect_left/right','search','Lower/upper bound on sorted lists — O(log n)'],
+  ['First/last occurrence','search','Binary search variant — keep searching on match'],
+  ['Search on answer','search','Feasibility monotone → minimize/maximize via BS'],
+  ['Rotated array search','search','Compare mid vs ends to find the sorted half'],
+  /* recursion & dp */
+  ['Recursion','dp','Base case + recurrence + progress'],
+  ['Backtracking','dp','Make → recurse → undo: subsets, permutations, N-queens'],
+  ['Memoization','dp','Top-down + cache (@lru_cache) — O(states)'],
+  ['Tabulation','dp','Bottom-up table; shrink to rolling variables'],
+  ['Classic DP','dp','Climbing stairs, house robber, coin change, LCS, knapsack'],
+  ['State definition','dp','dp[i] / dp[i][j] meaning — 80% of the solution'],
+  /* toolkit */
+  ['itertools','misc','combinations, permutations, product, accumulate, groupby'],
+  ['functools.lru_cache','misc','One-line memoization for top-down DP'],
+  ['math','misc','inf, gcd, comb, perm, isqrt'],
+  ['ord/chr','misc','Char ↔ code; freq arrays via ord(c)-97'],
+  ['enumerate / zip','misc','Indexed and paired iteration'],
+  ['Type hints','misc','List[int], Dict[tuple,int] — keep DP state clear'],
+];
+
+/* ---------- graph ---------- */
+(function apiGraph() {
+  const box = document.getElementById('apiGraph');
+  box.innerHTML = REF.map(([name, cat]) =>
+    '<button class="graph-cell g-' + cat + '" data-api="' + name + '" title="' + name + ' — ' + CATS[cat] + '"></button>'
+  ).join('');
+  document.getElementById('graphLegend').innerHTML =
+    Object.entries(CATS).map(([k, label]) => '<span><i class="g-' + k + '"></i>' + label + '</span>').join('');
+  box.addEventListener('click', (e) => {
+    const cell = e.target.closest('.graph-cell');
+    if (!cell) return;
+    const input = document.getElementById('apiFilter');
+    input.value = cell.dataset.api;
+    input.dispatchEvent(new Event('input'));
+    const target = document.getElementById('reference');
+    if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
+    input.focus();
+  });
+})();
+
+/* ---------- reference ---------- */
+(function apiReference() {
+  const wrap = document.getElementById('apiGroups');
+  const input = document.getElementById('apiFilter');
+  const countEl = document.getElementById('apiCount');
+  const order = ['bigo','array','hash','linked','stack','tree','heap','graph','sort','search','dp','misc'];
+  const groups = {};
+  REF.forEach(([name, cat, desc]) => { (groups[cat] = groups[cat] || []).push({ name, desc }); });
+  wrap.innerHTML = order.map(cat =>
+    '<div class="el-group" data-group="' + cat + '"><h3>' + CATS[cat] + ' · ' + groups[cat].length + '</h3>' +
+    groups[cat].map(({ name, desc }) =>
+      '<div class="el-row" data-row="' + name + '"><span class="el-tag">' + name + '</span><span class="el-desc">' + desc + '</span></div>'
+    ).join('') + '</div>'
+  ).join('');
+  const visibleCount = () => {
+    const shown = wrap.querySelectorAll('.el-row:not(.hidden)').length;
+    countEl.textContent = shown + ' / ' + REF.length + ' shown';
+  };
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    wrap.querySelectorAll('.el-group').forEach(g => {
+      let any = false;
+      g.querySelectorAll('.el-row').forEach(r => {
+        const match = !q || r.dataset.row.toLowerCase().includes(q) || r.querySelector('.el-desc').textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden', !match);
+        if (match) any = true;
+      });
+      g.classList.toggle('hidden', !any);
+    });
+    visibleCount();
+  });
+  visibleCount();
+})();
+
+/* ---------- year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

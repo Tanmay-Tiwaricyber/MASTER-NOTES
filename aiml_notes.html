@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete AI/ML Mastery industry roadmap and notes — Python, math for ML, data analysis, classical ML, deep learning, computer vision, NLP, LLMs & RAG, MLOps, data engineering. Single-file notes page with live visualizers verified against numpy & sklearn.">
+<meta name="theme-color" content="#09090b">
+<title>AI/ML // Industry Mastery Roadmap &amp; Notes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2309090b'/><text x='50' y='72' font-size='42' text-anchor='middle' fill='%23e879f9' font-family='monospace' font-weight='bold'>AI</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   AI/ML // Industry Mastery Roadmap & Notes
+   UI theme inspired by txt4nm4y.vercel.app
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root, [data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #71717b;
+  --edge: #27272a;
+  --edge-strong: #3f3f46;
+  --ring: #9f9fa9;
+  --sel-bg: rgba(250, 250, 250, .20);
+
+  --code-c: #71717b; --code-t: #7dd3fc; --code-a: #86efac;
+  --code-s: #fde68a; --code-f: #fda4af; --code-p: var(--foreground);
+
+  --g-python: #60a5fa;  --g-math: #2dd4bf; --g-data: #c084fc;
+  --g-ml: #facc15;      --g-dl: #f472b6;    --g-cv: #f89820;
+  --g-nlp: #22d3ee;     --g-llm: #e879f9;   --g-mlops: #39d353;
+  --g-dataeng: #fb923c; --g-career: #f87171; --g-misc: #71717b;
+}
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --edge: #e4e4e7;
+  --edge-strong: #d4d4d8;
+  --ring: #a1a1aa;
+  --sel-bg: rgba(9, 9, 11, .12);
+
+  --code-c: #71717b; --code-t: #0369a1; --code-a: #15803d;
+  --code-s: #b45309; --code-f: #be123c; --code-p: var(--foreground);
+
+  --g-python: #2563eb;  --g-math: #0d9488; --g-data: #7c3aed;
+  --g-ml: #a16207;      --g-dl: #db2777;    --g-cv: #c2410c;
+  --g-nlp: #0e7490;     --g-llm: #a21caf;   --g-mlops: #1a7f37;
+  --g-dataeng: #ea580c; --g-career: #dc2626; --g-misc: #a1a1aa;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+::selection { background: var(--sel-bg); }
+
+.mono, code, pre, kbd, .el-tag { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+a { color: inherit; }
+.link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted-foreground); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.link:hover { text-decoration-color: var(--foreground); }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
+
+#progressBar { position: fixed; top: 0; left: 0; height: 5px; width: 0%; background: var(--foreground); z-index: 200; transition: width .05s linear; }
+
+/* ---------- header ---------- */
+.sitehead {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 48px; padding: 0 8px;
+  border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.sitehead .logo { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sitehead .logo .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--g-llm); display: inline-block; }
+.sitehead .logo .slash { color: var(--muted-foreground); }
+.nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--foreground); background: var(--muted); }
+.nav-links a.active { color: var(--foreground); background: var(--muted); }
+.theme-btn {
+  flex-shrink: 0; width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 8px; cursor: pointer;
+  transition: border-color .2s, transform .15s;
+}
+.theme-btn:hover { border-color: var(--edge-strong); transform: translateY(-1px); }
+.theme-btn svg { width: 15px; height: 15px; }
+[data-theme="dark"] .icon-sun { display: block; } [data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; } [data-theme="light"] .icon-moon { display: block; }
+
+/* ---------- layout shell ---------- */
+.main { padding: 0 8px; }
+.panel { position: relative; border-left: 1px solid var(--edge); border-right: 1px solid var(--edge); }
+.panel::before, .panel::after { content: ""; position: absolute; left: -100vw; width: 200vw; height: 1px; background: var(--edge); z-index: -1; }
+.panel::before { top: 0; } .panel::after { bottom: 0; }
+
+.panel-head { position: relative; padding: 18px 16px 14px; border-bottom: 1px solid var(--edge); }
+.panel-head::after { content: ""; display: block; height: 8px; margin-top: 12px; background: repeating-linear-gradient(315deg, var(--edge) 0, var(--edge) 1px, transparent 1px, transparent 10px); opacity: .85; }
+.panel-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; line-height: 1.1; }
+.panel-head h2 sup { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 500; color: var(--muted-foreground); margin-left: 6px; user-select: none; }
+.panel-head .sub { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 62ch; }
+.panel-body { padding: 16px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; flex-direction: column; gap: 14px; padding: 34px 16px 30px; }
+.hero .kicker { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--g-llm); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.hero .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--g-llm); }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; letter-spacing: -.03em; line-height: 1.02; }
+.hero h1 .slash { color: var(--muted-foreground); }
+.hero .tagline { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--muted-foreground); max-width: 60ch; }
+.hero p.lede { max-width: 62ch; color: var(--foreground); opacity: .85; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+.stat { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; }
+.stat .n { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 11px; color: var(--muted-foreground); font-family: "Geist Mono", monospace; margin-top: 2px; }
+
+/* ---------- TOC ---------- */
+.toc { display: flex; flex-direction: column; }
+.toc a { display: flex; align-items: baseline; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--edge); text-decoration: none; transition: background .15s; }
+.toc a:last-child { border-bottom: none; }
+.toc a:hover { background: var(--muted); }
+.toc .no { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); width: 26px; flex-shrink: 0; }
+.toc .t { font-weight: 500; font-size: 14.5px; }
+.toc .c { margin-left: auto; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); flex-shrink: 0; }
+
+/* ---------- content ---------- */
+.block { padding: 12px 16px 16px; }
+.block > * + * { margin-top: 12px; }
+.block p { max-width: 72ch; }
+.block h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 20px; }
+.block h3:first-child { margin-top: 0; }
+.block h3 + * { margin-top: 8px; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12.5px; }
+
+.dl { display: flex; flex-direction: column; }
+.kv { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+.kv:last-child { border-bottom: none; }
+.kv .k { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .05em; color: var(--muted-foreground); text-transform: uppercase; }
+.kv .v { font-size: 14.5px; max-width: 72ch; }
+.kv .v strong { font-weight: 600; }
+.dl .kv .k { text-transform: none; font-size: 13px; color: var(--foreground); font-weight: 500; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+code.ic { background: var(--muted); border: 1px solid var(--edge); border-radius: 5px; padding: 1px 6px; font-size: .88em; white-space: nowrap; }
+.el-tag { background: var(--muted); border: 1px solid var(--edge); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--code-t); white-space: nowrap; }
+
+.codeblock { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+.codeblock .cb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--edge); font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.codeblock .cb-head .dots { display: inline-flex; gap: 5px; }
+.codeblock .cb-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge-strong); display: inline-block; }
+.codeblock pre { padding: 14px 16px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.6; color: var(--foreground); tab-size: 4; }
+.cb-com { color: var(--code-c); font-style: italic; }
+.cb-tag { color: var(--code-t); }
+.cb-attr { color: var(--code-a); }
+.cb-str { color: var(--code-s); }
+.cb-fn { color: var(--code-f); }
+.cb-pun { color: var(--code-p); }
+
+pre.ascii { font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.5; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; overflow-x: auto; color: var(--code-a); }
+pre.ascii .dim { color: var(--muted-foreground); }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
+table.ref { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+table.ref th, table.ref td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+table.ref th { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; background: var(--muted); }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td code { color: var(--code-t); font-size: 12.5px; white-space: nowrap; }
+table.ref td:first-child { white-space: nowrap; }
+
+.note { display: flex; gap: 10px; background: var(--muted); border: 1px solid var(--edge); border-left: 3px solid var(--g-llm); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+.note .nt { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--g-llm); font-weight: 600; text-transform: uppercase; flex-shrink: 0; }
+.note p { max-width: 72ch; }
+
+/* ---------- playground ---------- */
+.playground { display: flex; flex-direction: column; gap: 12px; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; }
+.btn-run {
+  align-self: flex-start;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 600;
+  background: var(--g-llm); color: #09090b;
+  border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+  transition: transform .1s, filter .15s;
+}
+.btn-run:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-run:active { transform: translateY(0); }
+.btn-run.secondary { background: var(--edge-strong); color: var(--foreground); }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.ctl-row label { display: inline-flex; align-items: center; gap: 8px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .03em; }
+.ctl-row input[type="text"], .ctl-row input[type="number"], .ctl-row select {
+  background: var(--background); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 7px;
+  padding: 7px 10px; font-family: "Geist Mono", monospace; font-size: 12.5px;
+}
+.ctl-row select:focus, .ctl-row input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ctl-row input[type="range"] { accent-color: var(--g-llm); }
+.console-box {
+  background: var(--background); border: 1px solid var(--edge); border-radius: 10px;
+  font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.7;
+  padding: 12px 14px; min-height: 60px; max-height: 240px; overflow-y: auto;
+  color: var(--foreground); white-space: pre-wrap;
+}
+.console-box .ok { color: var(--g-mlops); }
+.console-box .warn { color: var(--g-llm); }
+.console-box .err { color: #f87171; }
+.console-box .dim { color: var(--muted-foreground); }
+.console-box .prompt { color: var(--g-math); }
+
+/* ---------- chart svgs ---------- */
+.chart-svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; background: var(--background); border: 1px solid var(--edge); border-radius: 12px; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.legend-row i { width: 14px; height: 3px; display: inline-block; margin-right: 6px; vertical-align: middle; }
+.legend-row i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.stat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-chip {
+  font-family: "Geist Mono", monospace; font-size: 12px;
+  background: var(--background); border: 1px solid var(--edge); border-radius: 8px;
+  padding: 7px 12px;
+}
+.stat-chip b { color: var(--g-llm); }
+
+/* ---------- roadmap ---------- */
+.roadmap { display: flex; flex-direction: column; }
+.rm-step { position: relative; padding: 14px 16px 14px 56px; border-bottom: 1px solid var(--edge); }
+.rm-step:last-child { border-bottom: none; }
+.rm-step::before {
+  content: attr(data-n);
+  position: absolute; left: 14px; top: 14px;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700;
+  background: var(--muted); color: var(--g-llm);
+  border: 1px solid var(--edge); border-radius: 50%;
+}
+.rm-step::after { content: ""; position: absolute; left: 28px; top: 44px; bottom: -1px; width: 1px; background: var(--edge); }
+.rm-step:last-child::after { display: none; }
+.rm-step h3 { font-size: 15.5px; font-weight: 600; }
+.rm-step .when { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--g-llm); letter-spacing: .05em; text-transform: uppercase; }
+.rm-step .topics { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 70ch; }
+.rm-step .outcome { margin-top: 6px; font-size: 13px; }
+.rm-step .outcome b { color: var(--g-mlops); font-family: "Geist Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ---------- quiz ---------- */
+.quiz-q { border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; background: var(--muted); }
+.quiz-q + .quiz-q { margin-top: 12px; }
+.quiz-q .qcode { font-family: "Geist Mono", monospace; font-size: 13px; line-height: 1.6; background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; white-space: pre; overflow-x: auto; color: var(--foreground); }
+.quiz-q .qa { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.quiz-reveal {
+  font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 600;
+  background: var(--edge-strong); color: var(--foreground);
+  border: none; border-radius: 7px; padding: 7px 12px; cursor: pointer;
+  transition: filter .15s;
+}
+.quiz-reveal:hover { filter: brightness(1.15); }
+.quiz-answer { display: none; margin-top: 10px; font-size: 13.5px; border-top: 1px dashed var(--edge); padding-top: 10px; }
+.quiz-answer.open { display: block; }
+.quiz-answer .out { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--g-mlops); font-weight: 600; white-space: pre; }
+.quiz-answer .why { color: var(--muted-foreground); font-size: 13px; margin-top: 6px; }
+
+/* ---------- graph ---------- */
+.graph-box { display: flex; flex-wrap: wrap; gap: 3px; }
+.graph-cell { width: 11px; height: 11px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: transform .1s; }
+.graph-cell:hover { transform: scale(1.45); z-index: 2; }
+.g-python { background: var(--g-python); } .g-math { background: var(--g-math); }
+.g-data { background: var(--g-data); } .g-ml { background: var(--g-ml); }
+.g-dl { background: var(--g-dl); } .g-cv { background: var(--g-cv); }
+.g-nlp { background: var(--g-nlp); } .g-llm { background: var(--g-llm); }
+.g-mlops { background: var(--g-mlops); } .g-dataeng { background: var(--g-dataeng); }
+.g-career { background: var(--g-career); } .g-misc { background: var(--g-misc); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* ---------- reference ---------- */
+.ref-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.ref-tools input { flex: 1; min-width: 200px; background: var(--muted); color: var(--foreground); border: 1px solid var(--edge); border-radius: 8px; padding: 9px 12px; font-family: "Geist Mono", monospace; font-size: 12.5px; }
+.ref-tools input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ref-tools .count { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+.el-group h3 { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; padding: 10px 2px 6px; border-bottom: 1px solid var(--edge); margin-top: 18px; }
+.el-group h3:first-child { margin-top: 0; }
+.el-row { display: grid; grid-template-columns: 250px 1fr; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--edge); align-items: baseline; }
+.el-row:last-child { border-bottom: none; }
+.el-row .el-tag { font-size: 12.5px; color: var(--code-t); white-space: normal; word-break: break-word; }
+.el-row .el-desc { font-size: 13.5px; }
+.el-row.hidden { display: none; }
+.el-group.hidden { display: none; }
+@media (max-width: 640px) { .el-row { grid-template-columns: 1fr; gap: 2px; } }
+
+hr.sep { border: none; border-top: 1px solid var(--edge); margin: 16px 0; }
+
+.sitefoot { padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.sitefoot p { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); max-width: 60ch; }
+.sitefoot a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+@media print {
+  .sitehead, #progressBar, .nav-links, .toc, .playground { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel { border-color: #d4d4d8; }
+  .panel::before, .panel::after { display: none; }
+  .codeblock, .tbl-wrap { border-color: #d4d4d8; break-inside: avoid; }
+}
+
+@media (max-width: 720px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .panel-head h2 { font-size: 24px; }
+  .hero h1 { font-size: 36px; }
+  .sitehead { height: auto; padding: 8px; flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+/* ============================================================
+   RESPONSIVE — all devices (universal patch)
+   ============================================================ */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .main { padding: 0 6px; }
+  .hero .kicker { font-size: 11px; }
+  .hero .tagline { font-size: 12px; }
+  .toc .c { display: none; }
+  .ref-tools input { flex: 1 1 100%; min-width: 0; }
+  .rm-step { padding: 13px 12px 13px 50px; }
+  .rm-step::before { left: 10px; width: 26px; height: 26px; font-size: 11px; }
+  .rm-step::after { left: 22px; }
+  .tbl-wrap, .console-box { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  button, .btn, .chip, .swatch, a { touch-action: manipulation; }
+}
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+  .nav-links a { font-size: 11px; padding: 6px 7px; }
+  .btn-run { padding: 8px 13px; font-size: 11.5px; }
+  .ctl-row input, .ctl-row select, .ref-tools input { max-width: 100% !important; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 30px; }
+  .panel-head h2 { font-size: 21px; }
+  .panel-head h2 sup { font-size: 10px; }
+  .ctl-row { gap: 8px 10px; }
+  .ctl-row label { width: 100%; flex-wrap: wrap; }
+  .ctl-row input, .ctl-row select { flex: 1 1 auto; min-width: 0; width: 100% !important; }
+  input[type="text"], input[type="number"], input[type="search"], input[type="email"], select { max-width: 100% !important; }
+  .console-box { max-height: 220px; }
+  .graph-cell { width: 11px; height: 11px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 26px; }
+  .stat .n { font-size: 16px; }
+  .stat .l { font-size: 10px; }
+  .nav-links a { padding: 5px 6px; font-size: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="sitehead">
+  <a class="logo" href="#top"><span class="dot"></span>AI<span class="slash">//</span>ML</a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#roadmap" data-target="roadmap">Roadmap</a>
+    <a href="#foundations" data-target="foundations">Foundations</a>
+    <a href="#math" data-target="math">Math</a>
+    <a href="#data" data-target="data">Data Analysis</a>
+    <a href="#ml" data-target="ml">ML</a>
+    <a href="#dl" data-target="dl">Deep Learning</a>
+    <a href="#cv" data-target="cv">Vision</a>
+    <a href="#nlp" data-target="nlp">NLP</a>
+    <a href="#llm" data-target="llm">LLMs &amp; RAG</a>
+    <a href="#mlops" data-target="mlops">MLOps</a>
+    <a href="#dataeng" data-target="dataeng">Data Eng</a>
+    <a href="#career" data-target="career">Career</a>
+    <a href="#quiz" data-target="quiz">Quiz</a>
+    <a href="#reference" data-target="reference">Reference</a>
+  </nav>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark / light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main class="main" id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="panel" id="overview">
+    <div class="hero">
+      <span class="kicker">INDUSTRY ROADMAP · MASTERY · REFERENCE · 2026–27</span>
+      <h1>AI<span class="slash">//</span>ML<br>Mastery Notes</h1>
+      <p class="tagline">One page. The exact skill order companies use in production — theory, coding, and projects.</p>
+      <p class="lede">Becoming an <strong>industry-ready AI/ML engineer</strong> in 2026–2027 means learning in the same order companies use these skills: programming → math → data → classical ML → deep learning → vision/NLP → <strong>LLMs, RAG &amp; agents</strong> → MLOps → data engineering. This roadmap balances theory, coding, and real projects across ~10 months. Every interactive demo on this page was verified against <strong>numpy and scikit-learn</strong>.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">12</div><div class="l">ROADMAP PHASES</div></div>
+        <div class="stat"><div class="n">10</div><div class="l">MONTH TIMELINE</div></div>
+        <div class="stat"><div class="n">6</div><div class="l">LIVE VISUALIZERS</div></div>
+        <div class="stat"><div class="n">90+</div><div class="l">REFERENCE ENTRIES</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOC ===================== -->
+  <section class="panel" id="toc">
+    <header class="panel-head">
+      <h2>Contents<sup>(14)</sup></h2>
+      <p class="sub">Jump straight to any section.</p>
+    </header>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#roadmap"><span class="no">01</span><span class="t">The industry roadmap — 12 phases, 10 months</span><span class="c">full plan</span></a>
+      <a href="#foundations"><span class="no">02</span><span class="t">Foundations — AI/ML vocabulary &amp; lifecycle</span><span class="c">8 topics</span></a>
+      <a href="#math"><span class="no">03</span><span class="t">Mathematics for ML</span><span class="c">+ GD visualizer</span></a>
+      <a href="#data"><span class="no">04</span><span class="t">Data analysis — pandas, cleaning, features</span><span class="c">8 topics</span></a>
+      <a href="#ml"><span class="no">05</span><span class="t">Classical machine learning</span><span class="c">+ bias-variance demo</span></a>
+      <a href="#dl"><span class="no">06</span><span class="t">Deep learning — NN, CNN, RNN, transformers</span><span class="c">+ XOR net demo</span></a>
+      <a href="#cv"><span class="no">07</span><span class="t">Computer vision — OpenCV, YOLO, detection</span><span class="c">7 topics</span></a>
+      <a href="#nlp"><span class="no">08</span><span class="t">NLP — tokenization, embeddings, BERT</span><span class="c">7 topics</span></a>
+      <a href="#llm"><span class="no">09</span><span class="t">Generative AI &amp; LLMs — RAG, agents, fine-tuning</span><span class="c">+ RAG + cost calc</span></a>
+      <a href="#mlops"><span class="no">10</span><span class="t">MLOps &amp; deployment — Docker, FastAPI, MLflow</span><span class="c">8 topics</span></a>
+      <a href="#dataeng"><span class="no">11</span><span class="t">Data engineering — SQL, Kafka, Spark</span><span class="c">7 topics</span></a>
+      <a href="#career"><span class="no">12</span><span class="t">Career — portfolio, interviews, industry tools</span><span class="c">8 topics</span></a>
+      <a href="#quiz"><span class="no">13</span><span class="t">Quiz — think like an ML engineer</span><span class="c">6 questions</span></a>
+      <a href="#reference"><span class="no">14</span><span class="t">Reference — models, metrics, tools, concepts</span><span class="c">interactive</span></a>
+    </nav>
+  </section>
+
+  <!-- ===================== 01 ROADMAP ===================== -->
+  <section class="panel" id="roadmap">
+    <header class="panel-head">
+      <h2>01 · The Industry Roadmap<sup>(12 phases · 10 months)</sup></h2>
+      <p class="sub">The exact order companies use skills in production. Each phase = topics + a project to prove it.</p>
+    </header>
+    <div class="roadmap">
+      <div class="rm-step" data-n="1">
+        <span class="when">Phase 1 · Weeks 1–3 · Programming Foundation</span>
+        <h3>Python (advanced basics), OOP, tooling</h3>
+        <p class="topics">Python fundamentals done properly: OOP, file handling, virtual environments, Git &amp; GitHub, VS Code, Linux terminal basics.</p>
+        <p class="outcome"><b>Projects</b> CLI To-Do App · Password Generator · File Organizer</p>
+      </div>
+      <div class="rm-step" data-n="2">
+        <span class="when">Phase 2 · Weeks 4–7 · Mathematics for ML</span>
+        <h3>Linear algebra, probability, statistics, calculus, optimization</h3>
+        <p class="topics">No math degree needed — but you need: linear algebra (vectors, matrices, dot products), probability &amp; statistics, calculus (gradients), and optimization (gradient descent).</p>
+        <p class="outcome"><b>Tools</b> NumPy · Matplotlib</p>
+      </div>
+      <div class="rm-step" data-n="3">
+        <span class="when">Phase 3 · Weeks 8–10 · Data Analysis</span>
+        <h3>Pandas, cleaning, feature engineering, visualization</h3>
+        <p class="topics">Load, clean, and explore real datasets: missing values, outliers, joins, aggregations, feature creation, and telling stories with charts.</p>
+        <p class="outcome"><b>Projects</b> Netflix Analysis · IPL Data Analysis · Sales Dashboard</p>
+      </div>
+      <div class="rm-step" data-n="4">
+        <span class="when">Phase 4 · Weeks 11–18 · Machine Learning</span>
+        <h3>Classical algorithms + evaluation discipline</h3>
+        <p class="topics">Linear/Logistic Regression, Decision Trees, Random Forest, KNN, Naive Bayes, SVM, XGBoost, Clustering, PCA. Plus: bias-variance, cross-validation, hyperparameter tuning, model evaluation.</p>
+        <p class="outcome"><b>Projects</b> House Price · Loan Approval · Customer Churn · Spam · Fraud Detection</p>
+      </div>
+      <div class="rm-step" data-n="5">
+        <span class="when">Phase 5 · Weeks 19–24 · Deep Learning</span>
+        <h3>Neural networks, backpropagation, CNN/RNN/LSTM, transformers</h3>
+        <p class="topics">Build and train networks in TensorFlow/Keras and PyTorch; understand forward/backward passes; then CNN for images, RNN/LSTM for sequences, transformers for everything.</p>
+        <p class="outcome"><b>Projects</b> Digit Recognition · Emotion Detection · Image Classification</p>
+      </div>
+      <div class="rm-step" data-n="6">
+        <span class="when">Phase 6 · Weeks 25–28 · Computer Vision</span>
+        <h3>OpenCV, YOLO, Detectron2, MediaPipe</h3>
+        <p class="topics">Image processing, object detection, segmentation, face and pose pipelines, OCR.</p>
+        <p class="outcome"><b>Projects</b> Face Attendance · Object Detection · License Plate Recognition · OCR</p>
+      </div>
+      <div class="rm-step" data-n="7">
+        <span class="when">Phase 7 · Weeks 29–32 · NLP</span>
+        <h3>Text processing, tokenization, embeddings, BERT/T5</h3>
+        <p class="topics">spaCy, NLTK, Hugging Face Transformers, sentence transformers for semantic search.</p>
+        <p class="outcome"><b>Projects</b> Resume Screening · Sentiment Analysis · AI Chatbot · Document QA</p>
+      </div>
+      <div class="rm-step" data-n="8">
+        <span class="when">Phase 8 · Weeks 33–38 · Generative AI &amp; LLMs — most in-demand</span>
+        <h3>Prompt engineering, RAG, vector DBs, agents, fine-tuning</h3>
+        <p class="topics">Embeddings, vector databases (Chroma, FAISS, Pinecone, Weaviate), RAG, tool calling, MCP, AI agents, LoRA/QLoRA fine-tuning. Frameworks: LangChain, LlamaIndex, DSPy, Haystack.</p>
+        <p class="outcome"><b>Projects</b> PDF Chatbot · Legal Assistant · Research Assistant · AI Coding Assistant</p>
+      </div>
+      <div class="rm-step" data-n="9">
+        <span class="when">Phase 9 · Weeks 39–42 · MLOps &amp; Deployment</span>
+        <h3>Docker, FastAPI, MLflow, DVC, Kubernetes basics, CI/CD, monitoring</h3>
+        <p class="topics">Deploy models as APIs, track experiments, version data, automate pipelines. Cloud: AWS, Azure, GCP. Hosts: Hugging Face Spaces, Render, Railway.</p>
+        <p class="outcome"><b>Projects</b> Deploy every previous project; add monitoring + drift detection</p>
+      </div>
+      <div class="rm-step" data-n="10">
+        <span class="when">Phase 10 · Weeks 43–46 · Data Engineering Basics</span>
+        <h3>SQL (advanced), PostgreSQL, MongoDB, Redis, Kafka, Spark, Airflow</h3>
+        <p class="topics">Because every ML model in production sits on data pipelines. Know the storage and streaming stack.</p>
+        <p class="outcome"><b>Skills</b> schema design, ETL/ELT, batch &amp; stream processing</p>
+      </div>
+      <div class="rm-step" data-n="11">
+        <span class="when">Phase 11 · Weeks 47–50 · Competitive Portfolio</span>
+        <h3>10–15 production-quality projects</h3>
+        <p class="topics">AI Resume Analyzer · Medical Diagnosis Assistant · Stock Prediction Dashboard · Voice Assistant · Multi-Agent Research System · AI Interview Platform · Smart Attendance · Document Intelligence · Recommendation System · Autonomous Coding Agent.</p>
+        <p class="outcome"><b>Goal</b> a GitHub portfolio that signals production-readiness, not tutorials</p>
+      </div>
+      <div class="rm-step" data-n="12">
+        <span class="when">Phase 12 · Weeks 51+ · Research &amp; Advanced Topics</span>
+        <h3>Attention, diffusion, RL, GNNs, multimodal, federated, quantization</h3>
+        <p class="topics">Read papers, reproduce results, stay current. Attention mechanism, diffusion models, reinforcement learning, graph neural networks, multimodal AI, federated learning, quantization &amp; model compression.</p>
+        <p class="outcome"><b>Edge</b> research literacy is what separates engineers from senior engineers</p>
+      </div>
+    </div>
+    <div class="block">
+      <div class="note"><span class="nt">Priority call</span><p>If your interests are hackathons, AI research, and shipping products: after core ML, <strong>prioritize LLMs, RAG, AI agents, and MLOps</strong> — the most in-demand skills in 2026–27.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 FOUNDATIONS ===================== -->
+  <section class="panel" id="foundations">
+    <header class="panel-head">
+      <h2>02 · Foundations<sup>(8)</sup></h2>
+      <p class="sub">The vocabulary every ML engineer uses daily.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">AI vs ML vs DL vs GenAI</span><span class="v"><strong>AI</strong> — machines doing tasks that need intelligence · <strong>ML</strong> — systems that <em>learn patterns from data</em> instead of being hand-programmed · <strong>Deep learning</strong> — ML with multi-layer neural networks · <strong>Generative AI</strong> — models that <em>create</em> new content (text, images, audio) rather than predict a label.</span></div>
+        <div class="kv"><span class="k">Supervised learning</span><span class="v">Learn a mapping from inputs to <strong>labeled</strong> outputs: <code class="ic">(X, y)</code> pairs. Regression (continuous y — price, temperature) and classification (categorical y — spam/not, digit 0–9). Algorithms: linear/logistic regression, trees, forests, SVM, neural nets.</span></div>
+        <div class="kv"><span class="k">Unsupervised learning</span><span class="v">Find structure in <strong>unlabeled</strong> data: clustering (K-means, DBSCAN — group similar items), dimensionality reduction (PCA — compress features), anomaly detection. Used for segmentation, compression, and exploration.</span></div>
+        <div class="kv"><span class="k">Reinforcement learning</span><span class="v">An <strong>agent</strong> learns by taking actions and receiving rewards — no labels, just trial-and-error against an environment. Q-learning, policy gradients. Powers robotics, games, and recommendation systems' exploration.</span></div>
+        <div class="kv"><span class="k">The ML lifecycle</span><span class="v"><strong>Problem framing</strong> → <strong>data collection &amp; cleaning</strong> → <strong>EDA &amp; feature engineering</strong> → <strong>model selection &amp; training</strong> → <strong>evaluation &amp; tuning</strong> → <strong>deployment &amp; monitoring</strong> → back to data. In industry, 60–80% of the work is data and infrastructure, not model math.</span></div>
+        <div class="kv"><span class="k">Train / validation / test</span><span class="v">Split data three ways: <strong>train</strong> (fit the model), <strong>validation</strong> (tune hyperparameters), <strong>test</strong> (final, untouched evaluation). Touching the test set repeatedly leaks information — the test set is used <em>once</em>, at the end.</span></div>
+        <div class="kv"><span class="k">Overfitting vs underfitting</span><span class="v"><strong>Underfitting</strong> — model too simple, high error everywhere · <strong>Overfitting</strong> — model too complex, memorizes noise, great on train / bad on new data. The fix spectrum: more data, regularization, simpler models, cross-validation. This is the single most important concept in ML — see the live demo in §5.</span></div>
+        <div class="kv"><span class="k">Why projects matter</span><span class="v">Recruiters filter by demonstrated work: a GitHub with 10–15 polished projects (deployed, documented, tested) beats a certificate wall. Each project should show: a real problem, clean code, evaluation, and a deployment.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 MATH ===================== -->
+  <section class="panel" id="math">
+    <header class="panel-head">
+      <h2>03 · Mathematics for ML<sup>(8)</sup></h2>
+      <p class="sub">The four pillars — and the one optimization loop everything runs on. Live gradient descent below.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Linear algebra</span><span class="v">Data is matrices. Master: vectors &amp; dot products (similarity!), matrix multiplication (the engine of neural nets), transpose &amp; inverse, eigenvalues (PCA), norms. NumPy makes it concrete: <code class="ic">np.dot, np.matmul @, np.linalg.inv/eig</code>. In deep learning, every forward pass is a chain of matrix multiplications.</span></div>
+          <div class="kv"><span class="k">Calculus — gradients</span><span class="v">A derivative tells you how a small input change moves the output. A <strong>gradient</strong> is the vector of partial derivatives — it points uphill; subtract it to go downhill. Training = following the gradient of the loss to its minimum. Backpropagation is just the chain rule applied through a network.</span></div>
+          <div class="kv"><span class="k">Gradient descent</span><span class="v"><code class="ic">x ← x − η · ∇f(x)</code>. The learning rate <code class="ic">η</code> is the step size: too small = glacial, too large = overshoot/diverge. Variants you'll actually use: <strong>SGD</strong>, <strong>Momentum</strong>, <strong>Adam</strong> (adaptive, the default), <strong>RMSProp</strong>. Play with the demo below — it's the whole story.</span></div>
+          <div class="kv"><span class="k">Probability</span><span class="v">Uncertainty is the job: conditional probability, Bayes' rule (Naive Bayes, Bayesian thinking), distributions (Normal, Bernoulli, Poisson), expected value, likelihood. ML models are often just probability estimators wearing different hats.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Statistics</span><span class="v">Descriptive (mean, median, variance, percentiles — pandas gives you all) and inferential (hypothesis testing, confidence intervals, p-values, correlation). Know: <em>correlation ≠ causation</em>, sampling bias, and that real data is never i.i.d. clean.</span></div>
+          <div class="kv"><span class="k">Optimization</span><span class="v">The objective: minimize loss (or maximize likelihood/score). Beyond GD: regularization terms (L1/L2 — §5), constrained optimization (Lagrange), convexity intuition (why linear regression has one optimum and deep nets have many).</span></div>
+          <div class="kv"><span class="k">What "enough math" looks like</span><span class="v">You don't need to prove theorems — you need to <em>use</em> the tools and read formulas without fear. For LLMs/RAG specifically: embeddings = vectors &amp; cosine similarity; attention = weighted averages; fine-tuning = gradient descent at scale. Linear algebra + calculus + probability covers ~95% of daily work.</span></div>
+          <div class="kv"><span class="k">The toolchain</span><span class="v">NumPy for vectorized math (never write slow Python loops), Matplotlib for intuition, <code class="ic">scipy.stats</code> for distributions. Practice: implement linear regression with numpy from scratch once — it teaches more than any tutorial.</span></div>
+        </div>
+      </div>
+
+      <h3>Gradient descent visualizer — f(x) = (x−3)² + 5</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>LEARNING RATE
+            <select id="gdLr">
+              <option value="0.01">0.01 — too small (slow)</option>
+              <option value="0.1" selected>0.1 — good</option>
+              <option value="0.5">0.5 — critical (optimal)</option>
+              <option value="1.2">1.2 — too big (diverge)</option>
+            </select>
+          </label>
+          <button class="btn-run" id="gdRun" type="button">▶ ANIMATE</button>
+          <button class="btn-run secondary" id="gdReset" type="button">RESET</button>
+        </div>
+        <svg class="chart-svg" id="gdChart" viewBox="0 0 640 300" role="img" aria-label="Gradient descent on a parabola"></svg>
+        <div class="console-box" id="gdLog" style="min-height:0;"></div>
+        <p class="small muted">The optimum is at x = 3. The learning rate η decides the step size: η=0.1 converges smoothly (verified), η=0.5 is the critical value for this parabola, η=1.2 overshoots and diverges. This exact trade-off governs every model you train.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 DATA ===================== -->
+  <section class="panel" id="data">
+    <header class="panel-head">
+      <h2>04 · Data Analysis<sup>(8)</sup></h2>
+      <p class="sub">Pandas, cleaning, feature engineering, visualization — the 60% of the job.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The pandas workflow</span><span class="v"><code class="ic">pd.read_csv</code> → <code class="ic">df.head/info/describe</code> → clean → explore → feature-engineer → export. Master: <code class="ic">df[df.col &gt; x]</code> (filtering), <code class="ic">groupby().agg()</code> (aggregation), <code class="ic">merge</code> (joins), <code class="ic">pivot_table</code>, <code class="ic">apply</code>.</span></div>
+        <div class="kv"><span class="k">Cleaning — the unglamorous core</span><span class="v">Missing values (<code class="ic">isna, dropna, fillna</code> — mean/median/mode or a sentinel) · duplicates · inconsistent types/dates · outliers (boxplots, IQR, z-score) · string normalization. Garbage in, garbage out — cleaning quality often beats model choice.</span></div>
+        <div class="kv"><span class="k">Feature engineering</span><span class="v">Creating inputs that make patterns learnable: datetime → day/hour/weekend · text → length, word count · categorical → one-hot or label encoding · ratios and interactions. The difference between a good model and a great one is usually features, not algorithms.</span></div>
+        <div class="kv"><span class="k">Encoding categoricals</span><span class="v"><strong>One-hot</strong> (<code class="ic">pd.get_dummies</code>) for unordered categories · <strong>Label/ordinal</strong> for ordered ones · <strong>Target encoding</strong> for high-cardinality. Trees can sometimes handle raw labels; linear models need one-hot.</span></div>
+        <div class="kv"><span class="k">Scaling</span><span class="v"><code class="ic">StandardScaler</code> (z-score) for linear models, SVM, KNN, neural nets · <code class="ic">MinMaxScaler</code> for bounded features. Trees and forests don't need scaling. Fit scalers on <em>train only</em>, transform validation/test — never fit on the full dataset (leakage!).</span></div>
+        <div class="kv"><span class="k">Visualization</span><span class="v"><strong>Matplotlib</strong>/<strong>Seaborn</strong> for analysis (histograms, boxplots, scatter, correlation heatmaps) · <strong>Plotly</strong> for interactive dashboards. Charts answer: distributions, relationships, outliers, and "does this feature separate the classes?"</span></div>
+        <div class="kv"><span class="k">Data leakage</span><span class="v">The silent killer: information from the test set reaching the model — via scalers fit on all data, target leakage (a column that encodes the answer), or duplicates across splits. Leakage inflates scores that collapse in production. Split first, then preprocess per-split.</span></div>
+        <div class="kv"><span class="k">The projects teach this</span><span class="v">Netflix Analysis (ratings patterns), IPL Data Analysis (player/situational features), Sales Dashboard (time series + aggregation). Each is a chance to practice the clean→explore→feature loop on real data.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 ML ===================== -->
+  <section class="panel" id="ml">
+    <header class="panel-head">
+      <h2>05 · Classical Machine Learning<sup>(10)</sup></h2>
+      <p class="sub">The algorithms, the evaluation discipline, and the bias-variance trade-off you must feel. Live demo below.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Linear &amp; logistic regression</span><span class="v"><strong>Linear</strong>: y = w·x + b, minimize MSE — closed-form or gradient descent. Interpretable coefficients. <strong>Logistic</strong>: sigmoid squashes to a probability, minimize log-loss; the binary-classification workhorse. Both are the baseline every project starts with.</span></div>
+          <div class="kv"><span class="k">Trees &amp; ensembles</span><span class="v"><strong>Decision tree</strong> — recursive splits, interpretable, prone to overfitting · <strong>Random Forest</strong> — many trees on bootstrapped data + random features; robust, no scaling needed · <strong>Gradient boosting (XGBoost, LightGBM, CatBoost)</strong> — sequential trees correcting errors; the tabular-data champion in competitions and industry.</span></div>
+          <div class="kv"><span class="k">Distance-based &amp; probabilistic</span><span class="v"><strong>KNN</strong> — predict by nearest neighbors; simple but requires scaling and gets slow at scale · <strong>Naive Bayes</strong> — Bayes' rule with strong independence assumption; fast, great for text · <strong>SVM</strong> — max-margin separator, kernel trick for non-linearity; powerful but slower on big data.</span></div>
+          <div class="kv"><span class="k">Unsupervised</span><span class="v"><strong>K-means</strong> — partition into k clusters (choose k via elbow/silhouette) · <strong>DBSCAN</strong> — density-based, finds arbitrary shapes and noise · <strong>PCA</strong> — project data onto the directions of most variance for compression/visualization (and sometimes as a feature step).</span></div>
+          <div class="kv"><span class="k">Bias-variance trade-off</span><span class="v"><strong>Bias</strong> — error from assuming the wrong shape (too simple) · <strong>Variance</strong> — error from over-sensitivity to training data (too complex). Total error = bias² + variance + irreducible noise. You trade one for the other by adjusting model complexity — the demo below shows it happening live.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Cross-validation</span><span class="v"><strong>k-fold CV</strong>: split into k folds, train on k−1, validate on the held-out one, rotate. Gives a stable error estimate and uses all data. <code class="ic">cross_val_score</code> in sklearn. Never tune on a single validation split — CV is the discipline.</span></div>
+          <div class="kv"><span class="k">Hyperparameter tuning</span><span class="v">Model settings you set before training (tree depth, n_estimators, C, learning rate). <strong>GridSearchCV</strong> (exhaustive) · <strong>RandomizedSearchCV</strong> (better for many params) · <strong>Optuna</strong> (Bayesian — the modern default). Each evaluation = a CV run; budget your compute.</span></div>
+          <div class="kv"><span class="k">Evaluation metrics</span><span class="v">Classification: <strong>accuracy</strong> (misleading on imbalanced data!), <strong>precision</strong> (of predicted positives, how many right), <strong>recall</strong> (of actual positives, how many caught), <strong>F1</strong> (harmonic mean), <strong>AUC-ROC</strong> (threshold-free). Regression: <strong>MAE, MSE/RMSE, R²</strong>. Choose by the business cost: fraud → recall; spam → precision.</span></div>
+          <div class="kv"><span class="k">Regularization</span><span class="v">Penalize big weights to fight overfitting: <strong>L2 (ridge)</strong> shrinks weights toward zero · <strong>L1 (lasso)</strong> drives some to exactly zero (feature selection) · <strong>ElasticNet</strong> = both. The λ strength is a hyperparameter.</span></div>
+          <div class="kv"><span class="k">Imbalanced data</span><span class="v">Fraud, rare disease, churn — when the minority class is ~1%, accuracy lies. Fixes: resample (SMOTE oversampling, undersampling), class weights, or switch the metric (F1, AUC). Always report the confusion matrix.</span></div>
+          <div class="kv"><span class="k">Sklearn workflow</span><span class="v"><code class="ic">train_test_split → Pipeline([scaler, model]) → GridSearchCV → fit → predict → metrics</code>. Pipelines keep preprocessing and model together — no leakage, easy deployment. The pipeline is the professional pattern.</span></div>
+        </div>
+      </div>
+
+      <h3>Bias-variance live: polynomial fits of sin(x) + noise</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>POLYNOMIAL DEGREE
+            <input type="range" id="bvDegree" min="1" max="12" value="3" style="width:260px;">
+            <output id="bvDegreeOut">3</output>
+          </label>
+          <button class="btn-run secondary" id="bvAll" type="button">SWEEP ALL DEGREES</button>
+        </div>
+        <svg class="chart-svg" id="bvChart" viewBox="0 0 640 340" role="img" aria-label="Polynomial fit bias variance"></svg>
+        <svg class="chart-svg" id="bvErrChart" viewBox="0 0 640 260" role="img" aria-label="Train vs validation error by degree"></svg>
+        <div class="stat-chips" id="bvStats"></div>
+        <div class="console-box" id="bvLog" style="min-height:0;"></div>
+        <p class="small muted">Data: y = sin(x) + noise, 42 points. Low degree → <strong>underfit</strong> (high bias, smooth curve misses the shape). High degree → <strong>overfit</strong> (high variance, wiggles through every noise point, great train error / poor validation error). The valley of the validation curve is the sweet spot. Verified against numpy &amp; sklearn.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 DL ===================== -->
+  <section class="panel" id="dl">
+    <header class="panel-head">
+      <h2>06 · Deep Learning<sup>(9)</sup></h2>
+      <p class="sub">Neural networks from first principles — with a real backprop net learning XOR below.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">The neuron</span><span class="v"><code class="ic">output = activation(w·x + b)</code> — weighted sum, bias, non-linear activation. Activations: <strong>ReLU</strong> (default for hidden layers), <strong>sigmoid/tanh</strong> (older, squash to (−1,1)/(0,1)), <strong>softmax</strong> (output = probability distribution), <strong>GeLU</strong> (modern, transformers). Without non-linearity, stacked layers collapse to one linear layer.</span></div>
+          <div class="kv"><span class="k">Forward &amp; backward</span><span class="v"><strong>Forward pass</strong>: propagate input through layers to a prediction. <strong>Loss</strong>: how wrong (MSE, cross-entropy). <strong>Backpropagation</strong>: the chain rule, flowing the gradient of the loss backward through each layer, telling each weight how to move to reduce loss. Then one gradient-descent step updates all weights. Repeat. That's all training is.</span></div>
+          <div class="kv"><span class="k">Frameworks</span><span class="v"><strong>PyTorch</strong> — dynamic graphs, researcher favorite, the industry momentum · <strong>TensorFlow/Keras</strong> — mature, production-grade, Keras is the friendly API. Learn one well (PyTorch is the 2026 default) — the concepts transfer. <code class="ic">nn.Module</code>, <code class="ic">optim.Adam</code>, <code class="ic">DataLoader</code>.</span></div>
+          <div class="kv"><span class="k">CNN — images</span><span class="v">Convolutional layers slide filters over images, learning local patterns (edges → shapes → objects). Pooling downsamples. Architectures: <strong>ResNet</strong> (residual connections), <strong>EfficientNet</strong>, <strong>MobileNet</strong> (edge). Transfer learning: take a pretrained backbone, swap the head, fine-tune — the standard move when data is limited.</span></div>
+          <div class="kv"><span class="k">RNN / LSTM — sequences</span><span class="v">Recurrent nets process sequences step by step with hidden state. <strong>LSTM</strong>/<strong>GRU</strong> add gates to remember long-range context. Use for time series, audio, older NLP. Mostly superseded by transformers for language, still relevant for some sequence tasks.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Transformers — the paradigm</span><span class="v"><strong>Attention</strong> lets every token look at every other token and weight their relevance — parallel, no sequential bottleneck. Architecture: encoder (understanding) + decoder (generation), or encoder-only (BERT), decoder-only (GPT). This is the foundation of every modern LLM.</span></div>
+          <div class="kv"><span class="k">Training in practice</span><span class="v">Loss curves (train vs validation), learning-rate schedules, batch size, dropout for regularization, early stopping. Watch for: plateauing loss (lr too low), exploding loss (lr too high), and divergence between train/val (overfitting). GPUs matter — use Colab/Kaggle free tiers to start.</span></div>
+          <div class="kv"><span class="k">The XOR problem</span><span class="v">Historically famous: a single perceptron can't learn XOR (it's not linearly separable) — a hidden layer fixes it. The demo below trains a real 2-layer tanh network with backprop from scratch; watch the loss fall and the network crack XOR. Loss verified: ~1.05 → 0.0001, predictions ≈ 0.00/0.99/0.99/0.01.</span></div>
+          <div class="kv"><span class="k">Projects</span><span class="v">Handwritten digit recognition (MNIST — the "hello world" of DL) · emotion detection (CNN on faces) · image classification (transfer learning). Each teaches: data loading, training loop, evaluation, and the painful joy of debugging a training run.</span></div>
+        </div>
+      </div>
+
+      <h3>Backprop from scratch — a tiny net learns XOR</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>HIDDEN NEURONS <input type="number" id="xorHidden" value="4" min="2" max="16" style="width:70px;"></label>
+          <label>EPOCHS <input type="number" id="xorEpochs" value="4000" min="500" max="20000" step="500" style="width:90px;"></label>
+          <button class="btn-run" id="xorRun" type="button">▶ TRAIN</button>
+        </div>
+        <svg class="chart-svg" id="xorChart" viewBox="0 0 640 260" role="img" aria-label="XOR training loss"></svg>
+        <div class="stat-chips" id="xorStats"></div>
+        <div class="console-box" id="xorLog" style="min-height:0;"></div>
+        <p class="small muted">A 2-4-1 network with tanh activations, trained with batch gradient descent on MSE. XOR is not linearly separable — the hidden layer learns the non-linear separation. This is the same math (forward pass + backprop + GD) that trains GPT, just 8 weights instead of 175 billion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 CV ===================== -->
+  <section class="panel" id="cv">
+    <header class="panel-head">
+      <h2>07 · Computer Vision<sup>(7)</sup></h2>
+      <p class="sub">From pixels to detections — OpenCV to YOLO.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">OpenCV</span><span class="v">The image toolkit: read/write/display, resizing, color spaces (BGR→RGB/gray), thresholding, edge detection (Canny), contours, morphological ops, and camera capture. The preprocessing layer under everything.</span></div>
+        <div class="kv"><span class="k">Image classification vs detection vs segmentation</span><span class="v"><strong>Classification</strong> — what's in the image (one label) · <strong>Object detection</strong> — bounding boxes + labels for multiple objects (YOLO, Faster R-CNN) · <strong>Segmentation</strong> — pixel-level masks (Mask R-CNN, SAM). Each is a different output head on a CNN backbone.</span></div>
+        <div class="kv"><span class="k">YOLO</span><span class="v">You Only Look Once — single-pass real-time detection. Versions up to YOLOv8/v11 with the <code class="ic">ultralytics</code> package: <code class="ic">model.train(), model.predict(), model.export()</code>. The go-to for real-time apps (attendance, license plates, safety monitoring).</span></div>
+        <div class="kv"><span class="k">MediaPipe &amp; face/pose</span><span class="v">Google's cross-platform pipelines: face detection/landmarks, hand tracking, pose estimation, and holistic — all running fast on CPU. Perfect for attendance systems and interactive apps.</span></div>
+        <div class="kv"><span class="k">OCR</span><span class="v">Text from images: <strong>Tesseract</strong> (classic), <strong>PaddleOCR</strong> (modern, strong multilingual), and vision-language models (VLMs) for hard cases. Pipeline: detect text regions → recognize → post-process.</span></div>
+        <div class="kv"><span class="k">Transfer learning is the rule</span><span class="v">You almost never train a detector from scratch — fine-tune a pretrained backbone (COCO-pretrained YOLO, ImageNet-pretrained ResNet). Data: annotate with <strong>LabelImg/Roboflow</strong>, augment (flips, rotations, color jitter) to multiply your dataset.</span></div>
+        <div class="kv"><span class="k">Projects</span><span class="v">Face attendance (face detection + recognition + a DB of embeddings) · object detection (YOLO fine-tune) · license plate recognition (detect + OCR) · OCR document extraction. Each is a detection + post-processing + product loop.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 NLP ===================== -->
+  <section class="panel" id="nlp">
+    <header class="panel-head">
+      <h2>08 · NLP<sup>(7)</sup></h2>
+      <p class="sub">Turning text into vectors, then into understanding.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The pipeline</span><span class="v">Text → <strong>clean</strong> (lowercase, remove noise) → <strong>tokenize</strong> (split into words/subwords) → <strong>vectorize</strong> (numbers the model can use) → model. The first 90% of NLP is text processing done right.</span></div>
+        <div class="kv"><span class="k">Classic vectorization</span><span class="v"><strong>Bag of words / TF-IDF</strong> — count or weight terms by importance (<code class="ic">TfidfVectorizer</code>). Cheap, works great with linear models and Naive Bayes for classification. <strong>n-grams</strong> capture short phrases.</span></div>
+        <div class="kv"><span class="k">Embeddings — the modern representation</span><span class="v">A dense vector where similar meanings are close (cosine similarity). <strong>Word2Vec/Glove</strong> (static, per-word) → <strong>contextual embeddings</strong> from BERT-family models (per-token, context-aware — "bank" in river vs money differs). Sentence transformers embed whole sentences for semantic search.</span></div>
+        <div class="kv"><span class="k">spaCy vs NLTK vs HF</span><span class="v"><strong>NLTK</strong> — classic teaching toolkit · <strong>spaCy</strong> — production-grade pipeline: tokenization, POS, NER, dependency parsing, all in one call · <strong>Hugging Face Transformers</strong> — every modern model, one API: <code class="ic">pipeline("sentiment-analysis")</code>, <code class="ic">AutoTokenizer/AutoModel</code>.</span></div>
+        <div class="kv"><span class="k">BERT &amp; T5</span><span class="v"><strong>BERT</strong> — encoder-only, bidirectional: excels at classification, NER, QA (read &amp; understand). <strong>T5</strong> — encoder-decoder, treats everything as text-to-text: translation, summarization, QA generation. Both fine-tune easily via Hugging Face.</span></div>
+        <div class="kv"><span class="k">Tasks you'll build</span><span class="v">Sentiment analysis · spam/abuse classification · resume screening (NER + matching) · document QA (retrieval + reading) · semantic search. Each is: embed → model (or retrieval) → evaluate.</span></div>
+        <div class="kv"><span class="k">Evaluation</span><span class="v">Classification: the §5 metrics. Generation (summarization, translation): <strong>ROUGE</strong>, <strong>BLEU</strong>, and human eval. Semantic search: retrieval metrics (recall@k, MRR). Always include qualitative examples — NLP models fail in ways numbers hide.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 LLM ===================== -->
+  <section class="panel" id="llm">
+    <header class="panel-head">
+      <h2>09 · Generative AI &amp; LLMs<sup>(9)</sup></h2>
+      <p class="sub">The most in-demand skills: prompt engineering, RAG, agents, fine-tuning. RAG visualizer + cost calculator below.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Prompt engineering</span><span class="v">The new interface skill: <strong>role + task + context + format + constraints</strong>. Techniques: few-shot examples, chain-of-thought ("think step by step"), output formatting (JSON), self-consistency. Structured prompts beat vague ones — but RAG and fine-tuning matter more as the problems get real.</span></div>
+          <div class="kv"><span class="k">RAG — Retrieval-Augmented Generation</span><span class="v">Ground the LLM in your data: <strong>chunk documents → embed chunks → store in a vector DB → at query time, retrieve top-k similar chunks → stuff them into the prompt → generate</strong>. Fixes hallucinations on private/current data without retraining. The default architecture for enterprise LLM apps (see visualizer below).</span></div>
+          <div class="kv"><span class="k">Embeddings &amp; vector databases</span><span class="v"><strong>Embeddings</strong>: text → vector via models (OpenAI text-embedding-3, sentence-transformers). <strong>Vector DBs</strong> store and search them by cosine similarity: <strong>Chroma</strong> (embedded, easy start), <strong>FAISS</strong> (library), <strong>Pinecone</strong>/<strong>Weaviate</strong>/<strong>Qdrant</strong> (managed servers). Search quality = chunking + embedding + reranking.</span></div>
+          <div class="kv"><span class="k">AI agents &amp; tool calling</span><span class="v">An LLM that can <em>act</em>: the model outputs structured tool calls (search, run code, call APIs, query DBs), the app executes them, feeds results back, loops until done. Frameworks: <strong>LangChain</strong>, <strong>LlamaIndex</strong>, <strong>DSPy</strong>, <strong>Haystack</strong>, and native function calling on OpenAI/Anthropic. <strong>MCP</strong> (Model Context Protocol) standardizes tool exposure.</span></div>
+          <div class="kv"><span class="k">Fine-tuning (LoRA/QLoRA)</span><span class="v">When RAG isn't enough — teach the model a style, domain, or format. <strong>LoRA</strong> trains tiny low-rank adapters (cheap, swappable) · <strong>QLoRA</strong> quantizes the base model so you can fine-tune on one GPU. Pipeline: dataset → LoRA → merge → evaluate. Options: Unsloth, Axolotl, Hugging Face PEFT/TRL.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Chunking &amp; retrieval quality</span><span class="v">Chunk size (200–1000 tokens with overlap), splitting by structure (headings, paragraphs), metadata filters, and <strong>reranking</strong> (cross-encoder scores the retrieved candidates). Retrieval quality determines answer quality — measure it.</span></div>
+          <div class="kv"><span class="k">The stack in one sentence</span><span class="v">Documents → chunker → embedder → vector store ← retriever ← orchestrator (LangChain/LlamaIndex) → LLM → answer + citations. Deploy it with FastAPI behind a UI.</span></div>
+          <div class="kv"><span class="k">Evaluation of LLM apps</span><span class="v">Retrieval: recall@k, MRR. Generation: faithfulness/hallucination checks, answer relevance, groundedness — often judged by another LLM (LLM-as-judge) plus human spot-checks. Track with LangSmith/Weights &amp; Biases.</span></div>
+          <div class="kv"><span class="k">Costs &amp; tokens</span><span class="v">Pricing is per-token (input/output). Token ≈ 4 characters of English. The calculator below shows why RAG + caching beats stuffing everything in the prompt — and why fine-tuning budgets matter. GPT-4o ≈ $2.50/$10 per M tokens; Llama 70B via Groq ≈ $0.59/$0.79 — open models change the economics.</span></div>
+          <div class="kv"><span class="k">Projects</span><span class="v">PDF chatbot (RAG over your docs) · legal/research assistant (retrieval + citation) · AI coding assistant (tool calling) · multi-agent research system (agents that delegate). Each is a RAG or agent loop productized.</span></div>
+        </div>
+      </div>
+
+      <h3>RAG pipeline — step through the architecture</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <button class="btn-run" id="ragRun" type="button">▶ STEP THROUGH</button>
+          <button class="btn-run secondary" id="ragReset" type="button">RESET</button>
+        </div>
+        <div class="console-box" id="ragLog" style="min-height:0;"></div>
+        <div class="stat-chips" id="ragChips"></div>
+        <p class="small muted">RAG = retrieve what matters, then generate. Retrieval fixes hallucination on private data; no fine-tuning needed. This is the architecture behind most enterprise LLM products in 2026.</p>
+      </div>
+
+      <h3>Token &amp; cost calculator</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>INPUT TEXT (chars)
+            <input type="number" id="tokIn" value="5000" min="0" style="width:110px;">
+          </label>
+          <label>OUTPUT (chars)
+            <input type="number" id="tokOut" value="500" min="0" style="width:100px;">
+          </label>
+          <label>MODEL
+            <select id="tokModel">
+              <option value="gpt-4o">GPT-4o — $2.50 / $10 per M</option>
+              <option value="claude-sonnet">Claude Sonnet 4 — $3 / $15</option>
+              <option value="llama-70b">Llama 3.1 70B (Groq) — $0.59 / $0.79</option>
+              <option value="deepseek">DeepSeek V3 — $0.27 / $1.10</option>
+            </select>
+          </label>
+        </div>
+        <div class="stat-chips" id="tokOut_"></div>
+        <div class="console-box" id="tokLog" style="min-height:0;"></div>
+        <p class="small muted">Rough heuristic: ≈ 4 characters per token (English). Input ≈ your prompt + retrieved context; output ≈ the answer. Notice how retrieved-context bloat multiplies input cost on paid APIs — chunking and caching matter financially.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 MLOPS ===================== -->
+  <section class="panel" id="mlops">
+    <header class="panel-head">
+      <h2>10 · MLOps &amp; Deployment<sup>(8)</sup></h2>
+      <p class="sub">Models are worthless in a notebook. Ship them.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">FastAPI — the model API</span><span class="v">Python's modern web framework for ML: <code class="ic">@app.post("/predict")</code>, automatic OpenAPI docs, async, Pydantic validation. Wrap a loaded model (<code class="ic">joblib/pickle</code> for sklearn, <code class="ic">torch.load</code> for PyTorch, HF pipeline for LLMs) and expose <code class="ic">/predict</code> + <code class="ic">/health</code>. Always version the model and API together.</span></div>
+        <div class="kv"><span class="k">Docker</span><span class="v">Package the app + dependencies + Python version into a reproducible image: <code class="ic">FROM python:3.11-slim → COPY → pip install → CMD uvicorn</code>. Run anywhere Docker runs. <code class="ic">docker build -t my-model . &amp;&amp; docker run -p 8000:8000 my-model</code>. This is the unit of deployment in 2026.</span></div>
+        <div class="kv"><span class="k">Experiment tracking — MLflow</span><span class="v">Log every run: <code class="ic">mlflow.set_tracking_uri; mlflow.log_param/log_metric/log_artifact</code> — parameters, metrics, and the model itself. Compare runs, pick the winner, register it in the model registry. W&amp;B is the popular alternative. "Which run was this?" should never be a mystery.</span></div>
+        <div class="kv"><span class="k">DVC — data versioning</span><span class="v">Git for datasets: track data/artifacts in external storage (S3, GCS), keep pointers in git. Reproduce a training run from weeks ago exactly: <code class="ic">dvc repro</code>. Pipelines become versioned, reviewable DAGs.</span></div>
+        <div class="kv"><span class="k">CI/CD for ML</span><span class="v">Automate: lint + tests on every PR · train-and-evaluate on merge to main · build the Docker image · deploy to staging/prod · gated promotion (only if metrics pass). Tools: GitHub Actions, GitLab CI. The difference between a project and a product.</span></div>
+        <div class="kv"><span class="k">Model monitoring</span><span class="v">Models decay: <strong>data drift</strong> (input distribution shifts) and <strong>concept drift</strong> (the relationship changes). Monitor: prediction distributions, feature distributions (Evidently AI, whylogs), latency, error rates, and business outcomes. Alert on drift → retrain loop.</span></div>
+        <div class="kv"><span class="k">Cloud</span><span class="v"><strong>AWS</strong> (SageMaker, Lambda, S3), <strong>Azure</strong> (ML Studio), <strong>GCP</strong> (Vertex AI). Know at least one: storage, compute, managed inference. For portfolio hosting: <strong>Hugging Face Spaces</strong> (free Gradio demos — the fastest way to show work), Render, Railway — deploy every project.</span></div>
+        <div class="kv"><span class="k">The deploy ladder</span><span class="v">Gradio demo (show it works) → FastAPI + Docker (production shape) → cloud/Spaces (public URL) → add monitoring + CI (product). Every project in your portfolio should climb this ladder at least to a public URL.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>a minimal model API</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-python">from fastapi import FastAPI
+import joblib
+
+app = FastAPI()
+model = joblib.load("model.joblib")   # trained elsewhere, loaded once
+
+@app.get("/health")
+def health(): return {"status": "ok"}
+
+@app.post("/predict")
+def predict(features: dict):
+    pred = model.predict([features["X"]])[0]
+    return {"prediction": float(pred)}
+
+# run:  uvicorn app:app --host 0.0.0.0 --port 8000
+# container:  FROM python:3.11-slim  ·  pip install fastapi uvicorn scikit-learn</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 DATAENG ===================== -->
+  <section class="panel" id="dataeng">
+    <header class="panel-head">
+      <h2>11 · Data Engineering Basics<sup>(7)</sup></h2>
+      <p class="sub">Every model in production sits on a data pipeline.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">SQL — advanced</span><span class="v">Beyond basics: joins, window functions, CTEs, aggregation, performance (indexes, EXPLAIN). SQL is the #1 skill across every data role — ML engineers write it daily to build training sets and features. (See the SQL notes page in this collection.)</span></div>
+        <div class="kv"><span class="k">PostgreSQL</span><span class="v">The default relational store: JSONB, arrays, full-text, robust transactions. Training data, feature stores, and application state all live here.</span></div>
+        <div class="kv"><span class="k">MongoDB</span><span class="v">Document store for flexible/unstructured data — user profiles, event logs, RAG metadata. Know when documents beat tables (schema-flexible, nested data) and when they don't.</span></div>
+        <div class="kv"><span class="k">Redis</span><span class="v">In-memory cache/queue: caching model predictions and API responses, session storage, rate limiting, pub/sub. The latency killer for high-traffic ML services.</span></div>
+        <div class="kv"><span class="k">Apache Kafka</span><span class="v">The streaming backbone: event streams (clicks, logs, sensor data) published to topics, consumed by services. Real-time features, streaming predictions, and the input to most modern data platforms. Know: producers, consumers, topics, partitions.</span></div>
+        <div class="kv"><span class="k">Apache Spark</span><span class="v">Distributed processing for big data: DataFrames in Python (<code class="ic">pyspark</code>) scale pandas-style work across clusters. When data outgrows a laptop, Spark is the answer — batch ETL and distributed ML (MLlib).</span></div>
+        <div class="kv"><span class="k">Airflow</span><span class="v">Scheduled workflow orchestration: define DAGs (extract → transform → load → train → deploy), retries, dependencies, backfills. The scheduler that runs your ML pipelines on a timetable.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 CAREER ===================== -->
+  <section class="panel" id="career">
+    <header class="panel-head">
+      <h2>12 · Career — Portfolio, Interviews &amp; Tools<sup>(8)</sup></h2>
+      <p class="sub">The final mile: prove it, then sell it.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">The 10–15 project portfolio</span><span class="v">Quality over quantity: each project = real problem → data → EDA → model(s) → evaluation → deployment → README with results. Show variety across the stack: classical ML, deep learning, vision, NLP, RAG/agents, MLOps. Recruiters scan for <em>deployed</em>, <em>measured</em>, <em>documented</em> work.</span></div>
+          <div class="kv"><span class="k">Flag the high-value projects</span><span class="v">AI Resume Analyzer · Medical Diagnosis Assistant · Stock Prediction Dashboard · Voice Assistant · Multi-Agent Research System · AI Interview Platform · Smart Attendance System · Document Intelligence Platform · Recommendation System · Autonomous Coding Agent. Two or three of these done <em>well</em> beat ten tutorials.</span></div>
+          <div class="kv"><span class="k">The interview skill stack</span><span class="v">ML theory (bias-variance, metrics, regularization) · coding (Python + DSA) · system design (how a real ML system fits together: data → features → model → serving → monitoring) · behaviorals. Mock interviews with thinking-out-loud; keep a portfolio demo ready.</span></div>
+          <div class="kv"><span class="k">Role map</span><span class="v"><strong>ML Engineer</strong> — models + production · <strong>Generative AI Engineer</strong> — LLMs, RAG, agents (highest demand growth) · <strong>Applied AI Engineer</strong> — product-focused AI features · <strong>Data Scientist</strong> — analysis + modeling + communication · <strong>AI Research Engineer</strong> — implement and adapt research.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Industry tools checklist</span><span class="v">Python · Git &amp; GitHub · Linux · SQL · Docker · FastAPI · scikit-learn · PyTorch · TensorFlow · Hugging Face · LangChain · MLflow · DVC · Weights &amp; Biases · PostgreSQL · Redis · Kubernetes (basics). See the reference for the full map with categories.</span></div>
+          <div class="kv"><span class="k">Hackathons &amp; open source</span><span class="v">Hackathons compress the full loop (idea → working demo → pitch) and produce portfolio pieces · open source (contributing to LangChain, HF, sklearn) proves collaboration and gets your work seen. Both beat certificates on a resume.</span></div>
+          <div class="kv"><span class="k">Research literacy</span><span class="v">Read papers with intent (attention, LoRA, RAG variants, agent patterns), reproduce small results, follow leaders. The skill that compounds: understanding <em>why</em> architectures work, not just how to call them.</span></div>
+          <div class="kv"><span class="k">The 10-month plan</span><span class="v">Month 1: Python + Git + math · 2: data analysis + SQL · 3: ML · 4: advanced ML + projects · 5: deep learning · 6: vision + NLP · 7: LLMs + RAG + agents · 8: MLOps + deployment · 9: system design + portfolio · 10: hackathons + interviews + open source. Consistency beats intensity — 2–3 focused hours daily.</span></div>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Month</th><th>Focus</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td><code>1</code></td><td>Python + Git + Math</td><td>3 CLI projects, NumPy fluency</td></tr>
+            <tr><td><code>2</code></td><td>Data Analysis + SQL</td><td>Netflix/IPL/Sales analysis notebooks</td></tr>
+            <tr><td><code>3</code></td><td>Machine Learning</td><td>5 sklearn projects, CV discipline</td></tr>
+            <tr><td><code>4</code></td><td>Advanced ML + Projects</td><td>XGBoost, tuning, deployed demos</td></tr>
+            <tr><td><code>5</code></td><td>Deep Learning</td><td>PyTorch: digit recognition, image classification</td></tr>
+            <tr><td><code>6</code></td><td>Computer Vision + NLP</td><td>YOLO detection, sentiment, QA</td></tr>
+            <tr><td><code>7</code></td><td>LLMs + RAG + Agents</td><td>PDF chatbot, research assistant</td></tr>
+            <tr><td><code>8</code></td><td>MLOps + Deployment</td><td>Dockerized FastAPI, monitoring</td></tr>
+            <tr><td><code>9</code></td><td>System Design + Portfolio</td><td>10–15 polished projects, READMEs</td></tr>
+            <tr><td><code>10</code></td><td>Hackathons + Interviews + OSS</td><td>Competitive interview readiness</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 13 QUIZ ===================== -->
+  <section class="panel" id="quiz">
+    <header class="panel-head">
+      <h2>13 · Quiz — Think Like an ML Engineer<sup>(6)</sup></h2>
+      <p class="sub">Classic interview-style questions. Guess first, then reveal.</p>
+    </header>
+    <div class="block" id="quizWrap">
+      <div class="quiz-q">
+        <div class="qcode">Your fraud dataset is 99% legitimate, 1% fraudulent.
+Your model gets 99% accuracy. Why is that number meaningless, and what do you do?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Predicting "legitimate" always yields 99% accuracy — a useless model scores perfectly. Use precision/recall/F1 (or AUC) and inspect the confusion matrix; resample or use class weights.</div><div class="why">Accuracy ignores class distribution. For fraud you usually optimize recall (catch fraudsters) while balancing precision (don't annoy customers) — the F1 or a business-weighted metric captures that.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Your model has great training accuracy but poor validation accuracy.
+Name three fixes, in order of what you'd try first.</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">1. Get more data (or augment) · 2. Simplify the model / add regularization (L1/L2, dropout) · 3. Early stopping + cross-validation tuning.</div><div class="why">That's textbook overfitting — the model memorized noise. More data, less capacity, or more regularization each reduce variance. Also check for data leakage before anything else.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">You scale features with StandardScaler.fit on the whole dataset, then split into train/test. What's the bug?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Data leakage — the scaler saw test statistics (mean/std), leaking information into training. Split first, then fit the scaler on train only and transform test.</div><div class="why">Any preprocessing that uses full-dataset statistics leaks test information. This is why sklearn Pipelines (fit on train, transform both) exist — and why leakage is the #1 silent accuracy inflator.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Your gradient descent loss explodes to infinity after a few steps.
+What's the most likely cause, and the fix?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Learning rate too high — each step overshoots the minimum and diverges. Lower the learning rate (or use a schedule/Adam's adaptive rates).</div><div class="why">See the §3 visualizer: η too large = oscillation → divergence. Symptoms: loss → NaN/inf. Fix: reduce η, normalize inputs, and check for exploding gradients (clip them in deep nets).</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Why does RAG reduce LLM hallucinations compared to prompting alone?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">RAG injects retrieved, factual context into the prompt, grounding generation in real documents — the model copies/paraphrases evidence instead of guessing from parameters.</div><div class="why">Hallucination = generating from statistical memory. Retrieval gives the model the right facts at generation time (and enables citations), without retraining. It doesn't eliminate hallucination — but it grounds it.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">A 2-layer neural network (one hidden layer) can classify XOR, but a single perceptron cannot. Why?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">XOR is not linearly separable — no single straight line separates the classes. The hidden layer learns intermediate non-linear features that make the output separable.</div><div class="why">A perceptron draws one line; XOR needs two lines (or a curve). The hidden layer with a non-linear activation transforms the space — the §6 demo trains exactly this and the loss collapses to ~0.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 14 REFERENCE ===================== -->
+  <section class="panel" id="reference">
+    <header class="panel-head">
+      <h2>14 · Reference — Models, Metrics, Tools &amp; Concepts<sup>(~95)</sup></h2>
+      <p class="sub">Filterable reference. Cells on the graph are clickable and jump to their row.</p>
+    </header>
+    <div class="block">
+      <div class="graph-box" id="apiGraph"></div>
+      <div class="legend" id="graphLegend"></div>
+
+      <h3 style="margin-top:22px">Reference entries</h3>
+      <div class="ref-tools">
+        <input type="search" id="apiFilter" placeholder="Filter… e.g. regression, loss, bert, rag, docker, precision" aria-label="Filter reference entries">
+        <span class="count" id="apiCount"></span>
+      </div>
+      <div id="apiGroups"></div>
+
+      <hr class="sep">
+      <h3>Metric cheat sheet</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Task</th><th>Metric</th><th>When it shines</th></tr></thead>
+          <tbody>
+            <tr><td>Classification</td><td><code>Accuracy</code></td><td>Balanced classes only</td></tr>
+            <tr><td>Classification</td><td><code>Precision</code></td><td>Minimize false alarms (spam filtering)</td></tr>
+            <tr><td>Classification</td><td><code>Recall</code></td><td>Minimize misses (fraud, disease)</td></tr>
+            <tr><td>Classification</td><td><code>F1</code></td><td>Balanced precision/recall, imbalanced data</td></tr>
+            <tr><td>Ranking</td><td><code>AUC-ROC</code></td><td>Threshold-free model ranking</td></tr>
+            <tr><td>Regression</td><td><code>MAE / RMSE</code></td><td>Error in target units (RMSE penalizes big errors)</td></tr>
+            <tr><td>Regression</td><td><code>R²</code></td><td>Variance explained (1 = perfect)</td></tr>
+            <tr><td>Clustering</td><td><code>Silhouette</code></td><td>Choosing k; cluster quality</td></tr>
+            <tr><td>Retrieval (RAG)</td><td><code>Recall@k / MRR</code></td><td>Did the right document get retrieved</td></tr>
+            <tr><td>Generation</td><td><code>ROUGE / BLEU</code></td><td>Summarization / translation overlap</td></tr>
+            <tr><td>LLM outputs</td><td><code>LLM-as-judge</code></td><td>Groundedness, relevance, faithfulness</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="sep">
+      <h3>Learning-rate intuition</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Learning rate</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td><code>too small (0.01)</code></td><td>Converges but painfully slow — many epochs</td></tr>
+            <tr><td><code>good (0.1)</code></td><td>Steady descent to the optimum (verified)</td></tr>
+            <tr><td><code>critical (0.5)</code></td><td>Edge of stability for this parabola — exact optimum per step</td></tr>
+            <tr><td><code>too big (1.2)</code></td><td>Overshoots, oscillates, diverges to ±inf</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="sitefoot">
+  <p>Complete AI/ML industry mastery roadmap and notes — foundations, math, data analysis, classical ML, deep learning, vision, NLP, LLMs &amp; RAG, MLOps, data engineering and career, with visualizers verified against numpy &amp; scikit-learn.</p>
+  <p>UI theme inspired by <a class="link" href="https://txt4nm4y.vercel.app/" target="_blank" rel="noopener noreferrer">txt4nm4y.vercel.app</a> · fonts: Geist &amp; Geist Mono · no frameworks, no tracking.</p>
+  <p>Built with HTML5 · CSS3 · Vanilla JS — © <span id="year">2026</span> · <a class="link" href="#top">back to top ↑</a></p>
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   AI/ML // notes — theme, progress, scrollspy, demos,
+   quiz, filterable reference
+   ============================================================ */
+
+/* ---------- theme ---------- */
+(function theme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('aiml-theme');
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  root.dataset.theme = stored || (mq.matches ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('aiml-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+  });
+})();
+
+/* ---------- scroll progress ---------- */
+(function progress() {
+  const bar = document.getElementById('progressBar');
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  update();
+})();
+
+/* ---------- scrollspy ---------- */
+(function scrollspy() {
+  const links = document.querySelectorAll('#navLinks a');
+  const panels = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  const set = (id) => links.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) set(en.target.id); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    panels.forEach(p => io.observe(p));
+  } else {
+    const onScroll = () => {
+      let current = panels[0] && panels[0].id;
+      for (const p of panels) if (p.getBoundingClientRect().top <= 90) current = p.id;
+      set(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+
+/* ---------- python highlight ---------- */
+(function highlight() {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const KEYWORDS = /\b(?:def|class|if|elif|else|for|while|return|import|from|as|try|except|finally|raise|with|lambda|not|and|or|in|is|None|True|False|pass|break|continue|yield|global|nonlocal|del|assert|async|await)\b/;
+  const BUILTINS = /\b(?:print|len|range|sum|min|max|abs|round|int|float|str|bool|list|tuple|dict|set|sorted|enumerate|zip|any|all|type|isinstance|open|input|float|object)\b/;
+  const re = /("""[\s\S]*?"""|'''[\s\S]*?'''|#[^\n]*|(?:[rbfu]*)?"(?:[^"\\\n]|\\.)*"|(?:[rbfu]*)?'(?:[^'\\\n]|\\.)*')|(\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?:j)?\b)/gm;
+  function hl(code) {
+    return esc(code)
+      .replace(re, (m, str, num) => {
+        if (str !== undefined) return '<span class="cb-str">' + str + '</span>';
+        if (num !== undefined) return '<span class="cb-str">' + num + '</span>';
+        return m;
+      })
+      .replace(KEYWORDS, '<span class="cb-tag">$&</span>')
+      .replace(BUILTINS, '<span class="cb-attr">$&</span>')
+      .replace(/([a-zA-Z_][\w$]*)(?=\s*\()/g, '<span class="cb-fn">$1</span>')
+      .replace(/(@[\w.]+)/g, '<span class="cb-tag">$1</span>');
+  }
+  document.querySelectorAll('code.lang-python').forEach(el => { el.innerHTML = hl(el.textContent); });
+})();
+
+/* ============================================================
+   AI/ML ENGINES (verified against numpy & sklearn)
+   ============================================================ */
+'use strict';
+/* ============================================================
+   AI/ML engines (verified against numpy & sklearn)
+   Gradient descent, polynomial fitting, MLP backprop (XOR),
+   K-means, token/cost estimation.
+   ============================================================ */
+
+/* seeded PRNG (mulberry32) so demos are reproducible */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);            // (a ^ a>>15) * (a|1) mod 2^32
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) >>> 0;   // (t + (t^t>>7)*(t|61)) mod 2^32
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------------- gradient descent on f(x) = (x-a)^2 + c ---------------- */
+function gdQuadratic(learningRate, steps, a = 3, c = 5) {
+  // f(x) = (x-a)^2 + c ; f'(x) = 2(x-a) ; optimum x = a
+  const x0 = 0;
+  const out = [];
+  let x = x0;
+  for (let i = 0; i <= steps; i++) {
+    out.push({ i, x, y: (x - a) * (x - a) + c });
+    x = x - learningRate * 2 * (x - a);
+  }
+  const finalX = x;
+  const converged = Math.abs(finalX - a) < 1e-3;
+  const diverged = Math.abs(finalX) > 100;
+  return { out, converged, diverged, optimum: a };
+}
+
+/* ---------------- polynomial fit (normal equations) ---------------- */
+function polyFit(xs, ys, degree) {
+  // scale x to [-1,1] for numerical stability, fit, return coeffs in scaled space
+  const n = xs.length;
+  const mean = xs.reduce((s, v) => s + v, 0) / n;
+  const rng = Math.max(...xs) - Math.min(...xs) || 1;
+  const sc = xs.map(x => ((x - mean) / rng) * 2);
+  const d = degree;
+  // build Vandermonde X (n x d+1)
+  const X = [];
+  for (let i = 0; i < n; i++) {
+    const row = [];
+    let p = 1;
+    for (let j = 0; j <= d; j++) { row.push(p); p *= sc[i]; }
+    X.push(row);
+  }
+  // least squares via QR (modified Gram-Schmidt) — stable at high degrees
+  const w = qrSolve(X, ys);
+  return { coeffs: w, mean, rng, sc };
+}
+
+function qrSolve(X, y) {
+  const n = X.length, m = X[0].length;
+  const Q = X.map(r => r.slice());
+  const R = Array.from({ length: m }, () => new Array(m).fill(0));
+  for (let j = 0; j < m; j++) {
+    R[j][j] = Math.hypot(...Q.map(r => r[j]));
+    if (R[j][j] > 1e-14) for (let i = 0; i < n; i++) Q[i][j] /= R[j][j];
+    for (let k = j + 1; k < m; k++) {
+      let s = 0;
+      for (let i = 0; i < n; i++) s += Q[i][j] * Q[i][k];
+      R[j][k] = s;
+      for (let i = 0; i < n; i++) Q[i][k] -= s * Q[i][j];
+    }
+  }
+  const qt = new Array(m).fill(0);
+  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) qt[j] += Q[i][j] * y[i];
+  const w = new Array(m).fill(0);
+  for (let i = m - 1; i >= 0; i--) {
+    let s = qt[i];
+    for (let j = i + 1; j < m; j++) s -= R[i][j] * w[j];
+    w[i] = Math.abs(R[i][i]) < 1e-14 ? 0 : s / R[i][i];
+  }
+  return w;
+}
+
+function polyEval(fit, x) {
+  // x in original space -> scaled -> horner
+  const t = ((x - fit.mean) / fit.rng) * 2;
+  let v = 0;
+  for (let i = fit.coeffs.length - 1; i >= 0; i--) v = v * t + fit.coeffs[i];
+  return v;
+}
+
+function mse(a, b) {
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += (a[i] - b[i]) * (a[i] - b[i]);
+  return s / a.length;
+}
+
+/* bias-variance dataset: y = sin(x) + noise, deterministic */
+function makeBVDataset(seed = 42, n = 42) {
+  const rnd = mulberry32(seed);
+  const xs = [];
+  const ys = [];
+  for (let i = 0; i < n; i++) {
+    const x = -3 + 6 * rnd();
+    const y = Math.sin(x) + (rnd() - 0.5) * 1.4;
+    xs.push(x); ys.push(y);
+  }
+  return { xs, ys };
+}
+function splitData(xs, ys, frac = 0.7) {
+  const idx = xs.map((_, i) => i);
+  // deterministic shuffle
+  const rnd = mulberry32(7);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  const cut = Math.floor(idx.length * frac);
+  return {
+    trX: idx.slice(0, cut).map(i => xs[i]), trY: idx.slice(0, cut).map(i => ys[i]),
+    vaX: idx.slice(cut).map(i => xs[i]), vaY: idx.slice(cut).map(i => ys[i]),
+  };
+}
+function biasVarianceSweep(maxDegree = 12, seed = 42) {
+  const { xs, ys } = makeBVDataset(seed);
+  const { trX, trY, vaX, vaY } = splitData(xs, ys);
+  const rows = [];
+  for (let d = 1; d <= maxDegree; d++) {
+    const fit = polyFit(trX, trY, d);
+    const trE = mse(trX.map(x => polyEval(fit, x)), trY);
+    const vaE = mse(vaX.map(x => polyEval(fit, x)), vaY);
+    rows.push({ degree: d, train: trE, val: vaE });
+  }
+  return { rows, trX, trY, vaX, vaY };
+}
+
+/* ---------------- tiny MLP with backprop (XOR) ---------------- */
+function trainXor(seed = 1, epochs = 4000, lr = 0.5, hidden = 4) {
+  const rnd = mulberry32(seed);
+  const X = [[0, 0], [0, 1], [1, 0], [1, 1]];
+  const Y = [0, 1, 1, 0];
+  const randn = () => (rnd() - 0.5) * 2;
+  // weights: W1[hidden][2], b1[hidden]; W2[hidden], b2
+  let W1 = Array.from({ length: hidden }, () => [randn(), randn()]);
+  let b1 = Array.from({ length: hidden }, () => randn());
+  let W2 = Array.from({ length: hidden }, () => randn());
+  let b2 = randn();
+  const lossHist = [];
+  const act = (z) => Math.tanh(z);
+  const dact = (a) => 1 - a * a;
+
+  for (let e = 0; e < epochs; e++) {
+    let loss = 0;
+    // batch gradient descent over 4 examples
+    const gW1 = W1.map(r => r.map(() => 0));
+    const gb1 = b1.map(() => 0);
+    const gW2 = W2.map(() => 0);
+    let gb2 = 0;
+    for (let k = 0; k < 4; k++) {
+      const x = X[k];
+      // forward
+      const z1 = W1.map((row, h) => row[0] * x[0] + row[1] * x[1] + b1[h]);
+      const a1 = z1.map(act);
+      const z2 = a1.reduce((s, a, h) => s + W2[h] * a, 0) + b2;
+      const out = act(z2);
+      const err = out - Y[k];
+      loss += err * err;
+      // backward
+      const dz2 = 2 * err * dact(out);
+      gb2 += dz2;
+      for (let h = 0; h < hidden; h++) {
+        gW2[h] += dz2 * a1[h];
+        const dz1 = dz2 * W2[h] * dact(a1[h]);
+        gb1[h] += dz1;
+        gW1[h][0] += dz1 * x[0];
+        gW1[h][1] += dz1 * x[1];
+      }
+    }
+    // update
+    for (let h = 0; h < hidden; h++) {
+      W2[h] -= (lr / 4) * gW2[h];
+      b1[h] -= (lr / 4) * gb1[h];
+      W1[h][0] -= (lr / 4) * gW1[h][0];
+      W1[h][1] -= (lr / 4) * gW1[h][1];
+    }
+    b2 -= (lr / 4) * gb2;
+    if (e % 10 === 0) lossHist.push({ e, loss: loss / 4 });
+  }
+  // final predictions
+  const preds = X.map(x => {
+    const a1 = W1.map((row, h) => act(row[0] * x[0] + row[1] * x[1] + b1[h]));
+    return act(a1.reduce((s, a, h) => s + W2[h] * a, 0) + b2);
+  });
+  const correct = preds.every((p, k) => Math.abs(p - Y[k]) < 0.3);
+  return { lossHist, preds, correct, finalLoss: lossHist.length ? lossHist[lossHist.length - 1].loss : 1 };
+}
+
+/* ---------------- K-means ---------------- */
+function makeBlobs(seed = 11, per = 24, centers = [[-2, -2], [2, -2], [0, 2]]) {
+  const rnd = mulberry32(seed);
+  const pts = [];
+  const labels = [];
+  centers.forEach(([cx, cy], ci) => {
+    for (let i = 0; i < per; i++) {
+      pts.push([cx + (rnd() - 0.5) * 2.2, cy + (rnd() - 0.5) * 2.2]);
+      labels.push(ci);
+    }
+  });
+  return { pts, labels, centers: centers.length };
+}
+function kmeans(pts, k, maxIter = 30) {
+  const rnd = mulberry32(1234);
+  const n = pts.length;
+  let centroids = Array.from({ length: k }, () => [
+    -2.5 + rnd() * 5, -2.5 + rnd() * 5,
+  ]);
+  const hist = [];
+  let assign = new Array(n).fill(0);
+  for (let it = 0; it < maxIter; it++) {
+    // assign
+    for (let i = 0; i < n; i++) {
+      let best = 0, bd = Infinity;
+      for (let c = 0; c < k; c++) {
+        const dx = pts[i][0] - centroids[c][0], dy = pts[i][1] - centroids[c][1];
+        const d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = c; }
+      }
+      assign[i] = best;
+    }
+    // update centroids
+    const sums = Array.from({ length: k }, () => [0, 0]);
+    const cnt = new Array(k).fill(0);
+    for (let i = 0; i < n; i++) {
+      sums[assign[i]][0] += pts[i][0]; sums[assign[i]][1] += pts[i][1];
+      cnt[assign[i]]++;
+    }
+    let moved = 0;
+    for (let c = 0; c < k; c++) {
+      if (cnt[c] === 0) continue;
+      const nx = sums[c][0] / cnt[c], ny = sums[c][1] / cnt[c];
+      moved += Math.abs(nx - centroids[c][0]) + Math.abs(ny - centroids[c][1]);
+      centroids[c] = [nx, ny];
+    }
+    hist.push({ iter: it, assign: assign.slice(), centroids: centroids.map(c => c.slice()) });
+    if (moved < 1e-6) break;
+  }
+  return { hist, final: assign, centroids };
+}
+function clusterPurity(assign, labels, k) {
+  const n = assign.length;
+  let correct = 0;
+  for (let c = 0; c < k; c++) {
+    const counts = {};
+    for (let i = 0; i < n; i++) if (assign[i] === c) counts[labels[i]] = (counts[labels[i]] || 0) + 1;
+    let best = 0;
+    for (const v of Object.values(counts)) best = Math.max(best, v);
+    correct += best;
+  }
+  return correct / n;
+}
+
+/* ---------------- token & cost estimation ---------------- */
+function estimateTokens(text) {
+  const s = String(text);
+  return Math.max(1, Math.ceil(s.length / 4)); // ~4 chars/token heuristic
+}
+function costCalc(inputChars, outputChars, model) {
+  const MODELS = {
+    'gpt-4o': { in: 2.50, out: 10.00, label: 'GPT-4o' },
+    'claude-sonnet': { in: 3.00, out: 15.00, label: 'Claude Sonnet 4' },
+    'llama-70b': { in: 0.59, out: 0.79, label: 'Llama 3.1 70B (Groq)' },
+    'deepseek': { in: 0.27, out: 1.10, label: 'DeepSeek V3' },
+  };
+  const m = MODELS[model] || MODELS['gpt-4o'];
+  const inTok = estimateTokens(inputChars);
+  const outTok = estimateTokens(outputChars);
+  const costUsd = (inTok / 1e6) * m.in + (outTok / 1e6) * m.out;
+  return { inTok, outTok, costUsd, label: m.label, inPerM: m.in, outPerM: m.out };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    mulberry32, gdQuadratic, polyFit, polyEval, mse, makeBVDataset, splitData,
+    biasVarianceSweep, trainXor, makeBlobs, kmeans, clusterPurity, estimateTokens, costCalc,
+  };
+}
+
+
+/* ============================================================
+   DEMO: gradient descent visualizer
+   ============================================================ */
+(function gdDemo() {
+  const svg = document.getElementById('gdChart');
+  const log = document.getElementById('gdLog');
+  const lrSel = document.getElementById('gdLr');
+  const runBtn = document.getElementById('gdRun');
+  const resetBtn = document.getElementById('gdReset');
+  const NS = 'http://www.w3.org/2000/svg';
+  const W = 640, H = 300;
+  const padL = 40, padR = 12, padT = 12, padB = 26;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const xMin = -2, xMax = 8, yMin = -2, yMax = 32;
+  const X = x => padL + ((x - xMin) / (xMax - xMin)) * pw;
+  const Y = y => padT + ph - ((y - yMin) / (yMax - yMin)) * ph;
+  const fx = x => (x - 3) * (x - 3) + 5;
+  let timer = null;
+  let dot = null;
+
+  function drawBase() {
+    svg.innerHTML = '';
+    // parabola
+    let d = '';
+    for (let x = xMin; x <= xMax; x += 0.1) d += (x === xMin ? 'M' : 'L') + X(x).toFixed(1) + ' ' + Y(fx(x)).toFixed(1) + ' ';
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', 'var(--g-math)'); p.setAttribute('stroke-width', '2.5');
+    svg.appendChild(p);
+    // optimum marker
+    const om = document.createElementNS(NS, 'circle');
+    om.setAttribute('cx', X(3)); om.setAttribute('cy', Y(5));
+    om.setAttribute('r', 5); om.setAttribute('fill', 'var(--g-mlops)');
+    svg.appendChild(om);
+    const ol = document.createElementNS(NS, 'text');
+    ol.setAttribute('x', X(3) + 10); ol.setAttribute('y', Y(5) - 8);
+    ol.setAttribute('fill', 'var(--g-mlops)'); ol.setAttribute('font-size', '11');
+    ol.setAttribute('font-family', 'Geist Mono, monospace');
+    ol.textContent = 'optimum (3, 5)';
+    svg.appendChild(ol);
+    // start marker
+    const sm = document.createElementNS(NS, 'circle');
+    sm.setAttribute('cx', X(0)); sm.setAttribute('cy', Y(fx(0)));
+    sm.setAttribute('r', 4); sm.setAttribute('fill', 'var(--g-dl)');
+    svg.appendChild(sm);
+    // axis labels
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', padL); t.setAttribute('y', H - 8);
+    t.setAttribute('fill', '#71717b'); t.setAttribute('font-size', '10');
+    t.setAttribute('font-family', 'Geist Mono, monospace');
+    t.textContent = 'x (start: 0)';
+    svg.appendChild(t);
+    // trail polyline
+    dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('r', 6); dot.setAttribute('fill', 'var(--g-llm)');
+    dot.setAttribute('stroke', '#09090b'); dot.setAttribute('stroke-width', '1.5');
+    svg.appendChild(dot);
+  }
+
+  function run() {
+    clearInterval(timer);
+    const lr = parseFloat(lrSel.value);
+    const { out, converged, diverged } = gdQuadratic(lr, 80);
+    const trail = document.createElementNS(NS, 'polyline');
+    trail.setAttribute('fill', 'none'); trail.setAttribute('stroke', 'var(--g-llm)');
+    trail.setAttribute('stroke-width', '2'); trail.setAttribute('opacity', '0.85');
+    trail.setAttribute('points', out.map(s => X(s.x).toFixed(1) + ',' + Y(s.y).toFixed(1)).join(' '));
+    svg.appendChild(trail);
+    let i = 0;
+    log.innerHTML = '<span class="dim">η = ' + lr + ' · animating…</span>';
+    timer = setInterval(() => {
+      if (i >= out.length) {
+        clearInterval(timer);
+        const last = out[out.length - 1];
+        log.innerHTML =
+          (converged
+            ? '<span class="ok">converged ✓ x → ' + last.x.toFixed(3) + ' (optimum 3)</span>'
+            : diverged
+              ? '<span class="err">diverged ✗ x = ' + last.x.toFixed(1) + ' — learning rate too large</span>'
+              : '<span class="warn">still far from optimum after 80 steps — learning rate too small</span>') +
+          '<br><span class="dim">final x = ' + last.x.toFixed(3) + ', f(x) = ' + last.y.toFixed(3) + '</span>';
+        return;
+      }
+      const s = out[i];
+      dot.setAttribute('cx', X(s.x)); dot.setAttribute('cy', Y(s.y));
+      i++;
+    }, 40);
+  }
+  runBtn.addEventListener('click', run);
+  resetBtn.addEventListener('click', () => { clearInterval(timer); drawBase(); log.innerHTML = '<span class="dim">press ANIMATE — watch the step size change with the learning rate</span>'; });
+  drawBase();
+  log.innerHTML = '<span class="dim">press ANIMATE — watch the step size change with the learning rate</span>';
+})();
+
+/* ============================================================
+   DEMO: bias-variance polynomial fits
+   ============================================================ */
+(function bvDemo() {
+  const degInp = document.getElementById('bvDegree');
+  const degOut = document.getElementById('bvDegreeOut');
+  const chart = document.getElementById('bvChart');
+  const errChart = document.getElementById('bvErrChart');
+  const stats = document.getElementById('bvStats');
+  const log = document.getElementById('bvLog');
+  const allBtn = document.getElementById('bvAll');
+  const NS = 'http://www.w3.org/2000/svg';
+  const { xs, ys } = makeBVDataset();
+  const sweep = biasVarianceSweep(12);
+  const trX = sweep.trX, trY = sweep.trY, vaX = sweep.vaX, vaY = sweep.vaY;
+
+  const CW = 640, CH = 340;
+  const xMin = -3.2, xMax = 3.2, yMin = -2.4, yMax = 2.4;
+  const X = x => 44 + ((x - xMin) / (xMax - xMin)) * (CW - 56);
+  const Y = y => 16 + (1 - (y - yMin) / (yMax - yMin)) * (CH - 40);
+
+  function drawFit(degree) {
+    chart.innerHTML = '';
+    const fit = polyFit(trX, trY, degree);
+    // data points
+    trX.forEach((x, i) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', X(x)); c.setAttribute('cy', Y(trY[i]));
+      c.setAttribute('r', 3); c.setAttribute('fill', 'var(--g-ml)');
+      chart.appendChild(c);
+    });
+    vaX.forEach((x, i) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', X(x)); c.setAttribute('cy', Y(vaY[i]));
+      c.setAttribute('r', 3); c.setAttribute('fill', 'var(--g-data)');
+      c.setAttribute('opacity', '0.7');
+      chart.appendChild(c);
+    });
+    // true curve (dashed)
+    let td = '';
+    for (let x = xMin; x <= xMax; x += 0.05) td += (x === xMin ? 'M' : 'L') + X(x).toFixed(1) + ' ' + Y(Math.sin(x)).toFixed(1) + ' ';
+    const tp = document.createElementNS(NS, 'path');
+    tp.setAttribute('d', td); tp.setAttribute('fill', 'none');
+    tp.setAttribute('stroke', 'var(--g-mlops)'); tp.setAttribute('stroke-width', '1.6');
+    tp.setAttribute('stroke-dasharray', '5 4'); tp.setAttribute('opacity', '0.9');
+    chart.appendChild(tp);
+    // fit curve
+    let fd = '';
+    for (let x = xMin; x <= xMax; x += 0.05) fd += (x === xMin ? 'M' : 'L') + X(x).toFixed(1) + ' ' + Y(polyEval(fit, x)).toFixed(1) + ' ';
+    const fp = document.createElementNS(NS, 'path');
+    fp.setAttribute('d', fd); fp.setAttribute('fill', 'none');
+    fp.setAttribute('stroke', 'var(--g-llm)'); fp.setAttribute('stroke-width', '2.5');
+    chart.appendChild(fp);
+    const legend = '<div class="legend-row"><span><i style="background:var(--g-mlops)" class="dot"></i>true sin(x)</span><span><i style="background:var(--g-llm)"></i>fit (degree ' + degree + ')</span><span><i style="background:var(--g-ml)" class="dot"></i>train</span><span><i style="background:var(--g-data)" class="dot"></i>validation</span></div>';
+    chart.insertAdjacentHTML('afterend', legend);
+  }
+
+  function drawErr() {
+    errChart.innerHTML = '';
+    const EW = 640, EH = 260;
+    const maxE = Math.max(...sweep.rows.map(r => Math.max(r.train, r.val))) * 1.1;
+    const Xd = d => 40 + ((d - 1) / 11) * (EW - 56);
+    const Ye = e => 14 + (1 - e / maxE) * (EH - 36);
+    // gridlines
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+      const y = Ye(f * maxE);
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', 40); l.setAttribute('y1', y); l.setAttribute('x2', EW - 16); l.setAttribute('y2', y);
+      l.setAttribute('stroke', 'var(--edge)'); l.setAttribute('stroke-width', '1'); l.setAttribute('stroke-dasharray', '3 4');
+      errChart.appendChild(l);
+    });
+    // train line
+    const pathFor = (key, color) => {
+      let d = '';
+      sweep.rows.forEach((r, i) => d += (i === 0 ? 'M' : 'L') + Xd(r.degree).toFixed(1) + ' ' + Ye(r[key]).toFixed(1) + ' ');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d); p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', color); p.setAttribute('stroke-width', '2.5');
+      errChart.appendChild(p);
+    };
+    pathFor('train', 'var(--g-ml)');
+    pathFor('val', 'var(--g-llm)');
+    // current degree marker
+    const deg = parseInt(degInp.value, 10);
+    const row = sweep.rows[deg - 1];
+    const m1 = document.createElementNS(NS, 'circle');
+    m1.setAttribute('cx', Xd(deg)); m1.setAttribute('cy', Ye(row.train));
+    m1.setAttribute('r', 4.5); m1.setAttribute('fill', 'var(--g-ml)');
+    errChart.appendChild(m1);
+    const m2 = document.createElementNS(NS, 'circle');
+    m2.setAttribute('cx', Xd(deg)); m2.setAttribute('cy', Ye(row.val));
+    m2.setAttribute('r', 4.5); m2.setAttribute('fill', 'var(--g-llm)');
+    errChart.appendChild(m2);
+    // labels
+    const t1 = document.createElementNS(NS, 'text');
+    t1.setAttribute('x', EW - 16); t1.setAttribute('y', Ye(sweep.rows[11].train) + 3);
+    t1.setAttribute('text-anchor', 'end'); t1.setAttribute('fill', 'var(--g-ml)'); t1.setAttribute('font-size', '10');
+    t1.setAttribute('font-family', 'Geist Mono, monospace');
+    t1.textContent = 'train';
+    errChart.appendChild(t1);
+    const t2 = document.createElementNS(NS, 'text');
+    t2.setAttribute('x', EW - 16); t2.setAttribute('y', Ye(sweep.rows[11].val) + 3);
+    t2.setAttribute('text-anchor', 'end'); t2.setAttribute('fill', 'var(--g-llm)'); t2.setAttribute('font-size', '10');
+    t2.setAttribute('font-family', 'Geist Mono, monospace');
+    t2.textContent = 'validation';
+    errChart.appendChild(t2);
+    const xl = document.createElementNS(NS, 'text');
+    xl.setAttribute('x', EW / 2); xl.setAttribute('y', EH - 6);
+    xl.setAttribute('text-anchor', 'middle'); xl.setAttribute('fill', '#71717b'); xl.setAttribute('font-size', '10');
+    xl.setAttribute('font-family', 'Geist Mono, monospace');
+    xl.textContent = 'polynomial degree →';
+    errChart.appendChild(xl);
+  }
+
+  function update() {
+    const deg = parseInt(degInp.value, 10);
+    degOut.textContent = deg;
+    chart.innerHTML = '';
+    const legend = chart.parentElement.querySelector('.legend-row');
+    if (legend) legend.remove();
+    drawFit(deg);
+    drawErr();
+    const row = sweep.rows[deg - 1];
+    const minRow = sweep.rows.reduce((a, b) => a.val < b.val ? a : b);
+    stats.innerHTML =
+      '<span class="stat-chip">train MSE <b>' + row.train.toFixed(3) + '</b></span>' +
+      '<span class="stat-chip">validation MSE <b>' + row.val.toFixed(3) + '</b></span>' +
+      '<span class="stat-chip">val min at degree <b>' + minRow.degree + '</b></span>';
+    log.innerHTML = deg <= 3
+      ? '<span class="warn">underfitting — high bias: the curve is too simple to capture sin(x). Both errors are high.</span>'
+      : deg >= 9
+        ? '<span class="err">overfitting — high variance: the curve chases noise. Train error is tiny, validation error explodes.</span>'
+        : '<span class="ok">good zone — the fit tracks the true curve and generalizes. Validation error is near its minimum.</span>';
+  }
+
+  degInp.addEventListener('input', update);
+  allBtn.addEventListener('click', () => {
+    let d = 1;
+    clearInterval(window.__bvTimer);
+    window.__bvTimer = setInterval(() => {
+      degInp.value = d;
+      update();
+      d++;
+      if (d > 12) { clearInterval(window.__bvTimer); log.innerHTML += '<br><span class="dim">sweep complete — watch the validation curve bottom out around degree 5–7, then climb.</span>'; }
+    }, 450);
+  });
+  update();
+})();
+
+/* ============================================================
+   DEMO: XOR neural net (backprop from scratch)
+   ============================================================ */
+(function xorDemo() {
+  const hInp = document.getElementById('xorHidden');
+  const eInp = document.getElementById('xorEpochs');
+  const runBtn = document.getElementById('xorRun');
+  const chart = document.getElementById('xorChart');
+  const stats = document.getElementById('xorStats');
+  const log = document.getElementById('xorLog');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function drawLoss(hist) {
+    chart.innerHTML = '';
+    const W = 640, H = 260;
+    const maxL = Math.max(...hist.map(h => h.loss)) * 1.05;
+    const Xd = e => 46 + (e / hist[hist.length - 1].e) * (W - 62);
+    const Ye = l => 14 + (1 - l / maxL) * (H - 38);
+    let d = '';
+    hist.forEach((h, i) => d += (i === 0 ? 'M' : 'L') + Xd(h.e).toFixed(1) + ' ' + Ye(h.loss).toFixed(1) + ' ');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d); p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', 'var(--g-dl)'); p.setAttribute('stroke-width', '2.5');
+    chart.appendChild(p);
+    // final point
+    const last = hist[hist.length - 1];
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', Xd(last.e)); c.setAttribute('cy', Ye(last.loss));
+    c.setAttribute('r', 5); c.setAttribute('fill', 'var(--g-mlops)');
+    chart.appendChild(c);
+    const xl = document.createElementNS(NS, 'text');
+    xl.setAttribute('x', W / 2); xl.setAttribute('y', H - 6);
+    xl.setAttribute('text-anchor', 'middle'); xl.setAttribute('fill', '#71717b'); xl.setAttribute('font-size', '10');
+    xl.setAttribute('font-family', 'Geist Mono, monospace');
+    xl.textContent = 'epoch →';
+    chart.appendChild(xl);
+    const yl = document.createElementNS(NS, 'text');
+    yl.setAttribute('x', 12); yl.setAttribute('y', 18);
+    yl.setAttribute('fill', '#71717b'); yl.setAttribute('font-size', '10');
+    yl.setAttribute('font-family', 'Geist Mono, monospace');
+    yl.textContent = 'loss';
+    chart.appendChild(yl);
+  }
+
+  runBtn.addEventListener('click', () => {
+    const hidden = parseInt(hInp.value, 10) || 4;
+    const epochs = parseInt(eInp.value, 10) || 4000;
+    const r = trainXor(1, epochs, 0.5, hidden);
+    drawLoss(r.lossHist);
+    const outs = r.preds.map(p => (p > 0.5 ? '1' : '0'));
+    stats.innerHTML =
+      '<span class="stat-chip">final loss <b>' + r.finalLoss.toFixed(4) + '</b></span>' +
+      '<span class="stat-chip">XOR(0,0) → <b>' + outs[0] + '</b></span>' +
+      '<span class="stat-chip">XOR(0,1) → <b>' + outs[1] + '</b></span>' +
+      '<span class="stat-chip">XOR(1,0) → <b>' + outs[2] + '</b></span>' +
+      '<span class="stat-chip">XOR(1,1) → <b>' + outs[3] + '</b></span>';
+    log.innerHTML = r.correct
+      ? '<span class="ok">learned XOR ✓ — loss ' + r.lossHist[0].loss.toFixed(3) + ' → ' + r.finalLoss.toFixed(4) + ' · predictions: ' + r.preds.map(p => p.toFixed(2)).join(', ') + '</span>'
+      : '<span class="warn">still learning — try more epochs or more hidden neurons</span>';
+  });
+  log.innerHTML = '<span class="dim">press TRAIN — a 2-hidden-4-1 tanh network learns XOR via backprop + gradient descent</span>';
+})();
+
+/* ============================================================
+   DEMO: RAG pipeline stepper
+   ============================================================ */
+(function ragDemo() {
+  const log = document.getElementById('ragLog');
+  const chips = document.getElementById('ragChips');
+  const runBtn = document.getElementById('ragRun');
+  const resetBtn = document.getElementById('ragReset');
+  const STEPS = [
+    { t: '1 · INGEST', d: 'Your PDFs/docs are loaded, cleaned, and split into chunks (~500 tokens with overlap).' },
+    { t: '2 · EMBED', d: 'Each chunk passes through an embedding model → a vector (e.g. 768–3072 dims) capturing meaning.' },
+    { t: '3 · INDEX', d: 'Vectors are stored in a vector DB (Chroma, FAISS, Pinecone, Weaviate) with metadata.' },
+    { t: '4 · QUERY', d: 'User asks a question → the same embedding model embeds the question.' },
+    { t: '5 · RETRIEVE', d: 'Vector search finds the top-k most similar chunks (cosine similarity) → e.g. top 4.' },
+    { t: '6 · CONTEXT', d: 'Retrieved chunks are assembled into the prompt with the question (with citations).' },
+    { t: '7 · GENERATE', d: 'The LLM answers grounded in the retrieved context — fewer hallucinations, citable facts.' },
+    { t: '8 · EVALUATE', d: 'Check groundedness/relevance (LLM-as-judge), log the run, monitor retrieval quality.' },
+  ];
+  let i = 0;
+  function render() {
+    chips.innerHTML = STEPS.map((s, idx) =>
+      '<span class="stat-chip" style="' + (idx < i ? 'border-color:var(--g-llm);color:var(--g-llm);' : '') + '">' + s.t + '</span>'
+    ).join('');
+    log.innerHTML = i === 0
+      ? '<span class="dim">click STEP THROUGH — the default architecture for LLM apps on your own data</span>'
+      : '<span class="ok">' + STEPS[i - 1].t + '</span> — ' + STEPS[i - 1].d;
+  }
+  runBtn.addEventListener('click', () => {
+    if (i >= STEPS.length) i = 0;
+    i++;
+    render();
+    if (i >= STEPS.length) log.innerHTML += '<br><span class="dim">loop complete — this is the full RAG cycle.</span>';
+  });
+  resetBtn.addEventListener('click', () => { i = 0; render(); });
+  render();
+})();
+
+/* ============================================================
+   DEMO: token & cost calculator
+   ============================================================ */
+(function tokDemo() {
+  const inInp = document.getElementById('tokIn');
+  const outInp = document.getElementById('tokOut');
+  const modelSel = document.getElementById('tokModel');
+  const log = document.getElementById('tokLog');
+  function render() {
+    const c = costCalc(parseInt(inInp.value, 10) || 0, parseInt(outInp.value, 10) || 0, modelSel.value);
+    log.innerHTML =
+      '<span class="prompt">' + c.label + '</span><br>' +
+      'input: <b>' + c.inTok.toLocaleString() + '</b> tokens (' + (c.inPerM / 1e6 * 1000).toFixed(2) + '¢/1k) · output: <b>' + c.outTok.toLocaleString() + '</b> tokens (' + (c.outPerM / 1e6 * 1000).toFixed(2) + '¢/1k)<br>' +
+      '<span class="ok">estimated cost: $' + c.costUsd.toFixed(4) + '</span> per call' +
+      '<br><span class="dim">100k calls ≈ $' + (c.costUsd * 100000).toFixed(0) + ' · 1M calls ≈ $' + (c.costUsd * 1e6).toFixed(0) + '</span>';
+  }
+  [inInp, outInp].forEach(el => el.addEventListener('input', render));
+  modelSel.addEventListener('input', render);
+  modelSel.addEventListener('change', render);
+  render();
+})();
+
+/* ---------- quiz ---------- */
+(function quiz() {
+  document.getElementById('quizWrap').addEventListener('click', (e) => {
+    const btn = e.target.closest('.quiz-reveal');
+    if (!btn) return;
+    const q = btn.closest('.quiz-q');
+    const ans = q.querySelector('.quiz-answer');
+    const open = ans.classList.toggle('open');
+    btn.textContent = open ? 'HIDE' : 'REVEAL';
+  });
+})();
+
+/* ---------- reference data ---------- */
+const CATS = {
+  python: 'Python & tools', math: 'Math for ML', data: 'Data analysis',
+  ml: 'Classical ML', dl: 'Deep learning', cv: 'Computer vision',
+  nlp: 'NLP', llm: 'LLMs & GenAI', mlops: 'MLOps & deployment',
+  dataeng: 'Data engineering', career: 'Career & concepts', misc: 'Metrics & misc'
+};
+
+const REF = [
+  ['Python','python','The language of ML: numpy, pandas, sklearn, torch, HF'],
+  ['NumPy','python','Vectorized arrays: dot, matmul, linalg — no slow loops'],
+  ['Pandas','data','DataFrames: read_csv, groupby, merge, pivot, fillna'],
+  ['Matplotlib','data','Base plotting: hist, scatter, boxplot, heatmap'],
+  ['Seaborn / Plotly','data','Statistical charts / interactive dashboards'],
+  ['scikit-learn','ml','The ML toolbox: models, pipelines, CV, metrics'],
+  ['Git & GitHub','python','Version control + portfolio hosting'],
+  ['Linux terminal','python','The production environment — know your shell'],
+  ['VS Code','python','The editor with Python/notebook support'],
+  ['Docker','mlops','Reproducible containers: FROM python:3.11-slim'],
+  ['FastAPI','mlops','Python model APIs: /predict + /health endpoints'],
+  ['Linear algebra','math','Vectors, matrices, dot products, eigenvalues'],
+  ['Calculus','math','Derivatives, gradients, chain rule (backprop)'],
+  ['Probability','math','Bayes, distributions, likelihood'],
+  ['Statistics','math','Mean/variance, hypothesis tests, correlation'],
+  ['Gradient descent','math','x ← x − η∇f(x); the training loop of all ML'],
+  ['Optimization','math','Loss minimization, regularization, Adam'],
+  ['Linear regression','ml','y = wx + b, minimize MSE; interpretable'],
+  ['Logistic regression','ml','Sigmoid → probability, log-loss; classification'],
+  ['Decision tree','ml','Recursive splits; interpretable; overfits alone'],
+  ['Random forest','ml','Ensemble of trees; robust; no scaling needed'],
+  ['XGBoost / LightGBM','ml','Gradient boosting — tabular champion'],
+  ['KNN','ml','Nearest neighbors; needs scaling; lazy'],
+  ['Naive Bayes','ml','Bayes + independence; fast, text-friendly'],
+  ['SVM','ml','Max-margin separator; kernel trick'],
+  ['K-means','ml','Partition into k clusters; elbow/silhouette for k'],
+  ['DBSCAN','ml','Density clustering; finds noise and arbitrary shapes'],
+  ['PCA','ml','Project onto top-variance directions; compression'],
+  ['Bias-variance','ml','Bias² + variance + noise; complexity trade-off'],
+  ['Cross-validation','ml','k-fold error estimate; never tune on one split'],
+  ['Hyperparameter tuning','ml','Grid/Random search, Optuna (Bayesian)'],
+  ['Precision / Recall / F1','misc','Imbalanced-class metrics; F1 = harmonic mean'],
+  ['AUC-ROC','misc','Threshold-free ranking quality'],
+  ['MAE / RMSE / R²','misc','Regression errors; R² = variance explained'],
+  ['Regularization','ml','L1 (lasso) / L2 (ridge); shrink weights, fight overfit'],
+  ['Data leakage','data','Test info reaching the model — splits first, then preprocess'],
+  ['Imbalanced data','ml','Resample (SMOTE), class weights, or switch metric'],
+  ['Feature engineering','data','Datetime→hour/day, ratios, interactions, encodings'],
+  ['One-hot / label encoding','data','Categoricals → numbers; label for ordinal'],
+  ['StandardScaler','data','Z-score; for linear/SVM/KNN/nets; fit on train only'],
+  ['Neural network','dl','Layers of neurons: activation(w·x + b)'],
+  ['Backpropagation','dl','Chain rule flowing loss gradients backward'],
+  ['Activation functions','dl','ReLU (default), sigmoid/tanh, softmax, GeLU'],
+  ['Loss functions','dl','MSE (regression), cross-entropy (classification)'],
+  ['PyTorch','dl','Dynamic-graph framework; the 2026 default'],
+  ['TensorFlow / Keras','dl','Mature production framework; Keras friendly API'],
+  ['CNN','dl','Convolutions for images; ResNet, EfficientNet, MobileNet'],
+  ['RNN / LSTM','dl','Sequence models with gates; time series, audio'],
+  ['Attention','dl','Every token weighs every token; the transformer core'],
+  ['Transformer','dl','Encoder/decoder or decoder-only; basis of LLMs'],
+  ['Transfer learning','dl','Pretrained backbone + new head; fine-tune'],
+  ['Dropout / early stopping','dl','Regularization for nets; stop when val plateaus'],
+  ['OpenCV','cv','Image processing: color, edges, contours, camera'],
+  ['YOLO','cv','Real-time object detection (ultralytics)'],
+  ['Detectron2 / Mask R-CNN','cv','Detection + segmentation research framework'],
+  ['MediaPipe','cv','Face/pose/hand tracking on CPU'],
+  ['OCR','cv','Text from images: Tesseract, PaddleOCR'],
+  ['Tokenization','nlp','Text → tokens (words/subwords)'],
+  ['TF-IDF','nlp','Term-weight vectors; classic text features'],
+  ['Embeddings','nlp','Dense vectors; similar meaning ≈ close cosine'],
+  ['Word2Vec / GloVe','nlp','Static word embeddings'],
+  ['BERT','nlp','Encoder-only; classification, NER, QA'],
+  ['T5','nlp','Encoder-decoder; text-to-text: summary, translation'],
+  ['spaCy','nlp','Production NLP pipeline: POS, NER, parsing'],
+  ['Hugging Face Transformers','nlp','Every model, one API: pipeline, AutoModel, Trainer'],
+  ['Sentence transformers','nlp','Whole-sentence embeddings for semantic search'],
+  ['Prompt engineering','llm','Role + task + context + format; few-shot, CoT'],
+  ['RAG','llm','Retrieve chunks → embed → vector search → prompt → generate'],
+  ['Chunking','llm','Split docs into ~200–1000-token chunks with overlap'],
+  ['Vector databases','llm','Chroma, FAISS, Pinecone, Weaviate, Qdrant'],
+  ['Embeddings (LLM)','llm','text-embedding-3, sentence-transformers'],
+  ['AI agents','llm','LLM + tool calling + loop: search, code, APIs'],
+  ['Tool calling','llm','Model emits structured tool calls; app executes'],
+  ['MCP','llm','Model Context Protocol — standard tool exposure'],
+  ['Fine-tuning (LoRA/QLoRA)','llm','Low-rank adapters; cheap domain/style training'],
+  ['LangChain','llm','LLM orchestration framework (chains, agents, RAG)'],
+  ['LlamaIndex','llm','Data-framework for RAG over your documents'],
+  ['DSPy','llm','Programmatic prompt optimization'],
+  ['Haystack','llm','Production NLP/RAG pipelines'],
+  ['LLM-as-judge','misc','Use an LLM to score groundedness/relevance'],
+  ['MLflow','mlops','Experiment tracking + model registry'],
+  ['Weights & Biases','mlops','Experiment tracking dashboard'],
+  ['DVC','mlops','Data versioning + pipeline reproducibility'],
+  ['GitHub Actions','mlops','CI/CD: test → train → build → deploy'],
+  ['Model monitoring','mlops','Data/concept drift detection (Evidently)'],
+  ['Kubernetes','mlops','Container orchestration (basics)'],
+  ['Hugging Face Spaces','mlops','Free Gradio demos — deploy every project'],
+  ['SQL','dataeng','The #1 data skill: joins, windows, CTEs'],
+  ['PostgreSQL','dataeng','Relational default: JSONB, arrays, transactions'],
+  ['MongoDB','dataeng','Document store for flexible data'],
+  ['Redis','dataeng','In-memory cache/queue for ML services'],
+  ['Apache Kafka','dataeng','Event streams: producers, topics, consumers'],
+  ['Apache Spark','dataeng','Distributed DataFrames (pyspark) at scale'],
+  ['Airflow','dataeng','Scheduled DAGs for ETL/ML pipelines'],
+  ['Confusion matrix','misc','The full picture: TP/FP/TN/FN'],
+  ['Overfitting / underfitting','ml','Memorize noise vs too-simple; the core trade-off'],
+  ['Train / val / test','ml','Three splits; test used once'],
+  ['RL (Q-learning)','misc','Agent + reward + trial-and-error'],
+  ['Diffusion models','misc','Denoise to generate images (Stable Diffusion)'],
+  ['Quantization','misc','Lower precision weights; smaller/faster models'],
+];
+
+/* ---------- graph ---------- */
+(function apiGraph() {
+  const box = document.getElementById('apiGraph');
+  box.innerHTML = REF.map(([name, cat]) =>
+    '<button class="graph-cell g-' + cat + '" data-api="' + name + '" title="' + name + ' — ' + CATS[cat] + '"></button>'
+  ).join('');
+  document.getElementById('graphLegend').innerHTML =
+    Object.entries(CATS).map(([k, label]) => '<span><i class="g-' + k + '"></i>' + label + '</span>').join('');
+  box.addEventListener('click', (e) => {
+    const cell = e.target.closest('.graph-cell');
+    if (!cell) return;
+    const input = document.getElementById('apiFilter');
+    input.value = cell.dataset.api;
+    input.dispatchEvent(new Event('input'));
+    const target = document.getElementById('reference');
+    if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
+    input.focus();
+  });
+})();
+
+/* ---------- reference ---------- */
+(function apiReference() {
+  const wrap = document.getElementById('apiGroups');
+  const input = document.getElementById('apiFilter');
+  const countEl = document.getElementById('apiCount');
+  const order = ['python','math','data','ml','dl','cv','nlp','llm','mlops','dataeng','misc'];
+  const groups = {};
+  REF.forEach(([name, cat, desc]) => { (groups[cat] = groups[cat] || []).push({ name, desc }); });
+  wrap.innerHTML = order.map(cat =>
+    '<div class="el-group" data-group="' + cat + '"><h3>' + CATS[cat] + ' · ' + groups[cat].length + '</h3>' +
+    groups[cat].map(({ name, desc }) =>
+      '<div class="el-row" data-row="' + name + '"><span class="el-tag">' + name + '</span><span class="el-desc">' + desc + '</span></div>'
+    ).join('') + '</div>'
+  ).join('');
+  const visibleCount = () => {
+    const shown = wrap.querySelectorAll('.el-row:not(.hidden)').length;
+    countEl.textContent = shown + ' / ' + REF.length + ' shown';
+  };
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    wrap.querySelectorAll('.el-group').forEach(g => {
+      let any = false;
+      g.querySelectorAll('.el-row').forEach(r => {
+        const match = !q || r.dataset.row.toLowerCase().includes(q) || r.querySelector('.el-desc').textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden', !match);
+        if (match) any = true;
+      });
+      g.classList.toggle('hidden', !any);
+    });
+    visibleCount();
+  });
+  visibleCount();
+})();
+
+/* ---------- year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

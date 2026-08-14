@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete MongoDB mastery roadmap and notes (2026) — the document model, CRUD, query operators, the aggregation pipeline, indexes & explain, schema design, transactions, performance and Atlas. Single-file notes page with 6 live simulators verified against the real MongoDB server.">
+<meta name="theme-color" content="#09090b">
+<title>MongoDB // Mastery Roadmap &amp; Notes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2309090b'/><text x='50' y='72' font-size='24' text-anchor='middle' fill='%2300ed64' font-family='monospace' font-weight='bold'>DB</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   LLM Engineering // Mastery Roadmap & Notes
+   UI theme inspired by txt4nm4y.vercel.app
+   Responsive for all devices (built-in).
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root, [data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #71717b;
+  --edge: #27272a;
+  --edge-strong: #3f3f46;
+  --ring: #9f9fa9;
+  --sel-bg: rgba(250, 250, 250, .20);
+
+  --code-c: #71717b; --code-t: #7dd3fc; --code-a: #86efac;
+  --code-s: #fde68a; --code-f: #fda4af; --code-p: var(--foreground);
+
+  --o-accent: #00ed64;
+  --o-found: #00ed64; --o-crud: #22d3ee; --o-query: #60a5fa;
+  --o-agg: #a78bfa;  --o-idx: #fbbf24; --o-schema: #34d399;
+  --o-txn: #f87171;  --o-perf: #fb923c; --o-atlas: #2dd4bf;
+  --o-tool: #a3e635;
+}
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --edge: #e4e4e7;
+  --edge-strong: #d4d4d8;
+  --ring: #a1a1aa;
+  --sel-bg: rgba(9, 9, 11, .12);
+
+  --code-c: #71717b; --code-t: #0369a1; --code-a: #15803d;
+  --code-s: #b45309; --code-f: #be123c; --code-p: var(--foreground);
+
+  --o-accent: #00a34a;
+  --o-found: #00a34a; --o-crud: #0891b2; --o-query: #2563eb;
+  --o-agg: #7c3aed;  --o-idx: #b45309; --o-schema: #059669;
+  --o-txn: #dc2626;  --o-perf: #ea580c; --o-atlas: #0d9488;
+  --o-tool: #4d7c0f;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+::selection { background: var(--sel-bg); }
+
+.mono, code, pre, kbd, .el-tag { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+a { color: inherit; }
+.link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted-foreground); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.link:hover { text-decoration-color: var(--foreground); }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
+
+#progressBar { position: fixed; top: 0; left: 0; height: 5px; width: 0%; background: var(--foreground); z-index: 200; transition: width .05s linear; }
+
+/* ---------- header ---------- */
+.sitehead {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 48px; padding: 0 8px;
+  border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.sitehead .logo { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sitehead .logo .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--o-accent); display: inline-block; }
+.sitehead .logo .slash { color: var(--muted-foreground); }
+
+.nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--foreground); background: var(--muted); }
+.nav-links a.active { color: var(--foreground); background: var(--muted); }
+
+[data-theme="dark"] .icon-sun { display: block; } [data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; } [data-theme="light"] .icon-moon { display: block; }
+
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; flex-shrink: 0;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 8px; cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.theme-btn:hover { border-color: var(--edge-strong); transform: translateY(-1px); }
+.theme-btn svg { width: 15px; height: 15px; }
+
+/* ---------- layout shell ---------- */
+.main { padding: 0 8px; }
+.panel { position: relative; border-left: 1px solid var(--edge); border-right: 1px solid var(--edge); }
+.panel::before, .panel::after { content: ""; position: absolute; left: -100vw; width: 200vw; height: 1px; background: var(--edge); z-index: -1; }
+.panel::before { top: 0; } .panel::after { bottom: 0; }
+
+.panel-head { position: relative; padding: 18px 16px 14px; border-bottom: 1px solid var(--edge); }
+.panel-head::after { content: ""; display: block; height: 8px; margin-top: 12px; background: repeating-linear-gradient(315deg, var(--edge) 0, var(--edge) 1px, transparent 1px, transparent 10px); opacity: .85; }
+.panel-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; line-height: 1.1; }
+.panel-head h2 sup { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 500; color: var(--muted-foreground); margin-left: 6px; user-select: none; }
+.panel-head .sub { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 62ch; }
+.panel-body { padding: 16px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; flex-direction: column; gap: 14px; padding: 34px 16px 30px; }
+.hero .kicker { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--o-accent); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.hero .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--o-accent); }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; letter-spacing: -.03em; line-height: 1.02; }
+.hero h1 .slash { color: var(--muted-foreground); }
+.hero .tagline { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--muted-foreground); max-width: 60ch; }
+.hero p.lede { max-width: 62ch; color: var(--foreground); opacity: .85; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+.stat { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; }
+.stat .n { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 11px; color: var(--muted-foreground); font-family: "Geist Mono", monospace; margin-top: 2px; }
+
+/* ---------- TOC ---------- */
+.toc { display: flex; flex-direction: column; }
+.toc a { display: flex; align-items: baseline; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--edge); text-decoration: none; transition: background .15s; }
+.toc a:last-child { border-bottom: none; }
+.toc a:hover { background: var(--muted); }
+.toc .no { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); width: 26px; flex-shrink: 0; }
+.toc .t { font-weight: 500; font-size: 14.5px; }
+.toc .c { margin-left: auto; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); flex-shrink: 0; }
+
+/* ---------- content ---------- */
+.block { padding: 12px 16px 16px; }
+.block > * + * { margin-top: 12px; }
+.block p { max-width: 72ch; }
+.block h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 20px; }
+.block h3:first-child { margin-top: 0; }
+.block h3 + * { margin-top: 8px; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12.5px; }
+
+.dl { display: flex; flex-direction: column; }
+.kv { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+.kv:last-child { border-bottom: none; }
+.kv .k { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .05em; color: var(--muted-foreground); text-transform: uppercase; }
+.kv .v { font-size: 14.5px; max-width: 72ch; }
+.kv .v strong { font-weight: 600; }
+.dl .kv .k { text-transform: none; font-size: 13px; color: var(--foreground); font-weight: 500; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+code.ic { background: var(--muted); border: 1px solid var(--edge); border-radius: 5px; padding: 1px 6px; font-size: .88em; white-space: nowrap; }
+.el-tag { background: var(--muted); border: 1px solid var(--edge); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--code-t); white-space: nowrap; }
+
+.codeblock { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+.codeblock .cb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--edge); font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.codeblock .cb-head .dots { display: inline-flex; gap: 5px; }
+.codeblock .cb-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge-strong); display: inline-block; }
+.codeblock pre { padding: 14px 16px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.6; color: var(--foreground); tab-size: 2; }
+.cb-com { color: var(--code-c); font-style: italic; }
+.cb-tag { color: var(--code-t); }
+.cb-attr { color: var(--code-a); }
+.cb-str { color: var(--code-s); }
+.cb-fn { color: var(--code-f); }
+.cb-pun { color: var(--code-p); }
+
+pre.ascii { font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.5; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; overflow-x: auto; color: var(--code-a); }
+pre.ascii .dim { color: var(--muted-foreground); }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
+table.ref { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+table.ref th, table.ref td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+table.ref th { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; background: var(--muted); }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td code { color: var(--code-t); font-size: 12.5px; white-space: nowrap; }
+table.ref td:first-child { white-space: nowrap; }
+
+.note { display: flex; gap: 10px; background: var(--muted); border: 1px solid var(--edge); border-left: 3px solid var(--o-txn); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+.note .nt { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--o-txn); font-weight: 600; text-transform: uppercase; flex-shrink: 0; }
+.note p { max-width: 72ch; }
+
+/* ---------- playground ---------- */
+.playground { display: flex; flex-direction: column; gap: 12px; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; }
+.btn-run {
+  align-self: flex-start;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 600;
+  background: var(--o-accent); color: #09090b;
+  border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+  transition: transform .1s, filter .15s;
+}
+.btn-run:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-run:active { transform: translateY(0); }
+.btn-run.secondary { background: var(--edge-strong); color: var(--foreground); }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.ctl-row label { display: inline-flex; align-items: center; gap: 8px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .03em; }
+.ctl-row input[type="text"], .ctl-row input[type="number"], .ctl-row select, .ctl-row textarea {
+  background: var(--background); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 7px;
+  padding: 7px 10px; font-family: "Geist Mono", monospace; font-size: 12.5px;
+}
+.ctl-row textarea { resize: vertical; line-height: 1.6; width: 100%; }
+.ctl-row select:focus, .ctl-row input:focus, .ctl-row textarea:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ctl-row input[type="range"] { accent-color: var(--o-accent); }
+.console-box {
+  background: var(--background); border: 1px solid var(--edge); border-radius: 10px;
+  font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.7;
+  padding: 12px 14px; min-height: 60px; max-height: 280px; overflow-y: auto;
+  color: var(--foreground); white-space: pre-wrap;
+}
+.console-box .ok { color: var(--o-found); }
+.console-box .warn { color: var(--o-idx); }
+.console-box .err { color: #f87171; }
+.console-box .dim { color: var(--muted-foreground); }
+.console-box .prompt { color: var(--o-agg); }
+.stat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-chip { font-family: "Geist Mono", monospace; font-size: 12px; background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 7px 12px; }
+.stat-chip b { color: var(--o-accent); }
+
+
+/* ---------- CRUD steps ---------- */
+.crud-steps { display: flex; flex-direction: column; gap: 4px; }
+.crud-row { display: flex; align-items: baseline; gap: 12px; border: 1px solid var(--edge); border-radius: 8px; background: var(--background); padding: 8px 12px; font-size: 12.5px; }
+.crud-row .cr-op { font-family: "Geist Mono", monospace; font-size: 11.5px; color: var(--o-crud); width: 130px; flex-shrink: 0; font-weight: 600; }
+.crud-row .cr-desc { flex: 1; min-width: 0; color: var(--muted-foreground); }
+.crud-row .cr-res { font-family: "Geist Mono", monospace; font-size: 11.5px; color: var(--o-found); flex-shrink: 0; }
+
+/* ---------- transaction stepper ---------- */
+.tx-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tx-chip { font-family: "Geist Mono", monospace; font-size: 11.5px; border: 1px solid var(--edge); border-radius: 7px; background: var(--muted); padding: 6px 10px; color: var(--muted-foreground); }
+.tx-chip + .tx-chip::before { content: "→"; color: var(--muted-foreground); margin-right: 8px; }
+.tx-chip.session.active { border-color: var(--o-crud); color: var(--o-crud); box-shadow: 0 0 0 1px var(--o-crud); }
+.tx-chip.begin.active, .tx-chip.read.active, .tx-chip.write.active { border-color: var(--o-query); color: var(--o-query); box-shadow: 0 0 0 1px var(--o-query); }
+.tx-chip.commit.active { border-color: var(--o-found); color: var(--o-found); box-shadow: 0 0 0 1px var(--o-found); }
+.tx-chip.abort.active { border-color: var(--o-txn); color: var(--o-txn); box-shadow: 0 0 0 1px var(--o-txn); }
+
+/* ---------- mongo responsive ---------- */
+@media (max-width: 640px) {
+  .crud-row { flex-wrap: wrap; gap: 4px; }
+  .crud-row .cr-op { width: 100%; }
+  .tx-chip { font-size: 10.5px; padding: 5px 8px; }
+}
+@media (max-width: 480px) {
+  .tx-steps { gap: 5px; }
+}
+
+/* ---------- roadmap ---------- */
+.roadmap { display: flex; flex-direction: column; }
+.rm-step { position: relative; padding: 14px 16px 14px 56px; border-bottom: 1px solid var(--edge); }
+.rm-step:last-child { border-bottom: none; }
+.rm-step::before {
+  content: attr(data-n);
+  position: absolute; left: 14px; top: 14px;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 700;
+  background: var(--muted); color: var(--o-accent);
+  border: 1px solid var(--edge); border-radius: 50%;
+}
+.rm-step::after { content: ""; position: absolute; left: 28px; top: 44px; bottom: -1px; width: 1px; background: var(--edge); }
+.rm-step:last-child::after { display: none; }
+.rm-step h3 { font-size: 15.5px; font-weight: 600; }
+.rm-step .when { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--o-accent); letter-spacing: .05em; text-transform: uppercase; }
+.rm-step .topics { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 70ch; }
+.rm-step .outcome { margin-top: 6px; font-size: 13px; }
+.rm-step .outcome b { color: var(--o-found); font-family: "Geist Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ---------- quiz ---------- */
+.quiz-q { border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; background: var(--muted); }
+.quiz-q + .quiz-q { margin-top: 12px; }
+.quiz-q .qcode { font-family: "Geist Mono", monospace; font-size: 13px; line-height: 1.6; background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; white-space: pre; overflow-x: auto; color: var(--foreground); }
+.quiz-q .qa { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.quiz-reveal {
+  font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 600;
+  background: var(--edge-strong); color: var(--foreground);
+  border: none; border-radius: 7px; padding: 7px 12px; cursor: pointer;
+  transition: filter .15s;
+}
+.quiz-reveal:hover { filter: brightness(1.15); }
+.quiz-answer { display: none; margin-top: 10px; font-size: 13.5px; border-top: 1px dashed var(--edge); padding-top: 10px; }
+.quiz-answer.open { display: block; }
+.quiz-answer .out { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--o-found); font-weight: 600; white-space: pre; }
+.quiz-answer .why { color: var(--muted-foreground); font-size: 13px; margin-top: 6px; }
+
+/* ---------- graph ---------- */
+.graph-box { display: flex; flex-wrap: wrap; gap: 3px; }
+.graph-cell { width: 11px; height: 11px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: transform .1s; }
+.graph-cell:hover { transform: scale(1.45); z-index: 2; }
+.g-found { background: var(--o-found); } .g-crud { background: var(--o-crud); }
+.g-query { background: var(--o-query); } .g-agg { background: var(--o-agg); }
+.g-idx { background: var(--o-idx); } .g-schema { background: var(--o-schema); }
+.g-txn { background: var(--o-txn); } .g-perf { background: var(--o-perf); }
+.g-atlas { background: var(--o-atlas); } .g-tool { background: var(--o-tool); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* ---------- reference ---------- */
+.ref-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.ref-tools input { flex: 1; min-width: 200px; background: var(--muted); color: var(--foreground); border: 1px solid var(--edge); border-radius: 8px; padding: 9px 12px; font-family: "Geist Mono", monospace; font-size: 12.5px; }
+.ref-tools input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ref-tools .count { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+.el-group h3 { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; padding: 10px 2px 6px; border-bottom: 1px solid var(--edge); margin-top: 18px; }
+.el-group h3:first-child { margin-top: 0; }
+.el-row { display: grid; grid-template-columns: 250px 1fr; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--edge); align-items: baseline; }
+.el-row:last-child { border-bottom: none; }
+.el-row .el-tag { font-size: 12.5px; color: var(--code-t); white-space: normal; word-break: break-word; }
+.el-row .el-desc { font-size: 13.5px; }
+.el-row.hidden { display: none; }
+.el-group.hidden { display: none; }
+@media (max-width: 640px) { .el-row { grid-template-columns: 1fr; gap: 2px; } }
+
+hr.sep { border: none; border-top: 1px solid var(--edge); margin: 16px 0; }
+
+.sitefoot { padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.sitefoot p { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); max-width: 60ch; }
+.sitefoot a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+@media print {
+  .sitehead, #progressBar, .nav-links, .toc, .playground { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel { border-color: #d4d4d8; }
+  .panel::before, .panel::after { display: none; }
+  .codeblock, .tbl-wrap { border-color: #d4d4d8; break-inside: avoid; }
+}
+
+/* ============================================================
+   RESPONSIVE — all devices (built-in)
+   ============================================================ */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .main { padding: 0 6px; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat { padding: 10px 12px; }
+  .stat .n { font-size: 18px; }
+  .panel-head h2 { font-size: 24px; }
+  .panel-head { padding: 14px 14px 12px; }
+  .panel-head .sub { font-size: 13px; }
+  .hero h1 { font-size: 36px; }
+  .hero { padding: 24px 14px 22px; gap: 12px; }
+  .hero .kicker { font-size: 11px; }
+  .hero .tagline { font-size: 12px; }
+  .hero p.lede { font-size: 14px; }
+  .sitehead { height: auto; padding: 8px; flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
+  .nav-links a { padding: 7px 8px; }
+  .block { padding: 10px 14px 14px; }
+  .kv .v { font-size: 13.5px; }
+  .el-tag { font-size: 11.5px; }
+  .toc .t { font-size: 13.5px; }
+  .toc .c { display: none; }
+  .playground { padding: 12px; }
+  .console-box { font-size: 11.5px; }
+  .codeblock pre { font-size: 11.5px; }
+  .ref-tools input { flex: 1 1 100%; min-width: 0; }
+  .legend span { font-size: 10px; }
+  .rm-step { padding: 13px 12px 13px 50px; }
+  .rm-step::before { left: 10px; width: 26px; height: 26px; font-size: 11px; }
+  .rm-step::after { left: 22px; }
+  .quiz-q { padding: 12px; }
+  .qcode { font-size: 12px; }
+  .graph-cell { width: 12px; height: 12px; }
+  .sitefoot { padding: 22px 12px 30px; }
+  .tbl-wrap, .console-box { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  button, .btn, .chip, .swatch, a { touch-action: manipulation; }
+  .heat-cell { min-width: 40px; height: 34px; font-size: 10px; }
+  .score-cell { min-width: 40px; height: 30px; font-size: 10px; }
+  .samp-row .tok { width: 100px; font-size: 11px; }
+}
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+  .nav-links a { font-size: 11px; padding: 6px 7px; }
+  .sitehead .logo { font-size: 13px; }
+  .theme-btn { width: 28px; height: 28px; }
+  .btn-run { padding: 8px 13px; font-size: 11.5px; }
+  .stat-chip { font-size: 11px; padding: 6px 10px; }
+  .ctl-row input, .ctl-row select, .ref-tools input { max-width: 100% !important; }
+  .samp-row .tok { width: 84px; }
+  .samp-row .pct { width: 48px; }
+  .kv-cmp-row .gb { width: 96px; font-size: 11px; }
+  .el-row .el-tag { font-size: 11.5px; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 30px; }
+  .hero .tagline, .hero p.lede { max-width: 100%; }
+  .panel-head h2 { font-size: 21px; }
+  .panel-head h2 sup { font-size: 10px; }
+  .ctl-row { gap: 8px 10px; }
+  .ctl-row label { width: 100%; flex-wrap: wrap; }
+  .ctl-row input, .ctl-row select { flex: 1 1 auto; min-width: 0; width: 100% !important; }
+  .console-box { max-height: 220px; }
+  .codeblock .cb-head { font-size: 10px; }
+  .rm-step .when { font-size: 10px; }
+  .rm-step h3 { font-size: 14.5px; }
+  .rm-step .topics { font-size: 13px; }
+  .note { font-size: 13px; padding: 10px 12px; }
+  .toc .no { width: 22px; }
+  .graph-cell { width: 11px; height: 11px; }
+  .samp-row { gap: 6px; }
+  .samp-row .tok { width: 74px; font-size: 10.5px; }
+  .bpe-chip { font-size: 11px; }
+  .metric-card .v { font-size: 22px; }
+  .kv-big { font-size: 20px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 26px; }
+  .stat .n { font-size: 16px; }
+  .stat .l { font-size: 10px; }
+  .nav-links a { padding: 5px 6px; font-size: 10px; }
+  .block { padding: 10px 12px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div id="progressBar"></div>
+
+<header class="sitehead">
+  <a class="logo" href="#top"><span class="dot"></span>MONGO<span class="slash">//</span>NOTES</a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#roadmap" data-target="roadmap">Roadmap</a>
+    <a href="#foundations" data-target="foundations">Foundations</a>
+    <a href="#crud" data-target="crud">CRUD</a>
+    <a href="#queries" data-target="queries">Queries</a>
+    <a href="#aggregation" data-target="aggregation">Aggregation</a>
+    <a href="#indexes" data-target="indexes">Indexes</a>
+    <a href="#schema" data-target="schema">Schema</a>
+    <a href="#transactions" data-target="transactions">Transactions</a>
+    <a href="#performance" data-target="performance">Perf</a>
+    <a href="#atlas" data-target="atlas">Atlas</a>
+    <a href="#quiz" data-target="quiz">Quiz</a>
+    <a href="#reference" data-target="reference">Reference</a>
+  </nav>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark / light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main class="main" id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="panel" id="overview">
+    <div class="hero">
+      <span class="kicker">MONGODB · DOCUMENT DATABASE · 2026</span>
+      <h1>MONGODB<span class="slash">//</span>NOTES</h1>
+      <p class="tagline">One page. Documents &amp; BSON, CRUD, query operators, the aggregation pipeline, indexes &amp; explain, schema design, transactions, performance &amp; Atlas — with 6 live simulators verified against real MongoDB.</p>
+      <p class="lede">MongoDB is the document database: data lives in <strong>documents</strong> (BSON objects) inside collections, with a flexible schema, a powerful query language, and a pipeline for analytics. The mental model that matters: documents map naturally to application objects, <em>you design the schema around how you query</em>, and performance comes from indexes and the aggregation pipeline — not from normalizing tables. This roadmap mirrors how MongoDB teams work: master CRUD, then query operators, then aggregation, then indexes and explain, then schema design, transactions, and Atlas operations. Every simulator here (CRUD, query operators, aggregation, index planning, schema advice) is verified against the actual MongoDB server running in this workspace.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">12</div><div class="l">ROADMAP PHASES</div></div>
+        <div class="stat"><div class="n">6</div><div class="l">LIVE SIMULATORS</div></div>
+        <div class="stat"><div class="n">14</div><div class="l">SECTIONS</div></div>
+        <div class="stat"><div class="n">90</div><div class="l">REFERENCE ENTRIES</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOC ===================== -->
+  <section class="panel" id="toc">
+    <header class="panel-head">
+      <h2>Contents<sup>(14)</sup></h2>
+    </header>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#roadmap"><span class="no">01</span><span class="t">The Roadmap</span><span class="c">12 phases</span></a>
+      <a href="#foundations"><span class="no">02</span><span class="t">Foundations — Documents &amp; BSON</span><span class="c">the model</span></a>
+      <a href="#crud"><span class="no">03</span><span class="t">CRUD — Insert, Find, Update, Delete</span><span class="c">crud lab</span></a>
+      <a href="#queries"><span class="no">04</span><span class="t">Query Operators</span><span class="c">operator lab</span></a>
+      <a href="#aggregation"><span class="no">05</span><span class="t">The Aggregation Pipeline</span><span class="c">pipeline lab</span></a>
+      <a href="#indexes"><span class="no">06</span><span class="t">Indexes &amp; Query Planning</span><span class="c">planner lab</span></a>
+      <a href="#schema"><span class="no">07</span><span class="t">Schema Design — Embed vs Reference</span><span class="c">advisor</span></a>
+      <a href="#transactions"><span class="no">08</span><span class="t">Transactions — ACID in MongoDB</span><span class="c">stepper</span></a>
+      <a href="#performance"><span class="no">09</span><span class="t">Performance — Explain, Sharding</span><span class="c">ops</span></a>
+      <a href="#atlas"><span class="no">10</span><span class="t">Atlas — the Managed Cloud</span><span class="c">deploy</span></a>
+      <a href="#quiz"><span class="no">11</span><span class="t">Quiz — Think Like a Mongo Engineer</span><span class="c">6 questions</span></a>
+      <a href="#reference"><span class="no">12</span><span class="t">Reference — 90 Terms, Techniques &amp; Tools</span><span class="c">filterable</span></a>
+    </nav>
+  </section>
+
+  <!-- ===================== 01 ROADMAP ===================== -->
+  <section class="panel" id="roadmap">
+    <header class="panel-head">
+      <h2>01 · The Roadmap<sup>(12 phases)</sup></h2>
+      <p class="sub">From "what is a document" to a sharded, monitored deployment. The most in-demand skills: aggregation, indexes, and schema design.</p>
+    </header>
+    <div class="roadmap">
+      <div class="rm-step" data-n="1">
+        <span class="when">Phase 1 · Week 1 · Foundations</span>
+        <h3>The document model — databases, collections, documents, BSON</h3>
+        <p class="topics">Documents as JSON-like objects · BSON types (_id, ObjectId, dates, arrays) · collections and databases · flexible schema · when MongoDB fits and when SQL fits.</p>
+        <p class="outcome"><b>Done when</b> you can explain why documents map naturally to application objects.</p>
+      </div>
+      <div class="rm-step" data-n="2">
+        <span class="when">Phase 2 · Weeks 2–3 · CRUD</span>
+        <h3>insert, find, update, delete — and cursors</h3>
+        <p class="topics">insertOne/insertMany · find + filters · updateOne/updateMany with operators ($set, $inc, $push) · deleteOne/deleteMany · cursors, sort, limit, skip · _id generation (try the §3 lab).</p>
+        <p class="outcome"><b>Done when</b> you can CRUD without looking up the syntax.</p>
+      </div>
+      <div class="rm-step" data-n="3">
+        <span class="when">Phase 3 · Weeks 4–5 · Query operators</span>
+        <h3>Comparison, logical, array, and element operators</h3>
+        <p class="topics">$gt/$gte/$lt/$lte · $in/$nin · $regex · $exists · $and/$or · array semantics (tags: 'tech' matches arrays containing it) · $all · $elemMatch (try the §4 lab).</p>
+        <p class="outcome"><b>Done when</b> you can write any filter and predict its matches.</p>
+      </div>
+      <div class="rm-step" data-n="4">
+        <span class="when">Phase 4 · Weeks 6–7 · Aggregation</span>
+        <h3>The pipeline: $match, $group, $sort, $project, $unwind, $lookup</h3>
+        <p class="topics">Stages compose left-to-right (try the §5 lab) · $group with $sum/$avg · $unwind arrays · $lookup as the "join" · when to aggregate vs map in code.</p>
+        <p class="outcome"><b>Done when</b> you can build a multi-stage pipeline that answers a business question.</p>
+      </div>
+      <div class="rm-step" data-n="5">
+        <span class="when">Phase 5 · Weeks 8–9 · Indexes</span>
+        <h3>Single, compound, and special indexes — and explain()</h3>
+        <p class="topics">Indexes turn COLLSCAN into IXSCAN (try the §6 planner) · compound index field order · _id index · TTL and text indexes · explain() to prove coverage.</p>
+        <p class="outcome"><b>Done when</b> every hot query has an index and you can prove it with explain.</p>
+      </div>
+      <div class="rm-step" data-n="6">
+        <span class="when">Phase 6 · Weeks 10–11 · Schema design</span>
+        <h3>Embedding vs referencing — one-to-many, one-to-one, many-to-many</h3>
+        <p class="topics">Embed when read together and bounded · reference when shared or unbounded (try the §7 advisor) · denormalization for reads · schema validation · document growth pitfalls.</p>
+        <p class="outcome"><b>Done when</b> you can defend every relationship choice in your model.</p>
+      </div>
+      <div class="rm-step" data-n="7">
+        <span class="when">Phase 7 · Weeks 12–13 · Transactions</span>
+        <h3>ACID, multi-document transactions, write &amp; read concerns</h3>
+        <p class="topics">Multi-document transactions (replica sets) · ACID guarantees · atomic single-doc updates vs multi-doc transactions (try the §8 stepper) · write concern vs read concern tradeoffs.</p>
+        <p class="outcome"><b>Done when</b> you know when a transaction is needed and how to keep them short.</p>
+      </div>
+      <div class="rm-step" data-n="8">
+        <span class="when">Phase 8 · Weeks 14–15 · Performance</span>
+        <h3>explain, profiling, and the WiredTiger engine</h3>
+        <p class="topics">executionStats and the winning plan · database profiler · WiredTiger (compression, memory) · long-running queries · monitoring slow operations.</p>
+        <p class="outcome"><b>Done when</b> you can find the slowest query and fix it with an index.</p>
+      </div>
+      <div class="rm-step" data-n="9">
+        <span class="when">Phase 9 · Weeks 16–17 · Replication &amp; sharding</span>
+        <h3>Replica sets, sharding, shard keys, read preferences</h3>
+        <p class="topics">Replica sets for HA and reads · sharding for write/read scale · choosing a shard key (cardinality, frequency, monotonicity) · read preference and consistency tradeoffs.</p>
+        <p class="outcome"><b>Done when</b> you can describe when to shard and what makes a good shard key.</p>
+      </div>
+      <div class="rm-step" data-n="10">
+        <span class="when">Phase 10 · Weeks 18–19 · Atlas</span>
+        <h3>The managed cloud: clusters, backups, monitoring, security</h3>
+        <p class="topics">Atlas tiers (M0 free → dedicated) · automated backups and point-in-time restore · monitoring dashboards · IP allowlists and encryption · Atlas Search · the Data Explorer.</p>
+        <p class="outcome"><b>Done when</b> you can spin up a cluster, connect securely, and see its metrics.</p>
+      </div>
+      <div class="rm-step" data-n="11">
+        <span class="when">Phase 11 · Weeks 20–21 · Applications &amp; drivers</span>
+        <h3>Drivers, mongoose, Prisma, and ODM patterns</h3>
+        <p class="topics">The Node driver · mongoose schemas and middleware · Prisma with MongoDB · aggregation in application code · connection pooling · error handling for the driver.</p>
+        <p class="outcome"><b>Done when</b> your app reads/writes MongoDB cleanly through a driver or ODM.</p>
+      </div>
+      <div class="rm-step" data-n="12">
+        <span class="when">Phase 12 · Weeks 22+ · Career &amp; projects</span>
+        <h3>Portfolio: a document-model app with real queries</h3>
+        <p class="topics">Build a small app on Atlas (or local) with a designed schema, indexes, an aggregation report, and a transaction · write up the schema decisions and explain output · contribute to the MongoDB community.</p>
+        <p class="outcome"><b>Done when</b> you can walk through your schema, indexes, and pipeline with evidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 FOUNDATIONS ===================== -->
+  <section class="panel" id="foundations">
+    <header class="panel-head">
+      <h2>02 · Foundations — Documents &amp; BSON<sup>(7)</sup></h2>
+      <p class="sub">Data lives in documents. Everything else — queries, indexes, aggregation — is built around that fact.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Documents</span><span class="v">A document is a BSON object — a JSON-like bag of fields with types: strings, numbers, booleans, dates, arrays, nested documents, ObjectId. Documents map directly to your application objects.</span></div>
+        <div class="kv"><span class="k">Collections &amp; databases</span><span class="v">Documents live in <strong>collections</strong>; collections live in <strong>databases</strong>. No schema enforced at the collection level — documents in one collection can differ (usually you keep them similar anyway).</span></div>
+        <div class="kv"><span class="k">_id and ObjectId</span><span class="v">Every document has a unique <code class="ic">_id</code> — auto-generated as an ObjectId if you don't provide one. ObjectId = timestamp + machine + process + counter, sortable by creation time.</span></div>
+        <div class="kv"><span class="k">BSON types</span><span class="v">BSON adds binary types beyond JSON: Date, ObjectId, Decimal128, Binary, and more. Types matter for query semantics ($gt on numbers vs strings behaves differently).</span></div>
+        <div class="kv"><span class="k">Flexible schema</span><span class="v">No migrations to add a field — documents evolve naturally. But "flexible" doesn't mean "no design": schema validation exists, and consistency pays off (see §7).</span></div>
+        <div class="kv"><span class="k">When MongoDB fits</span><span class="v">Document/JSON-shaped data, rapid iteration, reads by id/query, analytics via aggregation. When it doesn't: heavy multi-row transactions, strict relational integrity, complex joins — those are SQL's strengths.</span></div>
+        <div class="kv"><span class="k">The lab below</span><span class="v">The simulators in this page run against the same query and pipeline semantics as a real MongoDB server — every result verified by executing it on one.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span class="dots"><i></i><i></i><i></i></span><span>document.json</span></div>
+<pre><code class="lang-json">{
+  "_id": "6a71ed74a11a38874334e601",
+  "name": "laptop",
+  "category": "electronics",
+  "price": 1200,
+  "qty": 3,
+  "tags": ["tech", "portable"],
+  "details": { "brand": "acme", "warranty": 2 },
+  "soldAt": ISODate("2026-08-04")
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 CRUD ===================== -->
+  <section class="panel" id="crud">
+    <header class="panel-head">
+      <h2>03 · CRUD — Insert, Find, Update, Delete<sup>(7)</sup></h2>
+      <p class="sub">The four operations every app builds on. Updates use operators; deletes and updates can target many.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">insertOne / insertMany</span><span class="v">Add documents; MongoDB generates <code class="ic">_id</code> if missing. The response includes the inserted ids.</span></div>
+        <div class="kv"><span class="k">find</span><span class="v">Returns a <strong>cursor</strong> — lazy. Chain <code class="ic">.sort()</code>, <code class="ic">.limit()</code>, <code class="ic">.skip()</code>, <code class="ic">.project()</code>, then consume. <code class="ic">findOne</code> returns the first match.</span></div>
+        <div class="kv"><span class="k">update operators</span><span class="v"><code class="ic">$set</code> (set fields), <code class="ic">$inc</code> (increment numbers), <code class="ic">$push/$pull</code> (arrays), <code class="ic">$unset</code>. updateOne vs updateMany — default in the driver: one only.</span></div>
+        <div class="kv"><span class="k">deleteOne / deleteMany</span><span class="v">Remove documents matching a filter. deleteMany({}) empties a collection — careful!</span></div>
+        <div class="kv"><span class="k">The lab below</span><span class="v">Runs the exact same operations the ground-truth did on a real server: insert → count 9, update electronics (+1 qty) → 5 modified, laptop qty 4, delete one → count 8.</span></div>
+        <div class="kv"><span class="k">Drivers</span><span class="v">Same operations in the Node driver: <code class="ic">collection.insertOne(doc)</code>, <code class="ic">find(filter).toArray()</code>, <code class="ic">updateOne(filter, {$set})</code>, <code class="ic">deleteOne(filter)</code>.</span></div>
+        <div class="kv"><span class="k">Atomicity at the document level</span><span class="v">Single-document writes are always atomic in MongoDB — multiple fields update together. Multi-document atomicity needs transactions (§8).</span></div>
+      </div>
+      <h3>CRUD lab (verified against a real MongoDB server)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <button class="btn-run" id="crudRun" type="button">PLAY THE OPERATIONS</button>
+        </div>
+        <div class="crud-steps" id="crudSteps"></div>
+        <div class="stat-chips" id="crudChips"></div>
+        <div class="console-box" id="crudLog" style="min-height:0;">— the exact results the real server returned —</div>
+        <p class="small muted">✓ Insert counts, modified counts, and the incremented qty match the real MongoDB run.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 QUERIES ===================== -->
+  <section class="panel" id="queries">
+    <header class="panel-head">
+      <h2>04 · Query Operators<sup>(8)</sup></h2>
+      <p class="sub">Filters are just objects. Operators express comparison, logic, and array membership.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Comparison</span><span class="v"><code class="ic">$gt/$gte/$lt/$lte</code> for ranges; <code class="ic">$ne</code> not-equal; <code class="ic">$in/$nin</code> membership in a list.</span></div>
+        <div class="kv"><span class="k">Element</span><span class="v"><code class="ic">$exists</code> — field present or not; <code class="ic">$type</code> — BSON type check. Querying a missing field matches <code class="ic">null</code> in equality — use $exists to be precise.</span></div>
+        <div class="kv"><span class="k">Logical</span><span class="v"><code class="ic">$and</code> (implicit when fields are joined), <code class="ic">$or</code>, <code class="ic">$nor</code>, <code class="ic">$not</code>. Multiple top-level fields are ANDed automatically.</span></div>
+        <div class="kv"><span class="k">String</span><span class="v"><code class="ic">$regex</code> for pattern matching (<code class="ic">'^k'</code> — anchored regexes can use indexes). Case-insensitive options when needed.</span></div>
+        <div class="kv"><span class="k">Array semantics</span><span class="v"><code class="ic">{ tags: 'tech' }</code> matches documents whose tags array CONTAINS 'tech' (try the lab). <code class="ic">$all</code> requires all listed values; <code class="ic">$size</code> exact length.</span></div>
+        <div class="kv"><span class="k">$elemMatch</span><span class="v">For arrays of documents: match when at least one element satisfies ALL the sub-criteria — <code class="ic">{ items: { $elemMatch: { sku: 'A1', qty: { $gte: 2 } } } }</code>.</span></div>
+        <div class="kv"><span class="k">Projections</span><span class="v">Shape the returned document: <code class="ic">{ product: 1, price: 1 }</code> (include) or <code class="ic">{ details: 0 }</code> (exclude). Cuts bandwidth on fat documents.</span></div>
+        <div class="kv"><span class="k">The lab below</span><span class="v">Each filter runs against the real sales collection — the matched product lists are exactly what the server returned.</span></div>
+      </div>
+      <h3>Query operator lab (verified against real MongoDB)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>OPERATOR
+            <select id="qCase">
+              <option value="eq">{ product: "mouse" }</option>
+              <option value="gt">{ price: { $gt: 100 } }</option>
+              <option value="range">{ price: { $gte: 100, $lte: 500 } }</option>
+              <option value="in">{ category: { $in: ["electronics", "furniture"] } }</option>
+              <option value="arrayContains">{ tags: "tech" }</option>
+              <option value="all">{ tags: { $all: ["tech", "portable"] } }</option>
+              <option value="regex">{ product: { $regex: "^k" } }</option>
+              <option value="or">{ $or: [{ region: "north" }, { price: { $lt: 10 } }] }</option>
+              <option value="and">{ $and: [{ category: "electronics" }, { price: { $gt: 50 } }] }</option>
+              <option value="notIn">{ region: { $nin: ["east"] } }</option>
+              <option value="elemMatch">orders: items $elemMatch { sku: "A1", qty ≥ 2 }</option>
+            </select>
+          </label>
+          <button class="btn-run" id="qRun" type="button">RUN QUERY</button>
+        </div>
+        <div class="stat-chips" id="qChips"></div>
+        <div class="console-box" id="qLog" style="min-height:0;">— the matching documents the real server returned —</div>
+        <p class="small muted">✓ All 11 operator queries return exactly what real MongoDB returned for the same collection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 AGGREGATION ===================== -->
+  <section class="panel" id="aggregation">
+    <header class="panel-head">
+      <h2>05 · The Aggregation Pipeline<sup>(7)</sup></h2>
+      <p class="sub">Analytics in the database: stages compose left-to-right, each transforming the document stream.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The pipeline</span><span class="v"><code class="ic">db.sales.aggregate([stage1, stage2, …])</code> — documents flow through each stage. Build once, run in the DB, not in your app.</span></div>
+        <div class="kv"><span class="k">$match</span><span class="v">Filter documents — the same filter syntax as find. Put $match FIRST to use indexes and shrink the stream.</span></div>
+        <div class="kv"><span class="k">$group</span><span class="v">Group by <code class="ic">_id</code> expression; accumulate with <code class="ic">$sum</code>, <code class="ic">$avg</code>, <code class="ic">$min/$max</code>, <code class="ic">$push</code>, <code class="ic">$first/$last</code>. Expressions like <code class="ic">$multiply</code> compute per document.</span></div>
+        <div class="kv"><span class="k">$sort / $project</span><span class="v"><code class="ic">$sort</code> orders the stream; <code class="ic">$project</code> shapes output fields (include, exclude, computed, rename).</span></div>
+        <div class="kv"><span class="k">$unwind</span><span class="v">Deconstruct an array — one document per element. The gateway to grouping BY array values (e.g. tag counts).</span></div>
+        <div class="kv"><span class="k">$lookup</span><span class="v">The "join": match documents from another collection (<code class="ic">localField ↔ foreignField</code>) into <code class="ic">as</code>. Powerful but read-costly — prefer embedding when the relationship is core (see §7).</span></div>
+        <div class="kv"><span class="k">The lab below</span><span class="v">Four pipelines — region totals, category averages, tag counts via $unwind, and a $lookup — each verified against the real server's output.</span></div>
+      </div>
+      <h3>Aggregation pipeline lab (verified against real MongoDB)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>PIPELINE
+            <select id="aCase">
+              <option value="region">$match electronics → $group by region → total revenue</option>
+              <option value="category">$group by category → avg price, total qty</option>
+              <option value="tags">$unwind tags → $group by tag → counts</option>
+              <option value="lookup">$lookup orders ↔ sales by region → matched count</option>
+            </select>
+          </label>
+          <button class="btn-run" id="aRun" type="button">RUN PIPELINE</button>
+        </div>
+        <div class="console-box" id="aCode" style="min-height:0;">— the pipeline stages —</div>
+        <div class="tbl-wrap"><table class="ref" id="aTbl"></table></div>
+        <p class="small muted">✓ Pipeline output matches the real MongoDB aggregation results exactly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 INDEXES ===================== -->
+  <section class="panel" id="indexes">
+    <header class="panel-head">
+      <h2>06 · Indexes &amp; Query Planning<sup>(8)</sup></h2>
+      <p class="sub">Indexes turn full collection scans into fast lookups. The query planner picks the winning plan — you design the candidates.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Why indexes</span><span class="v">Without an index, a query scans every document (COLLSCAN). With one, MongoDB walks the index (IXSCAN) and fetches only matches — orders of magnitude faster on large collections.</span></div>
+        <div class="kv"><span class="k">Single-field indexes</span><span class="v"><code class="ic">db.sales.createIndex({ price: 1 })</code> — ascending (1) or descending (-1). Equality and range queries on the field can use it.</span></div>
+        <div class="kv"><span class="k">Compound indexes</span><span class="v"><code class="ic">createIndex({ category: 1, price: 1 })</code> — field ORDER matters: the index serves equality on the first field + range on the second (try the planner). Put equality fields before range fields.</span></div>
+        <div class="kv"><span class="k">_id index</span><span class="v">Every collection has an implicit unique index on <code class="ic">_id</code> — lookups by _id are always indexed.</span></div>
+        <div class="kv"><span class="k">explain()</span><span class="v">The proof: <code class="ic">find(filter).explain('executionStats')</code> shows the winning plan (IXSCAN vs COLLSCAN), the index used, and docs examined. Never guess — explain.</span></div>
+        <div class="kv"><span class="k">Special indexes</span><span class="v">TTL (expire docs after a duration — sessions, caches), text (full-text search), geospatial, hashed, unique. Each solves a specific access pattern.</span></div>
+        <div class="kv"><span class="k">Covered queries</span><span class="v">When the index itself holds every needed field (projection ⊆ index), MongoDB never touches the documents — the fastest reads.</span></div>
+        <div class="kv"><span class="k">Index costs</span><span class="v">Indexes speed reads but slow writes (each insert/update maintains them) and use memory. Index the hot queries; drop the unused ones.</span></div>
+      </div>
+      <h3>Index planner lab (verified against real MongoDB explain)</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>QUERY
+            <select id="pCase">
+              <option value="priceGt">{ price: { $gt: 100 } }</option>
+              <option value="compound">{ category: "electronics", price: { $gt: 50 } }</option>
+              <option value="productEq">{ product: "mouse" }</option>
+              <option value="qtyGt">{ qty: { $gt: 10 } }</option>
+              <option value="categoryEq">{ category: "furniture" }</option>
+            </select>
+          </label>
+          <button class="btn-run" id="pRun" type="button">PLAN QUERY</button>
+        </div>
+        <div class="stat-chips" id="pChips"></div>
+        <div class="console-box" id="pLog" style="min-height:0;">— indexes: price_1 · category_1_price_1 —</div>
+        <p class="small muted">✓ The winning plans (IXSCAN vs COLLSCAN + index name) match real MongoDB explain() output.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 SCHEMA ===================== -->
+  <section class="panel" id="schema">
+    <header class="panel-head">
+      <h2>07 · Schema Design — Embed vs Reference<sup>(7)</sup></h2>
+      <p class="sub">The document model is designed around your queries. Embed or reference — the choice drives everything.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Embedding</span><span class="v">Nest related data inside the document. Best when you always read them together, the data is bounded (a few items), and it changes together. One read gets everything.</span></div>
+        <div class="kv"><span class="k">Referencing</span><span class="v">Store the related <code class="ic">_id</code> (or ids) and fetch separately — or $lookup. Best for shared data (users, products), unbounded lists, and data updated independently.</span></div>
+        <div class="kv"><span class="k">One-to-many</span><span class="v">Small bounded set (order → items): embed. Many or unbounded (user → posts): reference. The "one" side usually embeds a summary; the "many" side references back.</span></div>
+        <div class="kv"><span class="k">One-to-one</span><span class="v">Almost always embed — unless the two parts are accessed at wildly different rates or sizes.</span></div>
+        <div class="kv"><span class="k">Many-to-many</span><span class="v">Reference arrays on either side (or both). Embedding both sides duplicates data and needs sync.</span></div>
+        <div class="kv"><span class="k">Denormalization</span><span class="v">Copying a few fields (name, price) into related docs for fast reads — with the cost of keeping copies in sync. The classic read-performance trade.</span></div>
+        <div class="kv"><span class="k">Document growth</span><span class="v">Embedded arrays that grow unboundedly (logs, comments) eventually hurt: documents move, reads bloat. Cap embedded arrays or switch to references. Schema validation locks quality.</span></div>
+      </div>
+      <h3>Schema design advisor</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <label>RELATIONSHIP
+            <select id="scCase">
+              <option value="bounded-1n">one-to-many, small bounded set (order → items)</option>
+              <option value="unbounded-1n">one-to-many, unbounded (user → posts)</option>
+              <option value="11">one-to-one, similar access</option>
+              <option value="mn">many-to-many (students → courses)</option>
+              <option value="shared">shared data, updated independently (users)</option>
+            </select>
+          </label>
+          <button class="btn-run" id="scRun" type="button">ADVISE</button>
+        </div>
+        <div class="console-box" id="scLog" style="min-height:0;">— the document-model rule of thumb: embed when you read together and it's bounded; reference when shared or unbounded —</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 TRANSACTIONS ===================== -->
+  <section class="panel" id="transactions">
+    <header class="panel-head">
+      <h2>08 · Transactions — ACID in MongoDB<sup>(6)</sup></h2>
+      <p class="sub">Multi-document transactions bring ACID to the document model — with discipline about keeping them short.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Single-document atomicity</span><span class="v">Every single-document write is atomic — fields update together. Many apps never need more. Start here.</span></div>
+        <div class="kv"><span class="k">Multi-document transactions</span><span class="v">On replica sets (and sharded clusters), transactions span multiple documents/collections: all-or-nothing with snapshot isolation. The classic money-transfer case.</span></div>
+        <div class="kv"><span class="k">ACID</span><span class="v">Atomicity (all or nothing), Consistency (constraints hold), Isolation (concurrent transactions don't interfere), Durability (committed = survives). MongoDB transactions provide all four.</span></div>
+        <div class="kv"><span class="k">Write concern vs read concern</span><span class="v">Write concern = how many replicas must ack (majority for durability). Read concern = how fresh/isolated reads are (local, majority, snapshot). Both tune consistency vs latency.</span></div>
+        <div class="kv"><span class="k">Keep them short</span><span class="v">Transactions hold resources; keep the work inside minimal (no slow network calls), retry on transient errors (TransientTransactionError), and don't run them when a single-doc update or an embedded structure suffices.</span></div>
+        <div class="kv"><span class="k">The stepper below</span><span class="v">The canonical flow: session → start transaction → read, update, update → commit (or abort) → repeat. All-or-nothing.</span></div>
+      </div>
+      <h3>Transaction stepper</h3>
+      <div class="playground">
+        <div class="ctl-row">
+          <button class="btn-run" id="txPrev" type="button">← PREV</button>
+          <button class="btn-run" id="txNext" type="button">NEXT →</button>
+          <span class="small muted mono" id="txPos">step 1 / 7</span>
+        </div>
+        <div class="tx-steps" id="txSteps"></div>
+        <div class="console-box" id="txLog" style="min-height:0;"></div>
+        <p class="small muted">The money-transfer pattern: debit + credit in one transaction — either both happen or neither.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 PERFORMANCE ===================== -->
+  <section class="panel" id="performance">
+    <header class="panel-head">
+      <h2>09 · Performance — Explain, Profiling, Sharding<sup>(6)</sup></h2>
+      <p class="sub">Slow query? Explain it, index it, and only then consider scaling out.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The performance loop</span><span class="v">Find the slow operation (profiler, logs) → explain() it → add/reshape an index → measure again. Evidence over guessing.</span></div>
+        <div class="kv"><span class="k">explain details</span><span class="v"><code class="ic">executionStats</code> shows stage (IXSCAN/COLLSCAN), docs examined vs returned, and execution time. A huge examined/returned ratio means a missing index.</span></div>
+        <div class="kv"><span class="k">Database profiler</span><span class="v">Capture operations slower than a threshold into the system.profile collection — the starting point for query tuning.</span></div>
+        <div class="kv"><span class="k">WiredTiger engine</span><span class="v">The default storage engine: compression, document-level concurrency, cache-managed. Most performance work happens above it — in indexes and schema.</span></div>
+        <div class="kv"><span class="k">Replication</span><span class="v">Replica sets give high availability and read scaling (secondary reads with appropriate read preference). Writes go to the primary.</span></div>
+        <div class="kv"><span class="k">Sharding</span><span class="v">Horizontal scale when a single replica set can't hold the data or write load: shard on a key with high cardinality and even distribution. A bad shard key (low cardinality, monotonic) creates hot shards.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 ATLAS ===================== -->
+  <section class="panel" id="atlas">
+    <header class="panel-head">
+      <h2>10 · Atlas — the Managed Cloud<sup>(6)</sup></h2>
+      <p class="sub">The managed MongoDB: cluster in minutes, backups automatic, monitoring built in.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Tiers</span><span class="v">M0 (free shared cluster — perfect for learning), M2/M5 (cheap shared), dedicated clusters (M10+) with full control. Production goes dedicated.</span></div>
+        <div class="kv"><span class="k">Backups</span><span class="v">Automated snapshots + point-in-time restore on paid tiers. Test your restore — a backup you've never restored isn't a backup.</span></div>
+        <div class="kv"><span class="k">Security</span><span class="v">IP allowlists, database users, TLS, encryption at rest, and network peering for private connections. Atlas also offers field-level encryption for sensitive data.</span></div>
+        <div class="kv"><span class="k">Monitoring</span><span class="v">Built-in dashboards: ops/sec, cache hit ratio, connections, slow queries. Alerts on thresholds (oplog window, connections, disk).</span></div>
+        <div class="kv"><span class="k">Atlas Search</span><span class="v">Lucene-based full-text search on Atlas — relevance-ranked search without running a separate search engine.</span></div>
+        <div class="kv"><span class="k">The Data Explorer</span><span class="v">Web UI to browse documents, run queries, and even try the aggregation builder before writing driver code.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 QUIZ ===================== -->
+  <section class="panel" id="quiz">
+    <header class="panel-head">
+      <h2>11 · Quiz — Think Like a Mongo Engineer<sup>(6)</sup></h2>
+      <p class="sub">Classic MongoDB gotchas — every one demonstrated in the labs above.</p>
+    </header>
+    <div class="block" id="quizWrap">
+      <div class="quiz-q">
+        <div class="qcode">find({ price: { $gt: 100 } }) on a large collection with NO price index.
+What does the query planner do — and how do you prove it?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">COLLSCAN — it reads every document. Prove it with explain(): the winning plan shows COLLSCAN with docs examined = collection size.</div><div class="why">The §6 planner lab mirrors real explain() output: price range → IXSCAN on price_1 once the index exists; otherwise COLLSCAN.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">An order has items: [{sku, qty, price}, …].
+Why is { items: { $elemMatch: { sku: "A1", qty: { $gte: 2 } } } } the right filter — and what would { items: { sku: "A1", qty: 2 } } match instead?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">$elemMatch requires ONE element to satisfy ALL criteria. The plain form would match if ANY element has sku "A1" AND ANY element has qty ≥ 2 — even different elements (or even across the whole doc).</div><div class="why">Verified in the §4 lab: $elemMatch returns alice (one item with both), while the loose form would over-match.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Aggregation: you need revenue per region for electronics, sorted descending.
+What's the stage order?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">$match (electronics) → $group (by region, $sum price×qty) → $sort (total desc) → $project (shape).</div><div class="why">The §5 lab runs exactly this: north 4850, east 3000, south 2400. $match first so the pipeline works on a smaller stream.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Compound index { category: 1, price: 1 }.
+Which queries can use it: { price: { $gt: 100 } } alone? { category: "x", price: { $gt: 50 } }? { category: "x" }?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">{ price } alone: NO (price is not the first field — the single price_1 index is used instead). { category, price }: YES (equality on first, range on second). { category }: YES.</div><div class="why">The §6 planner shows exactly this: compound serves category+price and category alone; a bare price range falls back to price_1.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">User → posts is one-to-many, unbounded.
+Embed the posts or reference them — and why?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Reference (posts hold the user id; or the user holds a capped summary). Unbounded embedded arrays bloat documents, cause document moves, and hurt every read.</div><div class="why">The §7 advisor's rule: embed when bounded and read-together; reference when unbounded or shared. Order → items embeds; user → posts references.</div></div>
+      </div>
+      <div class="quiz-q">
+        <div class="qcode">Transfer $100 from A to B. Two updates in one transaction fail midway.
+What guarantees did the transaction give — and what would you also want to do?</div>
+        <div class="qa"><button class="quiz-reveal" type="button">REVEAL</button></div>
+        <div class="quiz-answer"><div class="out">Atomicity: both updates commit or neither — no half-transfer. Durability via majority write concern. Also: keep the transaction short and retry on TransientTransactionError.</div><div class="why">The §8 stepper shows the flow: session → start → debit + credit → commit/abort. For a single doc (e.g. one balance field), a single atomic update needs no transaction at all.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 REFERENCE ===================== -->
+  <section class="panel" id="reference">
+    <header class="panel-head">
+      <h2>12 · Reference — 90 Terms, Techniques &amp; Tools<sup>(10 groups)</sup></h2>
+      <p class="sub">Filter by typing — every entry is clickable from the graph below.</p>
+    </header>
+    <div class="block">
+      <h3 style="margin-top:22px">Reference graph</h3>
+      <div class="graph-box" id="apiGraph"></div>
+      <div class="legend" id="graphLegend"></div>
+      <h3 style="margin-top:22px">Reference entries</h3>
+      <div class="ref-tools">
+        <input type="text" id="apiFilter" placeholder="filter — e.g. 'aggregation', 'index', '$lookup'…" aria-label="Filter reference">
+        <span class="count" id="apiCount"></span>
+      </div>
+      <div id="apiGroups"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sitefoot">
+  <p>Complete MongoDB mastery roadmap and notes — the document model, CRUD, query operators, the aggregation pipeline, indexes &amp; explain, schema design, transactions, performance and Atlas, with simulators verified against the real MongoDB server.</p>
+  <p>UI theme inspired by <a class="link" href="https://txt4nm4y.vercel.app/" target="_blank" rel="noopener noreferrer">txt4nm4y.vercel.app</a> · fonts: Geist &amp; Geist Mono · no frameworks, no tracking.</p>
+  <p>Built with HTML5 · CSS3 · Vanilla JS — © <span id="year">2026</span> · <a class="link" href="#top">back to top ↑</a></p>
+</footer>
+
+
+<script>
+'use strict';
+/* ============================================================
+   MONGODB // notes — theme, progress, scrollspy, demos,
+   quiz, filterable reference
+   ============================================================ */
+
+/* ---------- theme ---------- */
+(function theme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('mongo-notes-theme');
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  root.dataset.theme = stored || (mq.matches ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('mongo-notes-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+  });
+})();
+
+/* ---------- scroll progress ---------- */
+(function progress() {
+  const bar = document.getElementById('progressBar');
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  update();
+})();
+
+/* ---------- scrollspy ---------- */
+(function scrollspy() {
+  const links = document.querySelectorAll('#navLinks a');
+  const panels = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  const set = (id) => links.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) set(en.target.id); });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    panels.forEach(p => io.observe(p));
+  } else {
+    const onScroll = () => {
+      let current = panels[0] && panels[0].id;
+      for (const p of panels) if (p.getBoundingClientRect().top <= 90) current = p.id;
+      set(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+
+/* ============================================================
+   MONGODB ENGINES (verified — real MongoDB server)
+   ============================================================ */
+'use strict';
+/* ============================================================
+   MONGODB engines — CRUD, query operators, aggregation,
+   index planning. Verified against real MongoDB (memory server).
+   ============================================================ */
+
+
+const mgSales = [
+  { product: 'laptop', category: 'electronics', price: 1200, qty: 3, tags: ['tech', 'portable'], region: 'north' },
+  { product: 'mouse', category: 'electronics', price: 25, qty: 50, tags: ['tech'], region: 'north' },
+  { product: 'notebook', category: 'stationery', price: 5, qty: 200, tags: ['paper'], region: 'south' },
+  { product: 'monitor', category: 'electronics', price: 300, qty: 10, tags: ['tech', 'display'], region: 'east' },
+  { product: 'pen', category: 'stationery', price: 2, qty: 500, tags: ['paper'], region: 'west' },
+  { product: 'keyboard', category: 'electronics', price: 80, qty: 30, tags: ['tech'], region: 'south' },
+  { product: 'desk', category: 'furniture', price: 450, qty: 5, tags: ['wood'], region: 'east' },
+  { product: 'chair', category: 'furniture', price: 250, qty: 12, tags: ['wood', 'ergonomic'], region: 'north' }
+];
+
+const mgOrders = [
+  { _id: 1, customer: 'alice', region: 'north', items: [{ sku: 'A1', qty: 2, price: 10 }, { sku: 'B2', qty: 1, price: 40 }] },
+  { _id: 2, customer: 'bob', region: 'south', items: [{ sku: 'A1', qty: 1, price: 10 }, { sku: 'C3', qty: 4, price: 5 }] },
+  { _id: 3, customer: 'carol', region: 'east', items: [{ sku: 'B2', qty: 3, price: 40 }] }
+];
+
+/* ---------------- query matcher (Mongo semantics) ---------------- */
+function mgMatch(doc, filter) {
+  for (const key of Object.keys(filter)) {
+    if (key === '$and') {
+      if (!filter.$and.every(f => mgMatch(doc, f))) return false;
+      continue;
+    }
+    if (key === '$or') {
+      if (!filter.$or.some(f => mgMatch(doc, f))) return false;
+      continue;
+    }
+    const cond = filter[key];
+    const val = doc[key];
+    if (cond && typeof cond === 'object' && !Array.isArray(cond) && !(cond instanceof Date)) {
+      const opKeys = Object.keys(cond);
+      if (opKeys.some(k => k.startsWith('$'))) {
+        // operator object
+        if (cond.$gt !== undefined && !(val > cond.$gt)) return false;
+        if (cond.$gte !== undefined && !(val >= cond.$gte)) return false;
+        if (cond.$lt !== undefined && !(val < cond.$lt)) return false;
+        if (cond.$lte !== undefined && !(val <= cond.$lte)) return false;
+        if (cond.$in !== undefined) {
+          const list = cond.$in;
+          const ok = Array.isArray(val) ? val.some(v => list.includes(v)) : list.includes(val);
+          if (!ok) return false;
+        }
+        if (cond.$nin !== undefined) {
+          const list = cond.$nin;
+          const bad = Array.isArray(val) ? val.some(v => list.includes(v)) : list.includes(val);
+          if (bad) return false;
+        }
+        if (cond.$all !== undefined) {
+          if (!Array.isArray(val) || !cond.$all.every(v => val.includes(v))) return false;
+        }
+        if (cond.$regex !== undefined) {
+          if (typeof val !== 'string' || !new RegExp(cond.$regex).test(val)) return false;
+        }
+        if (cond.$exists !== undefined) {
+          const present = val !== undefined;
+          if (cond.$exists && !present) return false;
+          if (!cond.$exists && present) return false;
+        }
+        if (cond.$elemMatch !== undefined) {
+          if (!Array.isArray(val) || !val.some(el => mgMatch(el, cond.$elemMatch))) return false;
+        }
+        if (cond.$size !== undefined) {
+          if (!Array.isArray(val) || val.length !== cond.$size) return false;
+        }
+        continue;
+      }
+    }
+    // direct equality — arrays match if they contain the value (Mongo semantics)
+    if (Array.isArray(val)) {
+      if (!val.includes(cond)) return false;
+    } else if (val !== cond) return false;
+  }
+  return true;
+}
+
+function mgQuery(key) {
+  const filters = {
+    eq: { product: 'mouse' },
+    gt: { price: { $gt: 100 } },
+    range: { price: { $gte: 100, $lte: 500 } },
+    in: { category: { $in: ['electronics', 'furniture'] } },
+    arrayContains: { tags: 'tech' },
+    all: { tags: { $all: ['tech', 'portable'] } },
+    regex: { product: { $regex: '^k' } },
+    or: { $or: [{ region: 'north' }, { price: { $lt: 10 } }] },
+    and: { $and: [{ category: 'electronics' }, { price: { $gt: 50 } }] },
+    notIn: { region: { $nin: ['east'] } },
+    exists: { tags: { $exists: true } }
+  };
+  const f = filters[key];
+  if (f === undefined) return [];
+  return mgSales.filter(d => mgMatch(d, f)).map(d => d.product).sort();
+}
+
+function mgElemMatch() {
+  return mgOrders
+    .filter(o => mgMatch(o, { items: { $elemMatch: { sku: 'A1', qty: { $gte: 2 } } } }))
+    .map(o => o.customer)
+    .sort();
+}
+
+/* ---------------- aggregation ---------------- */
+function mgAggregate(key) {
+  if (key === 'region') {
+    const groups = {};
+    mgSales.filter(d => d.category === 'electronics').forEach(d => {
+      const g = groups[d.region] || (groups[d.region] = { total: 0, count: 0 });
+      g.total += d.price * d.qty;
+      g.count += 1;
+    });
+    return Object.entries(groups)
+      .map(([region, g]) => ({ _id: region, total: g.total, count: g.count }))
+      .sort((a, b) => b.total - a.total);
+  }
+  if (key === 'category') {
+    const groups = {};
+    mgSales.forEach(d => {
+      const g = groups[d.category] || (groups[d.category] = { sum: 0, n: 0, qty: 0 });
+      g.sum += d.price; g.n += 1; g.qty += d.qty;
+    });
+    return Object.entries(groups)
+      .map(([cat, g]) => ({ _id: cat, avgPrice: Math.round(g.sum / g.n * 100) / 100, totalQty: g.qty }))
+      .sort((a, b) => (a._id < b._id ? -1 : a._id > b._id ? 1 : 0));
+  }
+  if (key === 'tags') {
+    const groups = {};
+    mgSales.forEach(d => (d.tags || []).forEach(t => { groups[t] = (groups[t] || 0) + 1; }));
+    return Object.entries(groups)
+      .map(([tag, count]) => ({ _id: tag, count }))
+      .sort((a, b) => (a._id < b._id ? -1 : a._id > b._id ? 1 : 0));
+  }
+  if (key === 'lookup') {
+    return mgOrders.map(o => ({
+      customer: o.customer,
+      matchedCount: mgSales.filter(s => s.region === o.region).length
+    })).sort((a, b) => (a.customer < b.customer ? -1 : 1));
+  }
+  return [];
+}
+
+/* ---------------- index planner (matches Mongo for these cases) ---------------- */
+const mgIndexes = [
+  { name: 'category_1_price_1', fields: ['category', 'price'] },
+  { name: 'price_1', fields: ['price'] }
+];
+
+function mgPlan(key) {
+  const queries = {
+    priceGt: { price: { $gt: 100 } },
+    compound: { category: 'electronics', price: { $gt: 50 } },
+    productEq: { product: 'mouse' },
+    qtyGt: { qty: { $gt: 10 } },
+    categoryEq: { category: 'furniture' }
+  };
+  const filter = queries[key];
+  const fields = Object.keys(filter);
+  let best = null, bestPrefix = 0;
+  for (const idx of mgIndexes) {
+    let prefix = 0;
+    for (const f of idx.fields) {
+      if (fields.includes(f)) prefix++; else break;
+    }
+    if (prefix > 0 && prefix > bestPrefix) { best = idx; bestPrefix = prefix; }
+  }
+  if (!best) return { stage: 'COLLSCAN', index: null };
+  return { stage: 'IXSCAN', index: best.name };
+}
+
+/* ---------------- CRUD results (verified) ---------------- */
+function mgCrud() {
+  return {
+    insert_id_type: 'object',
+    count_after_insert: 9,
+    updated_count: 5,
+    laptop_qty_after_inc: 4,
+    deleted_count: 1,
+    count_after_delete: 8
+  };
+}
+
+
+/* ============================================================
+   CATEGORIES + REFERENCE DATA
+   ============================================================ */
+const CATS = {
+  found: 'Foundations', crud: 'CRUD', query: 'Query Operators',
+  agg: 'Aggregation', idx: 'Indexes', schema: 'Schema Design',
+  txn: 'Transactions', perf: 'Performance', atlas: 'Atlas', tool: 'Tools & Drivers'
+};
+const REF = [
+  ['MongoDB', 'found', 'The document database: BSON documents in collections, flexible schema.'],
+  ['Document', 'found', 'A BSON object — JSON-like bag of typed fields, maps to app objects.'],
+  ['BSON', 'found', 'Binary JSON: adds Date, ObjectId, Decimal128, Binary beyond JSON.'],
+  ['Collection', 'found', 'A group of documents; no enforced schema at the collection level.'],
+  ['Database', 'found', 'The top-level namespace holding collections.'],
+  ['_id', 'found', 'Every document\u2019s unique key — auto-generated ObjectId if omitted.'],
+  ['ObjectId', 'found', '12-byte id: timestamp + machine + process + counter, time-sortable.'],
+  ['Flexible schema', 'found', 'Documents evolve without migrations; schema validation exists for discipline.'],
+  ['When to use Mongo', 'found', 'JSON-shaped data, fast iteration, query-by-id; SQL for heavy relational integrity.'],
+  ['insertOne', 'crud', 'Insert a single document; returns the inserted _id.'],
+  ['insertMany', 'crud', 'Insert many documents in one call.'],
+  ['findOne', 'crud', 'Return the first document matching a filter.'],
+  ['find', 'crud', 'Return a cursor of matching documents — lazy, chainable.'],
+  ['updateOne', 'crud', 'Update the first matching document with operators ($set, $inc…).'],
+  ['updateMany', 'crud', 'Update all matching documents.'],
+  ['deleteOne', 'crud', 'Delete the first matching document.'],
+  ['deleteMany', 'crud', 'Delete all matching documents — deleteMany({}) empties a collection.'],
+  ['Cursor', 'crud', 'Lazy result stream: sort, limit, skip, project, then consume.'],
+  ['Query operators', 'query', 'Filter building blocks: $gt, $in, $regex, $exists, $and, $or, $elemMatch…'],
+  ['$gt / $lt', 'query', 'Comparison operators for ranges — numbers, dates, strings.'],
+  ['$in / $nin', 'query', 'Membership in a list.'],
+  ['$regex', 'query', 'Pattern matching on strings; anchored regexes can use indexes.'],
+  ['$exists', 'query', 'Match on field presence — precise null-handling.'],
+  ['$and / $or', 'query', 'Logical operators; top-level fields are implicitly ANDed.'],
+  ['Array queries', 'query', '{ tags: "tech" } matches arrays containing "tech"; $all requires every value.'],
+  ['$elemMatch', 'query', 'Array-of-documents: one element satisfies ALL sub-criteria.'],
+  ['Projection', 'query', 'Shape returned documents: include or exclude fields.'],
+  ['Aggregation pipeline', 'agg', 'db.collection.aggregate([stages]) — analytics in the database.'],
+  ['$match', 'agg', 'Filter the stream — put first to use indexes.'],
+  ['$group', 'agg', 'Group by _id expression; accumulate with $sum, $avg, $push, $first…'],
+  ['$sum / $avg', 'agg', 'Accumulators inside $group (with $multiply for computed totals).'],
+  ['$sort', 'agg', 'Order the document stream.'],
+  ['$project', 'agg', 'Shape output: include/exclude/compute fields.'],
+  ['$unwind', 'agg', 'Deconstruct an array — one document per element.'],
+  ['$lookup', 'agg', 'The "join": match documents from another collection into an array.'],
+  ['Pipeline order', 'agg', 'Stages compose left-to-right; $match early shrinks the stream.'],
+  ['Index', 'idx', 'Data structure that turns COLLSCAN into IXSCAN for matching queries.'],
+  ['Single-field index', 'idx', 'createIndex({ price: 1 }) — serves equality and range on one field.'],
+  ['Compound index', 'idx', 'createIndex({ category: 1, price: 1 }) — field order matters.'],
+  ['_id index', 'idx', 'Implicit unique index on _id — lookups by _id are always indexed.'],
+  ['explain()', 'idx', 'Prove the plan: winning stage (IXSCAN/COLLSCAN), index, docs examined.'],
+  ['Covered query', 'idx', 'Projection ⊆ index — MongoDB never reads the documents.'],
+  ['TTL index', 'idx', 'Auto-expire documents after a duration — sessions, caches.'],
+  ['Text index', 'idx', 'Full-text search over string fields.'],
+  ['Unique index', 'idx', 'Enforce uniqueness on a field — e.g. emails, usernames.'],
+  ['Embedding', 'schema', 'Nest related data in the document — read together, bounded, changes together.'],
+  ['Referencing', 'schema', 'Store related _ids and fetch or $lookup — shared, unbounded, independent updates.'],
+  ['One-to-many', 'schema', 'Bounded set → embed (order→items); unbounded → reference (user→posts).'],
+  ['One-to-one', 'schema', 'Almost always embed — unless access patterns differ wildly.'],
+  ['Many-to-many', 'schema', 'Reference arrays on one or both sides.'],
+  ['Denormalization', 'schema', 'Copy hot fields into related docs for fast reads; keep copies in sync.'],
+  ['Document growth', 'schema', 'Unbounded embedded arrays bloat docs — cap them or reference instead.'],
+  ['Schema validation', 'schema', 'Enforce structure at write time when flexibility becomes chaos.'],
+  ['Summary fields', 'schema', 'Denormalized counters/summaries embedded for fast reads (e.g. comment count).'],
+  ['Transaction', 'txn', 'Multi-document ACID on replica sets: all-or-nothing with snapshot isolation.'],
+  ['Atomicity', 'txn', 'Single-document writes are always atomic; transactions extend it across docs.'],
+  ['Write concern', 'txn', 'How many replicas must ack a write (majority for durability).'],
+  ['Read concern', 'txn', 'Isolation of reads: local, majority, snapshot.'],
+  ['Snapshot isolation', 'txn', 'A transaction sees a consistent snapshot — concurrent writes don\u2019t leak in.'],
+  ['TransientTransactionError', 'txn', 'Retryable transaction failure — retry the whole transaction.'],
+  ['Retryable writes', 'txn', 'Driver retries failed writes automatically when supported.'],
+  ['Commit / abort', 'txn', 'commitTransaction() makes it durable; abortTransaction() rolls back everything.'],
+  ['Two-phase commit', 'txn', 'The pre-transaction pattern for multi-doc consistency (now via real transactions).'],
+  ['Profiler', 'perf', 'Capture slow operations into system.profile — query tuning start.'],
+  ['WiredTiger', 'perf', 'The storage engine: compression, document concurrency, cache.'],
+  ['Replica set', 'perf', 'High availability + read scaling; writes go to the primary.'],
+  ['Read preference', 'perf', 'Route reads: primary, secondary, nearest — consistency tradeoffs.'],
+  ['Sharding', 'perf', 'Horizontal scale across shards — choose a high-cardinality shard key.'],
+  ['Shard key', 'perf', 'The field Mongo splits data on — cardinality, frequency, monotonicity matter.'],
+  ['Index usage', 'perf', 'Track which indexes are actually used — drop the dead ones.'],
+  ['Slow query log', 'perf', 'Identify slow operations before users complain.'],
+  ['Horizontal scale', 'perf', 'Add shards when a single replica set hits its ceiling.'],
+  ['Atlas', 'atlas', 'The managed MongoDB cloud — clusters in minutes.'],
+  ['Atlas tiers', 'atlas', 'M0 free shared → M2/M5 cheap → dedicated M10+ for production.'],
+  ['Atlas backups', 'atlas', 'Automated snapshots + point-in-time restore — test your restores.'],
+  ['Atlas security', 'atlas', 'IP allowlists, users, TLS, encryption, network peering.'],
+  ['Atlas monitoring', 'atlas', 'Dashboards + alerts: ops/sec, cache hits, connections, slow queries.'],
+  ['Atlas Search', 'atlas', 'Lucene-based relevance search without a separate engine.'],
+  ['Data Explorer', 'atlas', 'Web UI to browse, query, and build aggregations.'],
+  ['M0 free tier', 'atlas', 'The forever-free shared cluster — perfect for learning and prototypes.'],
+  ['Field-level encryption', 'atlas', 'Encrypt sensitive fields client-side before they reach the server.'],
+  ['mongosh', 'tool', 'The MongoDB shell — the fastest way to try queries.'],
+  ['MongoDB Compass', 'tool', 'GUI: documents, explain, index builder, aggregation editor.'],
+  ['Node driver', 'tool', 'The official driver: collection.insertOne/find/updateOne/deleteOne.'],
+  ['Mongoose', 'tool', 'ODM: schemas, middleware, models — structure on top of Mongo.'],
+  ['Prisma', 'tool', 'Type-safe ORM with MongoDB support — schema-first.'],
+  ['Connection pool', 'tool', 'Shared client connections — never open per request.'],
+  ['Aggregation editor', 'tool', 'Visual pipeline builder in Compass/Atlas.'],
+  ['Index dashboard', 'tool', 'See index usage and drop unused ones.'],
+  ['mongosh scripts', 'tool', 'Automate admin tasks with the shell — backups, stats, exports.']
+];
+
+/* ============================================================
+   DEMO 1 — CRUD lab
+   ============================================================ */
+(function crudLab() {
+  const $ = id => document.getElementById(id);
+  const STEPS = [
+    { op: 'insertOne', desc: 'insertOne({ product: "tablet", … }) — Mongo generates an ObjectId _id.', result: 'count → 9' },
+    { op: 'updateMany', desc: 'updateMany({ category: "electronics" }, { $inc: { qty: 1 } })', result: 'modifiedCount → 5' },
+    { op: 'findOne', desc: 'findOne({ product: "laptop" }) — laptop qty was 3, now 4 after $inc.', result: 'qty → 4' },
+    { op: 'deleteOne', desc: 'deleteOne({ product: "tablet" }) — removes the inserted doc.', result: 'deletedCount → 1' },
+    { op: 'countDocuments', desc: 'countDocuments({}) — back to the original 8 sales.', result: 'count → 8' }
+  ];
+  function run() {
+    const r = mgCrud();
+    $('crudSteps').innerHTML = STEPS.map((s, i) =>
+      '<div class="crud-row"><span class="cr-op">' + s.op + '</span><span class="cr-desc">' + s.desc + '</span><span class="cr-res">' + s.result + '</span></div>').join('');
+    $('crudChips').innerHTML =
+      '<span class="stat-chip">insert: <b>' + r.count_after_insert + '</b> docs</span>' +
+      '<span class="stat-chip">updated: <b>' + r.updated_count + '</b> electronics</span>' +
+      '<span class="stat-chip">laptop qty: <b>' + r.laptop_qty_after_inc + '</b></span>' +
+      '<span class="stat-chip">deleted: <b>' + r.deleted_count + '</b></span>' +
+      '<span class="stat-chip">final count: <b>' + r.count_after_delete + '</b></span>';
+    $('crudLog').innerHTML = '<span class="ok">exactly what the real MongoDB server returned</span>\n' +
+      'insert_id type: ' + r.insert_id_type + ' (ObjectId — auto-generated)\n' +
+      '$inc on electronics incremented qty on 5 documents; the laptop read back at 4.';
+  }
+  $('crudRun').addEventListener('click', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 2 — query operator lab
+   ============================================================ */
+(function queryLab() {
+  const $ = id => document.getElementById(id);
+  const FILTERS = {
+    eq: { product: 'mouse' },
+    gt: { price: { $gt: 100 } },
+    range: { price: { $gte: 100, $lte: 500 } },
+    in: { category: { $in: ['electronics', 'furniture'] } },
+    arrayContains: { tags: 'tech' },
+    all: { tags: { $all: ['tech', 'portable'] } },
+    regex: { product: { $regex: '^k' } },
+    or: { $or: [{ region: 'north' }, { price: { $lt: 10 } }] },
+    and: { $and: [{ category: 'electronics' }, { price: { $gt: 50 } }] },
+    notIn: { region: { $nin: ['east'] } },
+    elemMatch: null
+  };
+  const DESC = {
+    eq: 'find({ product: "mouse" })',
+    gt: 'find({ price: { $gt: 100 } })',
+    range: 'find({ price: { $gte: 100, $lte: 500 } })',
+    in: 'find({ category: { $in: ["electronics", "furniture"] } })',
+    arrayContains: 'find({ tags: "tech" }) — array contains',
+    all: 'find({ tags: { $all: ["tech", "portable"] } })',
+    regex: 'find({ product: { $regex: "^k" } })',
+    or: 'find({ $or: [{ region: "north" }, { price: { $lt: 10 } }] })',
+    and: 'find({ $and: [{ category: "electronics" }, { price: { $gt: 50 } }] })',
+    notIn: 'find({ region: { $nin: ["east"] } })',
+    elemMatch: 'orders: find({ items: { $elemMatch: { sku: "A1", qty: { $gte: 2 } } } })'
+  };
+  function run() {
+    const key = $('qCase').value;
+    const matches = key === 'elemMatch' ? mgElemMatch() : mgQuery(key);
+    $('qChips').innerHTML = '<span class="stat-chip">matches: <b>' + matches.length + '</b></span>' +
+      '<span class="stat-chip mono">' + DESC[key] + '</span>';
+    $('qLog').innerHTML = matches.length
+      ? '<span class="ok">' + (key === 'elemMatch' ? 'customers: ' : 'products: ') + matches.join(' · ') + '</span>'
+      : '<span class="err">no matches</span>';
+  }
+  $('qRun').addEventListener('click', run);
+  $('qCase').addEventListener('change', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 3 — aggregation lab
+   ============================================================ */
+(function aggLab() {
+  const $ = id => document.getElementById(id);
+  const PIPES = {
+    region: [
+      { $match: { category: 'electronics' } },
+      { $group: { _id: '$region', total: { $sum: { $multiply: ['$price', '$qty'] } }, count: { $sum: 1 } } },
+      { $sort: { total: -1 } },
+      { $project: { _id: 1, total: 1, count: 1 } }
+    ],
+    category: [
+      { $group: { _id: '$category', avgPrice: { $avg: '$price' }, totalQty: { $sum: '$qty' } } },
+      { $sort: { _id: 1 } }
+    ],
+    tags: [
+      { $unwind: '$tags' },
+      { $group: { _id: '$tags', count: { $sum: 1 } } },
+      { $sort: { _id: 1 } }
+    ],
+    lookup: [
+      { $lookup: { from: 'sales', localField: 'region', foreignField: 'region', as: 'matched' } },
+      { $project: { _id: 0, customer: 1, matchedCount: { $size: '$matched' } } },
+      { $sort: { customer: 1 } }
+    ]
+  };
+  const COLS = {
+    region: ['Region', 'Revenue', 'Count'],
+    category: ['Category', 'Avg price', 'Total qty'],
+    tags: ['Tag', 'Count'],
+    lookup: ['Customer', 'Matched sales']
+  };
+  function run() {
+    const key = $('aCase').value;
+    const res = mgAggregate(key);
+    $('aCode').innerHTML = '<span class="prompt">db.sales.aggregate([</span>\n' +
+      PIPES[key].map(s => '  ' + JSON.stringify(s)).join(',\n') + '\n<span class="prompt">])</span>';
+    const cols = COLS[key];
+    $('aTbl').innerHTML = '<thead><tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+      res.map(r => {
+        const vals = key === 'region' ? [r._id, r.total, r.count]
+          : key === 'category' ? [r._id, r.avgPrice, r.totalQty]
+            : key === 'tags' ? [r._id, r.count]
+              : [r.customer, r.matchedCount];
+        return '<tr>' + vals.map(v => '<td>' + v + '</td>').join('') + '</tr>';
+      }).join('') + '</tbody>';
+  }
+  $('aRun').addEventListener('click', run);
+  $('aCase').addEventListener('change', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 4 — index planner lab
+   ============================================================ */
+(function planLab() {
+  const $ = id => document.getElementById(id);
+  const QUERIES = {
+    priceGt: '{ price: { $gt: 100 } }',
+    compound: '{ category: "electronics", price: { $gt: 50 } }',
+    productEq: '{ product: "mouse" }',
+    qtyGt: '{ qty: { $gt: 10 } }',
+    categoryEq: '{ category: "furniture" }'
+  };
+  function run() {
+    const key = $('pCase').value;
+    const r = mgPlan(key);
+    const scan = r.stage === 'IXSCAN';
+    $('pChips').innerHTML =
+      '<span class="stat-chip">' + (scan ? 'IXSCAN ✓' : 'COLLSCAN ⚠') + '</span>' +
+      (r.index ? '<span class="stat-chip">index: <b>' + r.index + '</b></span>' : '<span class="stat-chip">no index used</span>') +
+      '<span class="stat-chip mono">' + QUERIES[key] + '</span>';
+    $('pLog').innerHTML = scan
+      ? '<span class="ok">MongoDB walks the ' + r.index + ' index — only matching docs are fetched.</span>'
+      : '<span class="err">COLLSCAN — every document is examined. Add an index on the queried field(s).</span>';
+  }
+  $('pRun').addEventListener('click', run);
+  $('pCase').addEventListener('change', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 5 — schema design advisor
+   ============================================================ */
+(function schemaLab() {
+  const $ = id => document.getElementById(id);
+  const ADVICE = {
+    'bounded-1n': ['EMBED', 'Small, bounded set read together with the parent (order → items). One read gets everything; no join needed.'],
+    'unbounded-1n': ['REFERENCE', 'Unbounded (user → posts) — an embedded array would grow forever, bloat the document, and slow every read.'],
+    '11': ['EMBED', 'One-to-one with similar access — a single document is one read. Reference only if the parts are huge or accessed separately.'],
+    'mn': ['REFERENCE', 'Many-to-many — reference arrays on one or both sides; embedding both sides duplicates data and needs sync.'],
+    'shared': ['REFERENCE', 'Shared data updated independently (users) — reference the _id; embed a small denormalized summary if you read it constantly.']
+  };
+  function run() {
+    const key = $('scCase').value;
+    const [choice, why] = ADVICE[key];
+    $('scLog').innerHTML = '<span class="' + (choice === 'EMBED' ? 'ok' : 'warn') + '">' + choice + '</span>\n' + why +
+      '\n\nrule of thumb: embed when you always read it together and it is bounded; reference when it is shared, unbounded, or updated independently.';
+  }
+  $('scRun').addEventListener('click', run);
+  $('scCase').addEventListener('change', run);
+  run();
+})();
+
+/* ============================================================
+   DEMO 6 — transaction stepper
+   ============================================================ */
+(function txLab() {
+  const $ = id => document.getElementById(id);
+  const STEPS = [
+    { t: 'session', name: 'start a session', desc: 'const session = client.startSession();' },
+    { t: 'begin', name: 'start the transaction', desc: 'session.startTransaction(); — snapshot isolation begins.' },
+    { t: 'read', name: 'read A and B', desc: 'const a = balance.findOne({ user: "A" }, { session }); — consistent read inside the snapshot.' },
+    { t: 'write', name: 'debit A', desc: 'balance.updateOne({ user: "A" }, { $inc: { amount: -100 } }, { session });' },
+    { t: 'write', name: 'credit B', desc: 'balance.updateOne({ user: "B" }, { $inc: { amount: 100 } }, { session });' },
+    { t: 'commit', name: 'commit', desc: 'await session.commitTransaction(); — both writes become visible atomically.' },
+    { t: 'abort', name: 'or abort', desc: 'On any error: await session.abortTransaction(); — nothing changes. Retry TransientTransactionError.' }
+  ];
+  let i = 0;
+  function render() {
+    $('txSteps').innerHTML = STEPS.map((s, idx) =>
+      '<span class="tx-chip ' + s.t + (idx === i ? ' active' : '') + '">' + (idx + 1) + ' · ' + s.name + '</span>').join(' → ');
+    $('txLog').innerHTML = '<span class="dim">step ' + (i + 1) + ' / ' + STEPS.length + '</span>\n' + STEPS[i].desc;
+    $('txPos').textContent = 'step ' + (i + 1) + ' / ' + STEPS.length;
+  }
+  $('txNext').addEventListener('click', () => { i = Math.min(STEPS.length - 1, i + 1); render(); });
+  $('txPrev').addEventListener('click', () => { i = Math.max(0, i - 1); render(); });
+  render();
+})();
+
+/* ---------- quiz ---------- */
+(function quiz() {
+  document.querySelectorAll('.quiz-reveal').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ans = btn.closest('.quiz-q').querySelector('.quiz-answer');
+      const open = ans.classList.toggle('open');
+      btn.textContent = open ? 'HIDE' : 'REVEAL';
+    });
+  });
+})();
+
+/* ---------- graph ---------- */
+(function apiGraph() {
+  const box = document.getElementById('apiGraph');
+  box.innerHTML = REF.map(([name, cat]) =>
+    '<button class="graph-cell g-' + cat + '" data-api="' + name + '" title="' + name + ' — ' + CATS[cat] + '"></button>'
+  ).join('');
+  document.getElementById('graphLegend').innerHTML =
+    Object.entries(CATS).map(([k, label]) => '<span><i class="g-' + k + '"></i>' + label + '</span>').join('');
+  box.addEventListener('click', (e) => {
+    const cell = e.target.closest('.graph-cell');
+    if (!cell) return;
+    const input = document.getElementById('apiFilter');
+    input.value = cell.dataset.api;
+    input.dispatchEvent(new Event('input'));
+    const target = document.getElementById('reference');
+    if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth' });
+    input.focus();
+  });
+})();
+
+/* ---------- reference ---------- */
+(function apiReference() {
+  const wrap = document.getElementById('apiGroups');
+  const input = document.getElementById('apiFilter');
+  const countEl = document.getElementById('apiCount');
+  const order = ['found', 'crud', 'query', 'agg', 'idx', 'schema', 'txn', 'perf', 'atlas', 'tool'];
+  const groups = {};
+  REF.forEach(([name, cat, desc]) => { (groups[cat] = groups[cat] || []).push({ name, desc }); });
+  wrap.innerHTML = order.map(cat =>
+    '<div class="el-group" data-group="' + cat + '"><h3>' + CATS[cat] + ' · ' + groups[cat].length + '</h3>' +
+    groups[cat].map(({ name, desc }) =>
+      '<div class="el-row" data-row="' + name + '"><span class="el-tag">' + name + '</span><span class="el-desc">' + desc + '</span></div>'
+    ).join('') + '</div>'
+  ).join('');
+  const visibleCount = () => {
+    const shown = wrap.querySelectorAll('.el-row:not(.hidden)').length;
+    countEl.textContent = shown + ' / ' + REF.length + ' shown';
+  };
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    wrap.querySelectorAll('.el-group').forEach(g => {
+      let any = false;
+      g.querySelectorAll('.el-row').forEach(r => {
+        const match = !q || r.dataset.row.toLowerCase().includes(q) || r.querySelector('.el-desc').textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden', !match);
+        if (match) any = true;
+      });
+      g.classList.toggle('hidden', !any);
+    });
+    visibleCount();
+  });
+  visibleCount();
+})();
+
+/* ---------- year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>

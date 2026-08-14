@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete Node.js reference notes — runtime &amp; event loop, async patterns, modules, core APIs, streams, HTTP, npm, concurrency, debugging, security and production. Single-file notes page with live demos.">
+<meta name="theme-color" content="#09090b">
+<title>Node.js // Complete Reference Notes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2309090b'/><text x='50' y='70' font-size='52' text-anchor='middle' fill='%23339933' font-family='monospace' font-weight='bold'>&gt;_</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Node.js // Complete Reference Notes
+   UI theme inspired by txt4nm4y.vercel.app
+   (zinc palette, Geist + Geist Mono, screen-line panels)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root, [data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #71717b;
+  --edge: #27272a;
+  --edge-strong: #3f3f46;
+  --ring: #9f9fa9;
+  --sel-bg: rgba(250, 250, 250, .20);
+
+  --code-c: #71717b; --code-t: #7dd3fc; --code-a: #86efac;
+  --code-s: #fde68a; --code-f: #fda4af; --code-p: var(--foreground);
+
+  --g-fs: #39d353;    --g-path: #60a5fa;  --g-http: #2dd4bf;
+  --g-stream: #c084fc; --g-async: #fb923c; --g-proc: #f472b6;
+  --g-crypto: #facc15; --g-misc: #71717b;
+}
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --edge: #e4e4e7;
+  --edge-strong: #d4d4d8;
+  --ring: #a1a1aa;
+  --sel-bg: rgba(9, 9, 11, .12);
+
+  --code-c: #71717b; --code-t: #0369a1; --code-a: #15803d;
+  --code-s: #b45309; --code-f: #be123c; --code-p: var(--foreground);
+
+  --g-fs: #1a7f37;    --g-path: #2563eb; --g-http: #0d9488;
+  --g-stream: #7c3aed; --g-async: #ea580c; --g-proc: #db2777;
+  --g-crypto: #a16207; --g-misc: #a1a1aa;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+
+::selection { background: var(--sel-bg); }
+
+.mono, code, pre, kbd, .el-tag { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+a { color: inherit; }
+.link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--muted-foreground); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.link:hover { text-decoration-color: var(--foreground); }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
+
+#progressBar { position: fixed; top: 0; left: 0; height: 5px; width: 0%; background: var(--foreground); z-index: 200; transition: width .05s linear; }
+
+/* ---------- header ---------- */
+.sitehead {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 48px; padding: 0 8px;
+  border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.sitehead .logo { font-family: "Geist Mono", monospace; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sitehead .logo .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--g-fs); display: inline-block; }
+.sitehead .logo .slash { color: var(--muted-foreground); }
+.nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; justify-content: center; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--foreground); background: var(--muted); }
+.nav-links a.active { color: var(--foreground); background: var(--muted); }
+.theme-btn {
+  flex-shrink: 0; width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--muted); color: var(--foreground);
+  border: 1px solid var(--edge); border-radius: 8px; cursor: pointer;
+  transition: border-color .2s, transform .15s;
+}
+.theme-btn:hover { border-color: var(--edge-strong); transform: translateY(-1px); }
+.theme-btn svg { width: 15px; height: 15px; }
+[data-theme="dark"] .icon-sun { display: block; } [data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; } [data-theme="light"] .icon-moon { display: block; }
+
+/* ---------- layout shell ---------- */
+.main { padding: 0 8px; }
+.panel { position: relative; border-left: 1px solid var(--edge); border-right: 1px solid var(--edge); }
+.panel::before, .panel::after { content: ""; position: absolute; left: -100vw; width: 200vw; height: 1px; background: var(--edge); z-index: -1; }
+.panel::before { top: 0; } .panel::after { bottom: 0; }
+
+.panel-head { position: relative; padding: 18px 16px 14px; border-bottom: 1px solid var(--edge); }
+.panel-head::after { content: ""; display: block; height: 8px; margin-top: 12px; background: repeating-linear-gradient(315deg, var(--edge) 0, var(--edge) 1px, transparent 1px, transparent 10px); opacity: .85; }
+.panel-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; line-height: 1.1; }
+.panel-head h2 sup { font-family: "Geist Mono", monospace; font-size: 13px; font-weight: 500; color: var(--muted-foreground); margin-left: 6px; user-select: none; }
+.panel-head .sub { margin-top: 8px; font-size: 13.5px; color: var(--muted-foreground); max-width: 62ch; }
+.panel-body { padding: 16px; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; flex-direction: column; gap: 14px; padding: 34px 16px 30px; }
+.hero .kicker { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--g-fs); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.hero .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--g-fs); }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; letter-spacing: -.03em; line-height: 1.02; }
+.hero h1 .slash { color: var(--muted-foreground); }
+.hero .tagline { font-family: "Geist Mono", monospace; font-size: 13px; color: var(--muted-foreground); max-width: 60ch; }
+.hero p.lede { max-width: 62ch; color: var(--foreground); opacity: .85; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+.stat { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px; }
+.stat .n { font-family: "Geist Mono", monospace; font-size: 20px; font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 11px; color: var(--muted-foreground); font-family: "Geist Mono", monospace; margin-top: 2px; }
+
+/* ---------- TOC ---------- */
+.toc { display: flex; flex-direction: column; }
+.toc a { display: flex; align-items: baseline; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--edge); text-decoration: none; transition: background .15s; }
+.toc a:last-child { border-bottom: none; }
+.toc a:hover { background: var(--muted); }
+.toc .no { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); width: 26px; flex-shrink: 0; }
+.toc .t { font-weight: 500; font-size: 14.5px; }
+.toc .c { margin-left: auto; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); flex-shrink: 0; }
+
+/* ---------- content ---------- */
+.block { padding: 12px 16px 16px; }
+.block > * + * { margin-top: 12px; }
+.block p { max-width: 72ch; }
+.block h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; margin-top: 20px; }
+.block h3:first-child { margin-top: 0; }
+.block h3 + * { margin-top: 8px; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12.5px; }
+
+.dl { display: flex; flex-direction: column; }
+.kv { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--edge); }
+.kv:last-child { border-bottom: none; }
+.kv .k { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .05em; color: var(--muted-foreground); text-transform: uppercase; }
+.kv .v { font-size: 14.5px; max-width: 72ch; }
+.kv .v strong { font-weight: 600; }
+.dl .kv .k { text-transform: none; font-size: 13px; color: var(--foreground); font-weight: 500; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+@media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+
+code.ic { background: var(--muted); border: 1px solid var(--edge); border-radius: 5px; padding: 1px 6px; font-size: .88em; white-space: nowrap; }
+.el-tag { background: var(--muted); border: 1px solid var(--edge); border-radius: 6px; padding: 3px 8px; font-size: 12px; color: var(--code-t); white-space: nowrap; }
+
+.codeblock { background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+.codeblock .cb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--edge); font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.codeblock .cb-head .dots { display: inline-flex; gap: 5px; }
+.codeblock .cb-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge-strong); display: inline-block; }
+.codeblock pre { padding: 14px 16px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.6; color: var(--foreground); tab-size: 2; }
+.cb-com { color: var(--code-c); font-style: italic; }
+.cb-tag { color: var(--code-t); }
+.cb-attr { color: var(--code-a); }
+.cb-str { color: var(--code-s); }
+.cb-fn { color: var(--code-f); }
+.cb-pun { color: var(--code-p); }
+
+pre.ascii { font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.5; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; overflow-x: auto; color: var(--code-a); }
+pre.ascii .dim { color: var(--muted-foreground); }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
+table.ref { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+table.ref th, table.ref td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+table.ref th { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; background: var(--muted); }
+table.ref tr:last-child td { border-bottom: none; }
+table.ref td code { color: var(--code-t); font-size: 12.5px; white-space: nowrap; }
+table.ref td:first-child { white-space: nowrap; }
+
+.note { display: flex; gap: 10px; background: var(--muted); border: 1px solid var(--edge); border-left: 3px solid var(--g-async); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+.note .nt { font-family: "Geist Mono", monospace; font-size: 11px; color: var(--g-async); font-weight: 600; text-transform: uppercase; flex-shrink: 0; }
+.note p { max-width: 72ch; }
+
+/* ---------- playground / console ---------- */
+.playground { display: flex; flex-direction: column; gap: 12px; background: var(--muted); border: 1px solid var(--edge); border-radius: 12px; padding: 16px; }
+.console-box {
+  background: var(--background); border: 1px solid var(--edge); border-radius: 10px;
+  font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.7;
+  padding: 12px 14px; min-height: 120px; max-height: 260px; overflow-y: auto;
+  color: var(--foreground); white-space: pre-wrap;
+}
+.console-box .ok { color: var(--g-fs); }
+.console-box .warn { color: var(--g-async); }
+.console-box .dim { color: var(--muted-foreground); }
+.console-box .arrow { color: var(--g-path); }
+
+.btn-run {
+  align-self: flex-start;
+  font-family: "Geist Mono", monospace; font-size: 12px; font-weight: 600;
+  background: var(--g-fs); color: #09090b;
+  border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+  transition: transform .1s, filter .15s;
+}
+.btn-run:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-run:active { transform: translateY(0); }
+.btn-run.secondary { background: var(--edge-strong); color: var(--foreground); }
+
+/* event loop ring */
+.el-ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.el-ring { position: relative; width: 300px; height: 300px; border: 1.5px dashed var(--edge-strong); border-radius: 50%; }
+.el-phase {
+  position: absolute; top: 50%; left: 50%;
+  font-family: "Geist Mono", monospace; font-size: 10.5px;
+  color: var(--muted-foreground); text-align: center;
+  padding: 5px 8px; border: 1px solid var(--edge); border-radius: 8px;
+  background: var(--muted); white-space: nowrap;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.el-phase.active { background: var(--g-fs); color: #09090b; border-color: var(--g-fs); font-weight: 600; }
+.el-dot {
+  position: absolute; top: 50%; left: 50%;
+  width: 14px; height: 14px; margin: -7px;
+  background: var(--foreground); border-radius: 50%;
+  transition: transform .6s cubic-bezier(.6, .05, .3, 1);
+}
+.el-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; font-family: "Geist Mono", monospace; }
+.el-center b { display: block; font-size: 15px; color: var(--foreground); }
+.el-center span { font-size: 9.5px; color: var(--muted-foreground); }
+.el-log { width: 100%; }
+.el-ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* path explorer */
+.path-out { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.path-out .po { background: var(--background); border: 1px solid var(--edge); border-radius: 8px; padding: 8px 10px; }
+.path-out .po b { display: block; font-family: "Geist Mono", monospace; font-size: 10px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; }
+.path-out .po span { font-family: "Geist Mono", monospace; font-size: 12.5px; word-break: break-all; }
+@media (max-width: 720px) { .path-out { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- graph ---------- */
+.graph-box { display: flex; flex-wrap: wrap; gap: 3px; }
+.graph-cell { width: 11px; height: 11px; border-radius: 2px; border: none; padding: 0; cursor: pointer; transition: transform .1s; }
+.graph-cell:hover { transform: scale(1.45); z-index: 2; }
+.g-fs { background: var(--g-fs); } .g-path { background: var(--g-path); }
+.g-http { background: var(--g-http); } .g-stream { background: var(--g-stream); }
+.g-async { background: var(--g-async); } .g-proc { background: var(--g-proc); }
+.g-crypto { background: var(--g-crypto); } .g-misc { background: var(--g-misc); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-family: "Geist Mono", monospace; font-size: 11px; color: var(--muted-foreground); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* ---------- reference ---------- */
+.ref-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.ref-tools input { flex: 1; min-width: 200px; background: var(--muted); color: var(--foreground); border: 1px solid var(--edge); border-radius: 8px; padding: 9px 12px; font-family: "Geist Mono", monospace; font-size: 12.5px; }
+.ref-tools input:focus { outline: 2px solid var(--ring); outline-offset: 1px; border-color: transparent; }
+.ref-tools .count { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+.el-group h3 { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); font-weight: 500; padding: 10px 2px 6px; border-bottom: 1px solid var(--edge); margin-top: 18px; }
+.el-group h3:first-child { margin-top: 0; }
+.el-row { display: grid; grid-template-columns: 230px 1fr; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--edge); align-items: baseline; }
+.el-row:last-child { border-bottom: none; }
+.el-row .el-tag { font-size: 12.5px; color: var(--code-t); white-space: nowrap; }
+.el-row .el-desc { font-size: 13.5px; }
+.el-row.hidden { display: none; }
+.el-group.hidden { display: none; }
+@media (max-width: 640px) { .el-row { grid-template-columns: 1fr; gap: 2px; } }
+
+hr.sep { border: none; border-top: 1px solid var(--edge); margin: 16px 0; }
+
+.sitefoot { padding: 28px 16px 40px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.sitefoot p { font-family: "Geist Mono", monospace; font-size: 12px; color: var(--muted-foreground); max-width: 60ch; }
+.sitefoot a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+
+@media print {
+  .sitehead, #progressBar, .nav-links, .toc, .playground { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel { border-color: #d4d4d8; }
+  .panel::before, .panel::after { display: none; }
+  .codeblock, .tbl-wrap { border-color: #d4d4d8; break-inside: avoid; }
+}
+
+@media (max-width: 720px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .panel-head h2 { font-size: 24px; }
+  .hero h1 { font-size: 36px; }
+  .sitehead { height: auto; padding: 8px; flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+/* ============================================================
+   RESPONSIVE — all devices (universal patch)
+   ============================================================ */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .main { padding: 0 6px; }
+  .hero .kicker { font-size: 11px; }
+  .hero .tagline { font-size: 12px; }
+  .toc .c { display: none; }
+  .ref-tools input { flex: 1 1 100%; min-width: 0; }
+  .rm-step { padding: 13px 12px 13px 50px; }
+  .rm-step::before { left: 10px; width: 26px; height: 26px; font-size: 11px; }
+  .rm-step::after { left: 22px; }
+  .tbl-wrap, .console-box { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  button, .btn, .chip, .swatch, a { touch-action: manipulation; }
+}
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; }
+  .nav-links a { font-size: 11px; padding: 6px 7px; }
+  .btn-run { padding: 8px 13px; font-size: 11.5px; }
+  .ctl-row input, .ctl-row select, .ref-tools input { max-width: 100% !important; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 30px; }
+  .panel-head h2 { font-size: 21px; }
+  .panel-head h2 sup { font-size: 10px; }
+  .ctl-row { gap: 8px 10px; }
+  .ctl-row label { width: 100%; flex-wrap: wrap; }
+  .ctl-row input, .ctl-row select { flex: 1 1 auto; min-width: 0; width: 100% !important; }
+  input[type="text"], input[type="number"], input[type="search"], input[type="email"], select { max-width: 100% !important; }
+  .console-box { max-height: 220px; }
+  .graph-cell { width: 11px; height: 11px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 26px; }
+  .stat .n { font-size: 16px; }
+  .stat .l { font-size: 10px; }
+  .nav-links a { padding: 5px 6px; font-size: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="sitehead">
+  <a class="logo" href="#top"><span class="dot"></span>NODE<span class="slash">//</span>JS</a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <a href="#foundations" data-target="foundations">Foundations</a>
+    <a href="#eventloop" data-target="eventloop">Event Loop</a>
+    <a href="#async" data-target="async">Async</a>
+    <a href="#modules" data-target="modules">Modules</a>
+    <a href="#core" data-target="core">Core APIs</a>
+    <a href="#fs" data-target="fs">File System</a>
+    <a href="#streams" data-target="streams">Streams</a>
+    <a href="#http" data-target="http">HTTP</a>
+    <a href="#npm" data-target="npm">npm</a>
+    <a href="#process" data-target="process">Process</a>
+    <a href="#errors" data-target="errors">Errors</a>
+    <a href="#concurrency" data-target="concurrency">Concurrency</a>
+    <a href="#debug" data-target="debug">Debug &amp; Test</a>
+    <a href="#security" data-target="security">Security</a>
+    <a href="#production" data-target="production">Production</a>
+    <a href="#reference" data-target="reference">Reference</a>
+  </nav>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle dark / light theme" title="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main class="main" id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="panel" id="overview">
+    <div class="hero">
+      <span class="kicker">REFERENCE · STUDY NOTES · 2026</span>
+      <h1>NODE<span class="slash">//</span>JS<br>The Complete Notes</h1>
+      <p class="tagline">One page. The runtime, the event loop, every core API and the patterns that matter.</p>
+      <p class="lede">Node.js is a <strong>JavaScript runtime built on Chrome's V8 engine</strong>, created by Ryan Dahl in 2009 to run JS outside the browser. Its non-blocking, event-driven I/O model — powered by the libuv thread pool — lets one process serve thousands of connections. Today Node is the backbone of server-side JavaScript, tooling, and the npm ecosystem (the world's largest package registry).</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n">40+</div><div class="l">CORE MODULES</div></div>
+        <div class="stat"><div class="n">10</div><div class="l">EVENT LOOP PHASES</div></div>
+        <div class="stat"><div class="n">1.3M+</div><div class="l">NPM PACKAGES</div></div>
+        <div class="stat"><div class="n">LTS</div><div class="l">EVEN YEARS · ACTIVE 30 MO</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOC ===================== -->
+  <section class="panel" id="toc">
+    <header class="panel-head">
+      <h2>Contents<sup>(16)</sup></h2>
+      <p class="sub">Jump straight to any section.</p>
+    </header>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#foundations"><span class="no">01</span><span class="t">Foundations — what Node is</span><span class="c">7 topics</span></a>
+      <a href="#eventloop"><span class="no">02</span><span class="t">The event loop</span><span class="c">+ live visualizer</span></a>
+      <a href="#async"><span class="no">03</span><span class="t">Async patterns: callbacks → promises → async/await</span><span class="c">+ ordering demo</span></a>
+      <a href="#modules"><span class="no">04</span><span class="t">Modules — CommonJS &amp; ESM</span><span class="c">8 topics</span></a>
+      <a href="#core"><span class="no">05</span><span class="t">Core modules overview</span><span class="c">20 modules</span></a>
+      <a href="#fs"><span class="no">06</span><span class="t">File system deep dive</span><span class="c">12 APIs</span></a>
+      <a href="#streams"><span class="no">07</span><span class="t">Streams &amp; buffers</span><span class="c">8 topics</span></a>
+      <a href="#http"><span class="no">08</span><span class="t">HTTP &amp; web servers</span><span class="c">9 topics</span></a>
+      <a href="#npm"><span class="no">09</span><span class="t">npm &amp; tooling</span><span class="c">12 commands</span></a>
+      <a href="#process"><span class="no">10</span><span class="t">Process, globals &amp; env</span><span class="c">8 topics</span></a>
+      <a href="#errors"><span class="no">11</span><span class="t">Error handling</span><span class="c">7 patterns</span></a>
+      <a href="#concurrency"><span class="no">12</span><span class="t">Concurrency: worker_threads &amp; cluster</span><span class="c">6 topics</span></a>
+      <a href="#debug"><span class="no">13</span><span class="t">Debugging &amp; testing</span><span class="c">7 topics</span></a>
+      <a href="#security"><span class="no">14</span><span class="t">Security</span><span class="c">8 rules</span></a>
+      <a href="#production"><span class="no">15</span><span class="t">Production &amp; performance</span><span class="c">8 topics</span></a>
+      <a href="#reference"><span class="no">16</span><span class="t">API, globals, npm &amp; CLI reference</span><span class="c">interactive</span></a>
+    </nav>
+  </section>
+
+  <!-- ===================== 01 FOUNDATIONS ===================== -->
+  <section class="panel" id="foundations">
+    <header class="panel-head">
+      <h2>01 · Foundations<sup>(7)</sup></h2>
+      <p class="sub">What Node.js is, what it runs on, and the mental model that matters.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Definition</span><span class="v">Node.js is a <strong>cross-platform JavaScript runtime</strong> — V8 (Google's JS engine) + libuv (C async-I/O library) + a set of built-in modules (fs, http, path…). It executes JS <em>outside the browser</em>, on the server, in CLIs, and in build tooling.</span></div>
+        <div class="kv"><span class="k">History in 60 seconds</span><span class="v">2009 Ryan Dahl releases Node (libuv adopted 2011) → npm 2010 → Node.js Foundation 2015 → merged with JS Foundation 2019 → OpenJS Foundation. <strong>Versioning:</strong> even-numbered majors are LTS (18, 20, 22, 24…), odd are current. LTS = 30 months of active+maintenance support. As of 2026, Node 22/24 LTS are the safe bets.</span></div>
+        <div class="kv"><span class="k">The core mental model</span><span class="v">Node is <strong>single-threaded JS</strong> with <strong>non-blocking I/O</strong>. Long operations (disk, network, timers) are delegated to the OS/libuv thread pool; the JS thread keeps running and gets results via callbacks. One thread + event loop = massive concurrency without threads or locks. CPU-bound work blocks the loop — that's what worker threads are for (section 12).</span></div>
+        <div class="kv"><span class="k">What Node is good at</span><span class="v">I/O-bound servers (APIs, realtime, proxies), CLIs &amp; build tools (webpack, vite, eslint), serverless functions, microservices, full-stack JS (one language end-to-end), and acting as a scripting layer over files/processes.</span></div>
+        <div class="kv"><span class="k">What Node is not</span><span class="v">Not a web server framework (that's Express/Fastify/Hono on top) · not great for raw CPU/GPU crunching (use worker threads or other runtimes) · not a browser — <code class="ic">window, document, DOM</code> don't exist; <code class="ic">globalThis</code> and <code class="ic">process</code> do.</span></div>
+        <div class="kv"><span class="k">Alternatives</span><span class="v">Bun (fast, all-in-one), Deno (secure, modern, TS-native) — both Node-compatible-ish. Node remains the default: biggest ecosystem, most mature, most deployed.</span></div>
+        <div class="kv"><span class="k">First program</span><span class="v">Save <code class="ic">server.js</code>, run with <code class="ic">node server.js</code> (or <code class="ic">node --watch server.js</code> to auto-restart). The REPL (<code class="ic">node</code> with no args) is a scratchpad; <code class="ic">node -e "…"</code> runs inline code.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>hello, server</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">// server.js — the classic first program
+const http = require('node:http');
+
+const server = http.createServer((req, res) =&gt; {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello, Node!\n');
+});
+
+server.listen(3000, () =&gt; {
+  console.log('listening on http://localhost:3000');
+});
+// run:  node server.js</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 EVENT LOOP ===================== -->
+  <section class="panel" id="eventloop">
+    <header class="panel-head">
+      <h2>02 · The Event Loop<sup>(10)</sup></h2>
+      <p class="sub">The heart of Node: how one thread handles everything. Animated visualizer below.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">What it is</span><span class="v">A <strong>single-threaded loop</strong> that processes phases of callback queues, run by libuv. The loop lives as long as there is work to do; when all queues are empty and nothing is pending, the process exits.</span></div>
+        <div class="kv"><span class="k">The six phases (in order)</span><span class="v"><strong>1. timers</strong> — <code class="ic">setTimeout / setInterval</code> callbacks whose time is up · <strong>2. pending callbacks</strong> — deferred I/O callbacks (e.g. errors from the OS) · <strong>3. idle / prepare</strong> — internal bookkeeping · <strong>4. poll</strong> — retrieve new I/O events; executes I/O callbacks; waits for work · <strong>5. check</strong> — <code class="ic">setImmediate</code> callbacks · <strong>6. close callbacks</strong> — e.g. <code class="ic">socket.on('close')</code>. Between every phase, <strong>microtasks</strong> and <code class="ic">process.nextTick</code> run.</span></div>
+        <div class="kv"><span class="k">Microtasks vs macrotasks</span><span class="v"><strong>Microtasks</strong>: <code class="ic">Promise.then/catch/finally</code>, <code class="ic">queueMicrotask</code>, <code class="ic">async/await</code> continuations. <strong>Macrotasks</strong>: timers, I/O, <code class="ic">setImmediate</code>. Microtasks drain <em>after each macrotask and between phases</em> — a promise chain can starve timers. <code class="ic">process.nextTick</code> is not a microtask either — it runs <strong>before</strong> everything else on each phase boundary (use sparingly; <code class="ic">queueMicrotask</code> is the safer default).</span></div>
+        <div class="kv"><span class="k">setImmediate vs setTimeout(…, 0)</span><span class="v">In the main module, their order is non-deterministic (depends on loop entry timing). Inside an I/O callback, <code class="ic">setImmediate</code> always runs first (check phase follows poll). Don't rely on either for ordering — use promises or explicit sequencing.</span></div>
+        <div class="kv"><span class="k">Blocking the loop</span><span class="v">Any synchronous CPU work (big loops, JSON.stringify of huge objects, crypto) <strong>freezes every other request</strong>. Measure with <code class="ic">--cpu-prof</code> / <code class="ic">process.hrtime</code> / the perf_hooks monitor; offload to workers or break into chunks with <code class="ic">setImmediate</code>.</span></div>
+        <div class="kv"><span class="k">Why it scales</span><span class="v">While waiting on disk/network, the thread isn't idle — it serves other requests. No per-connection thread (the Apache/C10k problem) means thousands of concurrent connections on modest hardware. The cost: you must never write blocking code on the hot path.</span></div>
+        <div class="kv"><span class="k">Process lifecycle</span><span class="v"><code class="ic">node app.js</code> → module loads → sync code runs → loop starts → pending handles keep it alive → loop drains → <code class="ic">process.on('exit')</code> → bye. An open server, timer, or active request keeps the process alive; an unref'd handle (<code class="ic">timer.unref()</code>) doesn't.</span></div>
+        <div class="kv"><span class="k">Visualizer</span><span class="v">Below: the six phases cycle continuously; the dot visits each in order. Between phases, microtasks drain — that's why "Microtasks" sits in the middle.</span></div>
+      </div>
+
+      <div class="playground">
+        <div class="el-ring-wrap">
+          <div class="el-ring" id="elRing">
+            <div class="el-dot" id="elDot"></div>
+            <div class="el-center"><b>EVENT<br>LOOP</b><span>libuv</span></div>
+          </div>
+          <div class="el-ctl">
+            <button class="btn-run" id="elToggle" type="button">⏸ PAUSE</button>
+            <span class="small muted mono">phase cycle · 650ms per phase</span>
+          </div>
+          <div class="console-box el-log" id="elLog"></div>
+        </div>
+      </div>
+      <div class="note"><span class="nt">Rule</span><p>If you remember one thing: <strong>never block the event loop</strong>, and <strong>never let a promise chain grow unbounded</strong>. Everything else about Node performance follows from those two.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 ASYNC ===================== -->
+  <section class="panel" id="async">
+    <header class="panel-head">
+      <h2>03 · Async Patterns<sup>(9)</sup></h2>
+      <p class="sub">Callbacks → Promises → async/await. Plus a live ordering demo.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Error-first callbacks</span><span class="v">The Node idiom: <code class="ic">fs.readFile(file, (err, data) =&gt; …)</code>. If <code class="ic">err</code> is truthy, handle it; otherwise use <code class="ic">data</code>. Never throw inside async callbacks — the error would vanish. This style built Node; today it's mostly legacy.</span></div>
+          <div class="kv"><span class="k">Promises</span><span class="v"><code class="ic">new Promise((resolve, reject) =&gt; …)</code>, states: pending → fulfilled / rejected. Chain with <code class="ic">.then().catch().finally()</code>. Since Node 10+, nearly every core API has a <strong>promises variant</strong>: <code class="ic">require('node:fs/promises')</code>, <code class="ic">timers/promises</code>.</span></div>
+          <div class="kv"><span class="k">async / await</span><span class="v">Syntactic sugar over promises — flat, sequential-looking code: <code class="ic">const data = await fs.readFile(file, 'utf8')</code>. <code class="ic">await</code> only inside <code class="ic">async</code> functions; top-level await works in ESM. Always wrap entry points in try/catch or .catch().</span></div>
+          <div class="kv"><span class="k">Promise combinators</span><span class="v"><code class="ic">Promise.all</code> (parallel, fails fast) · <code class="ic">Promise.allSettled</code> (never rejects — per-result status) · <code class="ic">Promise.race</code> (first to settle — timeouts) · <code class="ic">Promise.any</code> (first to fulfill). Use <code class="ic">Promise.all</code> for parallel I/O — it's the #1 perf win for API handlers.</span></div>
+          <div class="kv"><span class="k">Timeout pattern</span><span class="v"><code class="ic">Promise.race([task, new Promise((_, rej) =&gt; setTimeout(() =&gt; rej(new Error('timeout')), 5000))])</code> — or modern <code class="ic">AbortSignal.timeout(5000)</code> with fetch.</span></div>
+          <div class="kv"><span class="k">EventEmitter</span><span class="v">The other async pattern: <code class="ic">emitter.on('event', fn)</code> / <code class="ic">once()</code> / <code class="ic">emit()</code> / <code class="ic">off()</code>. Streams, the http server, and most core objects are EventEmitters. <code class="ic">'error'</code> events are special: <strong>an unhandled 'error' event crashes the process</strong>.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Ordering rules (memorize these)</span><span class="v">1. synchronous code runs first · 2. <code class="ic">process.nextTick</code> before microtasks · 3. microtasks (promises, queueMicrotask) before the next macrotask · 4. timers/check/I/O per phase order. The demo below proves it with real scheduling.</span></div>
+          <div class="kv"><span class="k">Sequencing vs parallelism</span><span class="v"><code class="ic">await a; await b</code> runs sequentially · <code class="ic">const [x, y] = await Promise.all([a(), b()])</code> runs in parallel. If two awaits are independent, <code class="ic">Promise.all</code> them.</span></div>
+          <div class="kv"><span class="k">Callbacks in loops</span><span class="v">Classic bug: <code class="ic">for</code> + <code class="ic">setTimeout</code> capturing <code class="ic">var i</code>. Fix: <code class="ic">let</code>, <code class="ic">Array.forEach</code>, or <code class="ic">Promise.all(items.map(async …))</code>.</span></div>
+          <div class="kv"><span class="k">Callback → Promise</span><span class="v"><code class="ic">const { promisify } = require('node:util'); const readFile = promisify(fs.readFile)</code> — but prefer the built-in <code class="ic">fs/promises</code> API. <code class="ic">util.callbackify</code> goes the other way.</span></div>
+          <div class="kv"><span class="k">Live ordering demo</span><span class="v">Hit RUN — the browser schedules real timers and promises (mirroring Node's rules) and prints the exact execution order.</span></div>
+        </div>
+      </div>
+
+      <div class="playground">
+        <div class="el-ctl">
+          <button class="btn-run" id="orderRun" type="button">▶ RUN</button>
+          <span class="small muted mono">same rules as Node: sync → nextTick → microtasks → macrotasks</span>
+        </div>
+        <div class="console-box" id="orderConsole"></div>
+        <div class="codeblock"><div class="cb-head"><span>what runs</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">console.log('1 · sync');
+setTimeout(() =&gt; console.log('6 · setTimeout(0)'), 0);
+setImmediate(() =&gt; console.log('5 · setImmediate-ish'));   // check phase
+Promise.resolve().then(() =&gt; console.log('3 · Promise.then'));
+queueMicrotask(() =&gt; console.log('4 · queueMicrotask'));
+// nextTick does not exist in browsers — in Node it would run at 2</code></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 MODULES ===================== -->
+  <section class="panel" id="modules">
+    <header class="panel-head">
+      <h2>04 · Modules — CommonJS &amp; ESM<sup>(8)</sup></h2>
+      <p class="sub">How code is packaged, shared and loaded.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">CommonJS (CJS)</span><span class="v">The Node default: <code class="ic">require('./math')</code> + <code class="ic">module.exports = …</code>. Synchronous, cached, resolved at require-time. Every file is wrapped in a function: <code class="ic">(function(exports, require, module, __filename, __dirname) {…})</code> — that's where the "magic" variables come from.</span></div>
+          <div class="kv"><span class="k">exports patterns</span><span class="v"><code class="ic">module.exports = { a, b }</code> (object) · <code class="ic">module.exports = function …</code> (single function, the classic) · <code class="ic">exports.a = …</code> (careful: reassigning <code class="ic">exports</code> breaks the link; use <code class="ic">module.exports</code>).</span></div>
+          <div class="kv"><span class="k">ES Modules (ESM)</span><span class="v"><code class="ic">import x from './x.js'</code>, <code class="ic">export</code> / <code class="ic">export default</code>. Enabled by: <code class="ic">"type": "module"</code> in package.json, or <code class="ic">.mjs</code> extension. Static, analyzable, top-level await, tree-shakeable — the modern choice for new projects. <code class="ic">.cjs</code> forces CommonJS.</span></div>
+          <div class="kv"><span class="k">CJS ↔ ESM interop</span><span class="v">ESM can <code class="ic">import</code> CJS (default export = <code class="ic">module.exports</code>; named imports via static analysis, usually works). CJS can <code class="ic">require()</code> ESM only inside an async context (<code class="ic">await import('…')</code>), since ESM is async. Keep interop simple: prefer one system per package.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">package.json</span><span class="v">The manifest: <code class="ic">name, version, main, exports, type, scripts, dependencies, devDependencies, engines, sideEffects, workspaces</code>… <code class="ic">"exports"</code> is the modern field — it controls what importers may access (better than <code class="ic">main</code>): <code class="ic">"exports": { ".": "./src/index.js", "./utils": "./src/utils.js" }</code>.</span></div>
+          <div class="kv"><span class="k">node_modules &amp; resolution</span><span class="v"><code class="ic">require('pkg')</code> walks up directories looking for <code class="ic">node_modules/pkg</code> — nested dependencies work because each package's <code class="ic">node_modules</code> is checked first. Never commit <code class="ic">node_modules</code>; <code class="ic">npm ci</code> installs exactly from <code class="ic">package-lock.json</code>.</span></div>
+          <div class="kv"><span class="k">The module cache</span><span class="v">Modules are <strong>cached after first load</strong> — two <code class="ic">require</code>s of the same path return the same object (singleton state!). Bust the cache with <code class="ic">delete require.cache[path]</code> (testing hot-reload trick). Circular requires return partial exports — avoid them.</span></div>
+          <div class="kv"><span class="k">Project layout</span><span class="v"><code class="ic">src/</code> (code), <code class="ic">test/</code> or <code class="ic">*.test.js</code>, <code class="ic">config/</code>, <code class="ic">public/</code>, <code class="ic">scripts/</code>, <code class="ic">.env*</code>, <code class="ic">Dockerfile</code>. Keep modules small, pure where possible, and name exports consistently.</span></div>
+        </div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>CommonJS vs ESM</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">// math.cjs  (CommonJS)
+const add = (a, b) =&gt; a + b;
+module.exports = { add };
+
+// math.mjs  (ESM)
+export const add = (a, b) =&gt; a + b;
+export default add;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 CORE MODULES ===================== -->
+  <section class="panel" id="core">
+    <header class="panel-head">
+      <h2>05 · Core Modules<sup>(20)</sup></h2>
+      <p class="sub">The batteries included with Node. Prefix with <code>node:</code> (<code>require('node:fs')</code>) — the modern convention.</p>
+    </header>
+    <div class="block">
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Module</th><th>What it gives you</th></tr></thead>
+          <tbody>
+            <tr><td><code>fs</code></td><td>File system: read/write/watch, sync &amp; async + <code>fs/promises</code></td></tr>
+            <tr><td><code>path</code></td><td>Path manipulation: <code>join, resolve, parse, dirname, basename, extname</code></td></tr>
+            <tr><td><code>os</code></td><td>OS info: <code>cpus, totalmem, freemem, platform, homedir, networkInterfaces</code></td></tr>
+            <tr><td><code>events</code></td><td><code>EventEmitter</code> — the pub/sub backbone</td></tr>
+            <tr><td><code>http</code> / <code>https</code></td><td>HTTP/HTTPS servers and clients</td></tr>
+            <tr><td><code>stream</code></td><td>Readable/Writable/Duplex/Transform streams + <code>pipeline</code></td></tr>
+            <tr><td><code>buffer</code></td><td>Raw binary data (Uint8Array subclass)</td></tr>
+            <tr><td><code>child_process</code></td><td>Spawn/exec external programs</td></tr>
+            <tr><td><code>crypto</code></td><td>Hashes, HMAC, random, cipher, keys, timingSafeEqual</td></tr>
+            <tr><td><code>util</code></td><td><code>promisify, callbackify, types, inspect, deprecate</code></td></tr>
+            <tr><td><code>url</code></td><td>URL parsing/formatting (WHATWG URL class)</td></tr>
+            <tr><td><code>querystring</code></td><td>Legacy query-string parsing (prefer <code>URLSearchParams</code>)</td></tr>
+            <tr><td><code>readline</code></td><td>Line-by-line input: CLIs, REPLs, question prompts</td></tr>
+            <tr><td><code>zlib</code></td><td>gzip / deflate / brotli compression</td></tr>
+            <tr><td><code>net</code> / <code>tls</code></td><td>Raw TCP sockets; TLS/SSL</td></tr>
+            <tr><td><code>dgram</code></td><td>UDP datagrams</td></tr>
+            <tr><td><code>dns</code></td><td>DNS lookups</td></tr>
+            <tr><td><code>assert</code></td><td>Assertions for tests</td></tr>
+            <tr><td><code>worker_threads</code></td><td>True multi-threading with message passing</td></tr>
+            <tr><td><code>cluster</code></td><td>Multi-process load balancing across CPU cores</td></tr>
+            <tr><td><code>test</code></td><td>Built-in test runner + <code>node --test</code> (18+)</td></tr>
+            <tr><td><code>perf_hooks</code></td><td>Performance timings: <code>performance.now()</code>, monitors</td></tr>
+            <tr><td><code>timers/promises</code></td><td><code>setTimeout/setInterval</code> as promises</td></tr>
+            <tr><td><code>v8</code> / <code>vm</code></td><td>V8 heap stats; sandboxed script contexts</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><span class="nt">Module names</span><p>Import <strong>built-ins with the <code class="ic">node:</code> prefix</strong> — <code class="ic">require('node:path')</code> — so Node never confuses them with npm packages that share a name.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 FILE SYSTEM ===================== -->
+  <section class="panel" id="fs">
+    <header class="panel-head">
+      <h2>06 · File System<sup>(12)</sup></h2>
+      <p class="sub">Read, write, watch and walk the disk — with a path.parse explorer.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Sync vs async</span><span class="v"><code class="ic">fs.readFileSync(path)</code> blocks the loop — fine at <strong>startup</strong> (loading config, seeding caches), never in request handlers. Async APIs take a callback; the promises API (<code class="ic">fs/promises</code>) is the modern default. <code class="ic">fs.promises</code> was replaced by <code class="ic">node:fs/promises</code> — use the import.</span></div>
+        <div class="kv"><span class="k">Reading &amp; writing</span><span class="v"><code class="ic">readFile(path, 'utf8')</code> — whole file into memory (small files) · <code class="ic">writeFile(path, data)</code>, <code class="ic">appendFile</code>, <code class="ic">rm</code>, <code class="ic">mkdir(path, { recursive: true })</code>, <code class="ic">copyFile</code>, <code class="ic">rename</code>. For big files, use <strong>streams</strong> (section 7) to avoid loading everything into RAM.</span></div>
+        <div class="kv"><span class="k">Metadata</span><span class="v"><code class="ic">stat(path)</code> → <code class="ic">size, isFile(), isDirectory(), mtime, mode</code>… · <code class="ic">access(path, fs.constants.R_OK)</code> to check permissions without throwing raw errors.</span></div>
+        <div class="kv"><span class="k">Watching</span><span class="v"><code class="ic">fs.watch(dir, (event, filename) =&gt; …)</code> — filesystem-level watcher (platform quirks; don't trust events 100%) · <code class="ic">fs.watchFile</code> — polling-based fallback. Used by nodemon and hot-reloaders.</span></div>
+        <div class="kv"><span class="k">Directories &amp; walking</span><span class="v"><code class="ic">readdir(path, { withFileTypes: true })</code> gives <code class="ic">Dirent</code> objects to distinguish files/dirs without extra stats. Recursive walking → <code class="ic">readdir({ recursive: true })</code> (18+) or write a small generator.</span></div>
+        <div class="kv"><span class="k">Error handling for fs</span><span class="v">Always handle <code class="ic">ENOENT</code> (missing) — check <code class="ic">err.code</code>. <code class="ic">EACCES</code> (permissions), <code class="ic">EISDIR</code>, <code class="ic">EEXIST</code> (with <code class="ic">mkdir recursive</code> it's fine). In async/await: <code class="ic">try/catch</code> or <code class="ic">err.code === 'ENOENT'</code> checks.</span></div>
+        <div class="kv"><span class="k">path module</span><span class="v"><code class="ic">path.join</code> (normalizes, platform separator) · <code class="ic">path.resolve</code> (absolute from cwd) · <code class="ic">path.parse</code> → <code class="ic">{ root, dir, base, ext, name }</code> · <code class="ic">path.basename / dirname / extname</code>. <code class="ic">path.win32</code> vs <code class="ic">path.posix</code> force a platform. <strong>Security:</strong> normalize user input before touching the fs; block paths escaping a root (section 14).</span></div>
+        <div class="kv"><span class="k">Path explorer</span><span class="v">Type a path below — its parsed components appear live.</span></div>
+      </div>
+
+      <div class="playground">
+        <input type="text" id="pathInput" value="/home/user/projects/app/src/server.js" aria-label="Path to parse" style="background:var(--background);color:var(--foreground);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;font-family:'Geist Mono',monospace;font-size:13px;">
+        <div class="path-out">
+          <div class="po"><b>root</b><span id="ppRoot">/</span></div>
+          <div class="po"><b>dir</b><span id="ppDir">…</span></div>
+          <div class="po"><b>base</b><span id="ppBase">…</span></div>
+          <div class="po"><b>name</b><span id="ppName">…</span></div>
+          <div class="po"><b>ext</b><span id="ppExt">…</span></div>
+        </div>
+      </div>
+
+      <div class="codeblock">
+        <div class="cb-head"><span>fs/promises — modern style</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+
+await mkdir(path.join('data', 'logs'), { recursive: true });
+
+const text = await readFile('data/notes.txt', 'utf8');
+await writeFile('data/notes.txt', text + '\n— appended —');
+
+console.log(path.parse('/a/b/c.txt'));
+// → { root: '/', dir: '/a/b', base: 'c.txt', name: 'c', ext: '.txt' }</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 STREAMS ===================== -->
+  <section class="panel" id="streams">
+    <header class="panel-head">
+      <h2>07 · Streams &amp; Buffers<sup>(8)</sup></h2>
+      <p class="sub">Process data as it arrives — chunk by chunk, not all at once.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">Why streams</span><span class="v">A 2 GB file via <code class="ic">readFile</code> needs ~2 GB RAM. A stream reads a chunk, hands it to you, discards it — constant memory. Streams power HTTP bodies, files, compression, logs, and any producer/consumer pipeline.</span></div>
+        <div class="kv"><span class="k">The four types</span><span class="v"><strong>Readable</strong> (source: fs.createReadStream, process.stdin) · <strong>Writable</strong> (sink: fs.createWriteStream, res) · <strong>Duplex</strong> (both: net.Socket) · <strong>Transform</strong> (modify while passing: zlib.createGzip, crypto cipher).</span></div>
+        <div class="kv"><span class="k">pipeline()</span><span class="v"><code class="ic">stream.pipeline(src, transform, dest, cb)</code> — the safe way to chain streams: handles errors, destroys streams, and returns a promise (promises variant). Prefer it over the old <code class="ic">src.pipe(dest)</code> (which can lose errors and leak).</span></div>
+        <div class="kv"><span class="k">Backpressure</span><span class="v">If the consumer is slower than the producer, data piles up in memory. Readable streams pause automatically when the destination signals backpressure via <code class="ic">write()</code> returning false. Respect it: don't write faster than <code class="ic">drain</code> events allow, and use <code class="ic">pipeline</code> which handles it for you.</span></div>
+        <div class="kv"><span class="k">Reading patterns</span><span class="v">Async iteration is the cleanest: <code class="ic">for await (const chunk of readable) {…}</code>. Event style: <code class="ic">'data'</code> (flowing mode), <code class="ic">'end'</code>, <code class="ic">'error'</code>. Don't mix both modes.</span></div>
+        <div class="kv"><span class="k">Buffer</span><span class="v">A <code class="ic">Uint8Array</code> subclass for raw bytes: <code class="ic">Buffer.from(str | array | arrayBuffer)</code>, <code class="ic">buf.toString('utf8' | 'hex' | 'base64')</code>, <code class="ic">Buffer.alloc(size)</code> (zeroed) vs <code class="ic">Buffer.allocUnsafe</code> (fast, may contain old data — always fill). Sizes: <code class="ic">'utf8', 'ascii', 'latin1', 'base64', 'base64url', 'hex'</code>. <code class="ic">buf.slice</code> shares memory (copy with <code class="ic">Buffer.from(buf)</code> if needed).</span></div>
+        <div class="kv"><span class="k">zlib</span><span class="v"><code class="ic">zlib.createGzip()</code>, <code class="ic">gzipSync</code>, <code class="ic">brotliCompressSync</code> (better ratios). Pipe file → gzip → write for compressed output. HTTP servers should gzip/brotli text responses (usually the framework's job).</span></div>
+        <div class="kv"><span class="k">Rule of thumb</span><span class="v">Small data (&lt; ~8 MB) → <code class="ic">fs/promises</code>. Large or incremental data → streams. If you see <code class="ic">"Content-Length"</code> mismatch or huge memory, you probably need a stream.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>stream a file to an HTTP response</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">import { createReadStream } from 'node:fs';
+import { createGzip } from 'node:zlib';
+import { pipeline } from 'node:stream/promises';
+import { stat } from 'node:fs/promises';
+
+const file = 'big-report.csv';
+
+const server = http.createServer(async (req, res) =&gt; {
+  res.writeHead(200, {
+    'Content-Type': 'text/csv',
+    'Content-Length': (await stat(file)).size,
+  });
+  await pipeline(createReadStream(file), res); // constant memory
+});</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 HTTP ===================== -->
+  <section class="panel" id="http">
+    <header class="panel-head">
+      <h2>08 · HTTP &amp; Web Servers<sup>(9)</sup></h2>
+      <p class="sub">The raw http module, routing, and when to reach for a framework.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The request/response model</span><span class="v"><code class="ic">http.createServer((req, res) =&gt; …)</code>. <code class="ic">req</code> is a <strong>Readable stream</strong> (body arrives in chunks), <code class="ic">res</code> is a <strong>Writable stream</strong>. <code class="ic">req.method, req.url, req.headers</code>; respond with <code class="ic">res.writeHead(status, headers)</code> + <code class="ic">res.end(body)</code>. <code class="ic">req.url</code> includes the query string — parse with <code class="ic">new URL(req.url, 'http://x')</code>.</span></div>
+        <div class="kv"><span class="k">Reading the body</span><span class="v">Collect chunks: <code class="ic">for await (const chunk of req) body += chunk</code>, then <code class="ic">JSON.parse</code> (guard with try/catch and a size limit — no 100 MB JSON bodies). Modern Node: <code class="ic">req.on('data')</code> or async iteration.</span></div>
+        <div class="kv"><span class="k">Routing</span><span class="v">The http module has none — you branch on <code class="ic">req.method + req.url</code> yourself, or use a framework. <strong>Express</strong> (most popular), <strong>Fastify</strong> (fast, schema validation), <strong>Hono</strong> (tiny, modern, edge-ready), <strong>NestJS</strong> (structured/enterprise, TS). For a JSON API in 2026: Fastify or Hono are excellent; Express is still everywhere.</span></div>
+        <div class="kv"><span class="k">Middleware pattern</span><span class="v">Functions that wrap the request: parse body → auth → log → route → error handler. Express: <code class="ic">app.use(mw)</code>; error handlers take <code class="ic">(err, req, res, next)</code>. Middleware order matters — it's a pipeline.</span></div>
+        <div class="kv"><span class="k">Client side</span><span class="v">Node 18+ has global <code class="ic">fetch</code> (undici) — use it for outbound calls. <code class="ic">http.request</code> is the low-level client. Timeouts and retries are your responsibility: <code class="ic">AbortSignal.timeout(ms)</code>.</span></div>
+        <div class="kv"><span class="k">HTTP/2</span><span class="v"><code class="ic">node:http2</code> with TLS — multiplexing, header compression. For most apps, terminate TLS at a reverse proxy (nginx, Caddy) and use HTTP/1.1 or H2 there; the framework handles the rest.</span></div>
+        <div class="kv"><span class="k">Serving static files</span><span class="v">Stream them (section 7), set correct <code class="ic">Content-Type</code> + <code class="ic">Cache-Control</code>, support <code class="ic">ETag</code>/<code class="ic">If-None-Match</code> for 304s. Express <code class="ic">express.static</code> does this well — don't hand-roll path handling (traversal! see §14).</span></div>
+        <div class="kv"><span class="k">HTTPS</span><span class="v">Production: TLS terminates at the proxy (Let's Encrypt / Caddy auto). Node can do it directly with <code class="ic">https.createServer({ key, cert })</code>.</span></div>
+        <div class="kv"><span class="k">Minimal example</span><span class="v">Below: a tiny JSON API — one route, streaming body, proper status codes.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>tiny JSON API (no framework)</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">import http from 'node:http';
+
+const server = http.createServer(async (req, res) =&gt; {
+  const url = new URL(req.url, 'http://localhost');
+
+  if (req.method === 'GET' &amp;&amp; url.pathname === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ ok: true }));
+    return;
+  }
+
+  if (req.method === 'POST' &amp;&amp; url.pathname === '/notes') {
+    let raw = '';
+    for await (const chunk of req) raw += chunk;
+    const note = JSON.parse(raw || '{}');      // try/catch in real code
+    res.writeHead(201, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ id: crypto.randomUUID(), ...note }));
+    return;
+  }
+
+  res.writeHead(404, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ error: 'not found' }));
+});
+
+server.listen(3000);</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 09 NPM ===================== -->
+  <section class="panel" id="npm">
+    <header class="panel-head">
+      <h2>09 · npm &amp; Tooling<sup>(12)</sup></h2>
+      <p class="sub">The package manager that ships with Node — and the commands that matter.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">Semantic versioning</span><span class="v"><code class="ic">MAJOR.MINOR.PATCH</code> — breaking, additive, fix. Ranges: <code class="ic">^1.2.3</code> (minor+patch, the default) · <code class="ic">~1.2.3</code> (patch only) · <code class="ic">1.2.3</code> (exact) · <code class="ic">latest</code> (don't). <code class="ic">package-lock.json</code> pins the exact tree — commit it.</span></div>
+          <div class="kv"><span class="k">dependencies vs devDependencies</span><span class="v"><code class="ic">--save</code> (default): runtime deps. <code class="ic">--save-dev</code>: build/test/lint tools. In production installs, <code class="ic">npm ci --omit=dev</code> skips devDeps.</span></div>
+          <div class="kv"><span class="k">npm ci vs npm install</span><span class="v"><code class="ic">npm ci</code> — clean, deterministic, from lockfile only, deletes node_modules. Use it in CI and deploys. <code class="ic">npm install</code> — resolves and updates the lockfile; use locally when adding packages.</span></div>
+          <div class="kv"><span class="k">npx</span><span class="v">Run a package without installing globally: <code class="ic">npx vite</code>, <code class="ic">npx prisma migrate</code>. Also <code class="ic">npm exec</code>.</span></div>
+          <div class="kv"><span class="k">Scripts</span><span class="v"><code class="ic">npm run &lt;name&gt;</code> runs <code class="ic">scripts</code> entries with <code class="ic">node_modules/.bin</code> on PATH. Lifecycle hooks: <code class="ic">pre/post</code> + <code class="ic">start, test, build, dev</code> (some have defaults). Use <code class="ic">npm run dev</code> for watch mode.</span></div>
+          <div class="kv"><span class="k">Audit &amp; updates</span><span class="v"><code class="ic">npm audit</code> — vulnerability report; <code class="ic">npm audit fix</code> auto-patches · <code class="ic">npm outdated</code> — what's behind · <code class="ic">npm update</code> — in-range updates. Keep deps current; dependabot/renovate automate it.</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">Package hygiene</span><span class="v"><code class="ic">npm init -y</code> then edit. Fill in <code class="ic">name, version, license, description, engines, exports</code>. <code class="ic">"sideEffects": false</code> enables tree-shaking. Use <code class="ic">"private": true</code> for apps (never accidentally publish).</span></div>
+          <div class="kv"><span class="k">Workspaces / monorepos</span><span class="v"><code class="ic">"workspaces": ["packages/*"]</code> — one lockfile, hoisted node_modules, local packages linked. npm, pnpm, yarn, bun all support it. Great for multi-package apps.</span></div>
+          <div class="kv"><span class="k">Alternatives</span><span class="v"><strong>pnpm</strong> — fast, disk-efficient (content-addressed store), strict node_modules · <strong>yarn</strong> (berry) · <strong>bun</strong> — package manager + runtime + bundler + test runner in one. npm is default; pnpm is a popular upgrade.</span></div>
+          <div class="kv"><span class="k">Global installs</span><span class="v"><code class="ic">npm i -g pkg</code> — use only for CLIs you truly want everywhere (typescript, pnpm). Project-local <code class="ic">node_modules/.bin</code> is the better default.</span></div>
+          <div class="kv"><span class="k">Supplying packages</span><span class="v"><code class="ic">npm publish</code> after <code class="ic">npm version patch|minor|major</code> (bumps version + tags). <code class="ic">npm pack</code> previews the tarball; <code class="ic">"files"</code> whitelists what ships; always include LICENSE.</span></div>
+          <div class="kv"><span class="k">Registry &amp; config</span><span class="v"><code class="ic">.npmrc</code> — registry, auth tokens, <code class="ic">engine-strict</code>. Private registries: GitHub Packages, Verdaccio, Artifactory.</span></div>
+        </div>
+      </div>
+
+      <h3>npm command sheet</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Command</th><th>Does</th></tr></thead>
+          <tbody>
+            <tr><td><code>npm init [-y]</code></td><td>Scaffold package.json</td></tr>
+            <tr><td><code>npm install &lt;pkg&gt;</code></td><td>Add a dependency (alias: npm i)</td></tr>
+            <tr><td><code>npm i -D &lt;pkg&gt;</code></td><td>Add a dev dependency</td></tr>
+            <tr><td><code>npm i -g &lt;pkg&gt;</code></td><td>Global install</td></tr>
+            <tr><td><code>npm uninstall &lt;pkg&gt;</code></td><td>Remove a dependency</td></tr>
+            <tr><td><code>npm ci</code></td><td>Clean install from lockfile (CI)</td></tr>
+            <tr><td><code>npm run &lt;script&gt;</code></td><td>Run a script (npm start/test special)</td></tr>
+            <tr><td><code>npx &lt;pkg&gt;</code></td><td>Run without installing</td></tr>
+            <tr><td><code>npm ls</code></td><td>Show dependency tree</td></tr>
+            <tr><td><code>npm audit [fix]</code></td><td>Security report / auto-fix</td></tr>
+            <tr><td><code>npm outdated / update</code></td><td>Find / apply updates</td></tr>
+            <tr><td><code>npm version &lt;bump&gt;</code></td><td>Bump + git tag</td></tr>
+            <tr><td><code>npm publish</code></td><td>Ship to the registry</td></tr>
+            <tr><td><code>npm pack</code></td><td>Preview the publish tarball</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 PROCESS ===================== -->
+  <section class="panel" id="process">
+    <header class="panel-head">
+      <h2>10 · Process, Globals &amp; Env<sup>(8)</sup></h2>
+      <p class="sub">The process object and the globals every Node file gets.</p>
+    </header>
+    <div class="block">
+      <div class="grid2">
+        <div class="dl">
+          <div class="kv"><span class="k">process object</span><span class="v"><code class="ic">process.argv</code> (CLI args, [0]=node [1]=script) · <code class="ic">process.env</code> (environment variables — the config source of truth) · <code class="ic">process.cwd()</code> · <code class="ic">process.pid</code> · <code class="ic">process.platform / arch / version</code> · <code class="ic">process.uptime / memoryUsage / hrtime</code>.</span></div>
+          <div class="kv"><span class="k">Exit &amp; signals</span><span class="v"><code class="ic">process.exit(code)</code> — immediate, skips pending I/O (avoid in normal flow; let the loop end naturally). <code class="ic">process.exitCode</code> — graceful. Handle <code class="ic">SIGINT/SIGTERM</code> to shut down cleanly: close server, flush, <code class="ic">process.exit(0)</code>. <code class="ic">0</code> = success, non-zero = failure.</span></div>
+          <div class="kv"><span class="k">process.env</span><span class="v">Strings only. Load <code class="ic">.env</code> with <code class="ic">--env-file=.env</code> (Node 20+) or the <code class="ic">dotenv</code> package. Never commit real secrets; use <code class="ic">process.env.NODE_ENV</code> = <code class="ic">production|development|test</code> for behavior switches (Express enables prod caching on it).</span></div>
+          <div class="kv"><span class="k">Globals</span><span class="v"><code class="ic">__dirname, __filename</code> (CJS only) · <code class="ic">require, module, exports</code> (CJS) · <code class="ic">global</code> / <code class="ic">globalThis</code> · <code class="ic">console, process, Buffer, URL, URLSearchParams, TextEncoder/Decoder</code> · <code class="ic">setTimeout/setInterval/setImmediate/queueMicrotask</code> · Node 18+: <code class="ic">fetch, Headers, Request, Response, FormData, structuredClone, AbortController, crypto</code> (WebCrypto).</span></div>
+        </div>
+        <div class="dl">
+          <div class="kv"><span class="k">CLI argument parsing</span><span class="v"><code class="ic">process.argv.slice(2)</code> for simple CLIs; <code class="ic">util.parseArgs()</code> built-in for flags; <code class="ic">commander</code> / <code class="ic">yargs</code> for serious CLIs.</span></div>
+          <div class="kv"><span class="k">Interactive input</span><span class="v"><code class="ic">readline</code>: <code class="ic">rl.question('Name? ', answer =&gt; …)</code>, or <code class="ic">for await (const line of rl)</code>. Pair with <code class="ic">process.stdout.write</code> for progress lines.</span></div>
+          <div class="kv"><span class="k">stdin/stdout/stderr</span><span class="v">Streams: <code class="ic">process.stdout.write('…')</code>; pipe data through: <code class="ic">cat file | node app.js</code> via <code class="ic">process.stdin</code>. Write errors to <code class="ic">process.stderr</code>, logs to stdout.</span></div>
+          <div class="kv"><span class="k">Console timers &amp; inspection</span><span class="v"><code class="ic">console.time('x') / console.timeEnd('x')</code> · <code class="ic">console.table(arr)</code> · <code class="ic">console.dir(obj, { depth: null })</code> · <code class="ic">util.inspect</code> for deep dumps.</span></div>
+          <div class="kv"><span class="k">One-liners</span><span class="v"><code class="ic">node -e "console.log(process.version)"</code> · <code class="ic">node --input-type=module -e "await import('node:fs')"</code> · <code class="ic">node --watch</code> for dev restarts · <code class="ic">node --env-file=.env app.js</code>.</span></div>
+        </div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>graceful shutdown</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">const server = http.createServer(handler);
+server.listen(3000);
+
+async function shutdown(signal) {
+  console.log(`${signal} received — shutting down…`);
+  server.close(async () =&gt; {
+    await db.end();           // flush connections
+    process.exit(0);
+  });
+  setTimeout(() =&gt; process.exit(1), 10_000).unref(); // force exit
+}
+process.on('SIGTERM', () =&gt; shutdown('SIGTERM'));
+process.on('SIGINT',  () =&gt; shutdown('SIGINT'));</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 ERRORS ===================== -->
+  <section class="panel" id="errors">
+    <header class="panel-head">
+      <h2>11 · Error Handling<sup>(7)</sup></h2>
+      <p class="sub">Errors in Node can crash the process — here's how to stay in control.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">The golden rules</span><span class="v">1. <strong>Never let an error escape to the top level</strong>. 2. Handle errors <em>at the boundary</em> (route handler, event callback, worker message). 3. Use error <code class="ic">code</code>s (<code class="ic">ENOENT</code>, <code class="ic">ECONNREFUSED</code>) for programmatic branching, not message strings.</span></div>
+        <div class="kv"><span class="k">Async errors</span><span class="v">An exception thrown inside a promise callback or <code class="ic">async</code> function becomes a <strong>rejection</strong> — try/catch around an <code class="ic">await</code> works, but a forgotten <code class="ic">await</code> or missing <code class="ic">.catch()</code> silently drops errors. Lint for it (<code class="ic">no-floating-promises</code>).</span></div>
+        <div class="kv"><span class="k">Unhandled rejection</span><span class="v">Since Node 15, an unhandled rejection <strong>crashes the process</strong>. Prevent: catch everywhere, and as a safety net log loudly with <code class="ic">process.on('unhandledRejection', …)</code> — then fix the root cause, don't just silence it.</span></div>
+        <div class="kv"><span class="k">Uncaught exceptions</span><span class="v"><code class="ic">process.on('uncaughtException')</code> — the process is in an <strong>undefined state</strong> after an uncaught throw; best practice is to log, then exit (restart via supervisor). Don't try to keep serving.</span></div>
+        <div class="kv"><span class="k">Error-first callbacks</span><span class="v">Legacy API contract: <code class="ic">(err, data)</code>. Always check <code class="ic">err</code> — unchecking is how data corruption sneaks in. Prefer promises to make this structural.</span></div>
+        <div class="kv"><span class="k">Custom errors</span><span class="v">Extend <code class="ic">Error</code>: <code class="ic">class ValidationError extends Error { constructor(msg, field) { super(msg); this.code = 'VALIDATION'; this.field = field; } }</code>. Attach <code class="ic">cause</code> for chained errors. Frameworks can then map error classes → status codes.</span></div>
+        <div class="kv"><span class="k">HTTP error mapping</span><span class="v">Convert errors to responses centrally (Express error middleware): 400 validation, 401 unauthenticated, 403 forbidden, 404 missing, 409 conflict, 429 rate-limited, 500 unexpected. Never leak stack traces to clients — log them server-side.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>error handling in one handler</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">app.post('/api/notes', async (req, res) =&gt; {
+  try {
+    const note = await createNote(req.body);        // may throw
+    res.status(201).json(note);
+  } catch (err) {
+    if (err.code === 'VALIDATION') {
+      return res.status(400).json({ error: err.message, field: err.field });
+    }
+    console.error('createNote failed', err);        // log, don't leak
+    res.status(500).json({ error: 'internal error' });
+  }
+});</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 CONCURRENCY ===================== -->
+  <section class="panel" id="concurrency">
+    <header class="panel-head">
+      <h2>12 · Concurrency: worker_threads &amp; cluster<sup>(6)</sup></h2>
+      <p class="sub">When one thread isn't enough.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">worker_threads</span><span class="v">True parallel JS execution for <strong>CPU-bound work</strong> (image processing, hashing, parsing). Each worker is a separate V8 isolate with its own event loop; they communicate via <code class="ic">postMessage</code> (structured clone) or <code class="ic">SharedArrayBuffer</code>. Create with <code class="ic">new Worker(path)</code>; listen <code class="ic">'message'</code>, <code class="ic">'error'</code>, <code class="ic">'exit'</code>.</span></div>
+        <div class="kv"><span class="k">cluster</span><span class="v">Multiple <strong>processes</strong> (each with own memory) sharing server ports. The primary process forks workers; incoming connections are load-balanced (round-robin). The classic "use all cores" pattern for HTTP servers — though in 2026, orchestrators (K8s, PM2 cluster mode, serverless) often handle this for you.</span></div>
+        <div class="kv"><span class="k">When to use what</span><span class="v">Heavy CPU in a request → <strong>worker_threads</strong> (same process, share state via messages) · scale horizontally on one machine → <strong>cluster</strong> or PM2 · scale across machines → containers/orchestration. Don't add processes/threads until you've measured a real bottleneck.</span></div>
+        <div class="kv"><span class="k">Costs &amp; gotchas</span><span class="v">Workers cost ~30–50 MB each (V8 isolate). Messages are copied (structured clone) unless you use SharedArrayBuffer + Atomics. Worker pools (a fixed set of workers taking jobs) beat spawning per request. In cluster, sessions/caches are per-process — use Redis or similar for shared state.</span></div>
+        <div class="kv"><span class="k">child_process</span><span class="v">For running <strong>external programs</strong> (ffmpeg, git, shell): <code class="ic">exec</code> (buffers output), <code class="ic">spawn</code> (streams — prefer for big output), <code class="ic">fork</code> (spawn a Node script with IPC). Always pass args as arrays (shell injection!), set <code class="ic">timeout</code> + <code class="ic">maxBuffer</code>, and <code class="ic">unref()</code> if you don't want to wait.</span></div>
+        <div class="kv"><span class="k">Rule</span><span class="v">If your event-loop monitor shows high block time, <em>first</em> optimize the algorithm, <em>then</em> offload. Threads/processes multiply complexity — measure twice, cut once.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>worker_threads — hash off the main thread</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">// hash.worker.js
+import { parentPort } from 'node:worker_threads';
+import { createHash } from 'node:crypto';
+
+parentPort.on('message', (data) =&gt; {
+  const hash = createHash('sha256').update(data).digest('hex');
+  parentPort.postMessage(hash);
+});
+
+// main.js
+import { Worker } from 'node:worker_threads';
+
+const worker = new Worker(new URL('./hash.worker.js', import.meta.url));
+worker.on('message', (hash) =&gt; console.log('hashed:', hash));
+worker.postMessage(JSON.stringify(bigPayload));</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 13 DEBUGGING ===================== -->
+  <section class="panel" id="debug">
+    <header class="panel-head">
+      <h2>13 · Debugging &amp; Testing<sup>(7)</sup></h2>
+      <p class="sub">Find bugs fast, then pin them down with tests.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">--inspect</span><span class="v"><code class="ic">node --inspect app.js</code> opens the Chrome DevTools protocol (breakpoints, heap, profiling) at <code class="ic">chrome://inspect</code>. <code class="ic">--inspect-brk</code> pauses on first line. Add <code class="ic">debugger;</code> statements; combine with <code class="ic">node --watch --inspect</code> for live-reloading debug sessions.</span></div>
+        <div class="kv"><span class="k">console &amp; stack traces</span><span class="v"><code class="ic">console.trace()</code> — where am I? · <code class="ic">Error.captureStackTrace</code> in custom errors · <code class="ic">--stack-trace-limit=100</code> for deep async traces. Node's async stack traces (zero-cost) follow promises automatically.</span></div>
+        <div class="kv"><span class="k">Diagnostics tooling</span><span class="v"><code class="ic">node --cpu-prof</code> / <code class="ic">--heap-prof</code> write .cpuprofile/.heapprofile for DevTools · <code class="ic">--trace-warnings</code> shows deprecation stacks · <code class="ic">--trace-gc</code> GC logs. <code class="ic">process.hrtime.bigint()</code> for micro-benchmarks; avoid micro-benchmarks for real answers — profile the app.</span></div>
+        <div class="kv"><span class="k">Node test runner</span><span class="v"><code class="ic">node:test</code> + <code class="ic">node --test</code> — built-in since 18, stable since 20. <code class="ic">import { test, describe, it, before, after } from 'node:test'</code> + <code class="ic">assert</code> / <code class="ic">node:assert/strict</code>. Zero extra dependencies for unit tests. Run in watch mode with <code class="ic">node --test --watch</code>.</span></div>
+        <div class="kv"><span class="k">Frameworks &amp; coverage</span><span class="v"><strong>Vitest</strong> (fast, TS, jest-like), <strong>Jest</strong> (classic), <strong>Mocha/Chai</strong> (legacy). Coverage: <code class="ic">node --test --experimental-test-coverage</code> or c8/v8. Mock HTTP with <code class="ic">nock</code> or inject; mock timers with <code class="ic">sinon</code> / <code class="ic">node:test</code> mocks.</span></div>
+        <div class="kv"><span class="k">Testing strategy</span><span class="v">Unit test pure logic (cheap, many) · integration test your API with real or in-memory DB · contract tests for third-party calls · a couple of E2E smoke tests. Aim for high coverage on critical paths, not 100% everywhere.</span></div>
+        <div class="kv"><span class="k">Lint &amp; format</span><span class="v"><strong>ESLint</strong> (rules: no-unused-vars, no-floating-promises, prefer-const) + <strong>Prettier</strong> (format). Run in pre-commit hooks (husky + lint-staged) and CI. TypeScript adds a whole layer of safety — increasingly the default for new projects.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>built-in test runner</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-js">// notes.test.js  — run with:  node --test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { slugify } from './notes.js';
+
+test('slugify lowercases and dashes', () =&gt; {
+  assert.equal(slugify('Hello World!'), 'hello-world');
+});
+
+test('slugify strips emoji and spaces', async (t) =&gt; {
+  await t.test('basic', () =&gt; assert.equal(slugify('a  b'), 'a-b'));
+  await t.test('punctuation', () =&gt; assert.equal(slugify('x,y!'), 'xy'));
+});</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 14 SECURITY ===================== -->
+  <section class="panel" id="security">
+    <header class="panel-head">
+      <h2>14 · Security<sup>(8)</sup></h2>
+      <p class="sub">The OWASP top risks, mapped to Node.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">1 · Injection &amp; SQL</span><span class="v">Never concatenate input into SQL/NoSQL queries or shell commands. Use parameterized queries (pg, mysql2, Prisma), <code class="ic">child_process</code> with <strong>argument arrays</strong> (never strings), and validate/sanitize everything at the boundary.</span></div>
+        <div class="kv"><span class="k">2 · Path traversal</span><span class="v">The classic file-server bug: <code class="ic">../../etc/passwd</code>. <code class="ic">path.resolve</code> user input and check it stays inside the allowed root: <code class="ic">const safe = path.resolve(root, name); if (!safe.startsWith(root + path.sep)) throw</code>. Better: use a battle-tested static server.</span></div>
+        <div class="kv"><span class="k">3 · Auth &amp; sessions</span><span class="v">Hash passwords with <code class="ic">scrypt</code> or <code class="ic">argon2</code> (never plain or md5); use <code class="ic">timingSafeEqual</code> for comparisons; store tokens server-side or use signed JWTs with short expiry; set <code class="ic">httpOnly + secure + sameSite</code> cookies. Never trust <code class="ic">req.headers</code> for identity.</span></div>
+        <div class="kv"><span class="k">4 · SSRF</span><span class="v">If users give you URLs to fetch, restrict to allowlists, block private IPs (169.254.x, 127.0.0.0/8, 10/8, 172.16/12, 192.168/16), and validate DNS resolves to public space.</span></div>
+        <div class="kv"><span class="k">5 · Dependencies</span><span class="v"><code class="ic">npm audit</code> in CI (fail on high/critical), lockfiles committed, pin sensible ranges, automate updates, and review supply-chain: fewer deps = smaller attack surface.</span></div>
+        <div class="kv"><span class="k">6 · Secrets &amp; config</span><span class="v">Secrets in environment variables only — never in code or client bundles. Rotate regularly; scan for leaks in CI. <code class="ic">process.env</code> is readable by anyone with process access — keep the sensitive stuff out of logs (redact on print).</span></div>
+        <div class="kv"><span class="k">7 · Headers &amp; DoS</span><span class="v">Use the <code class="ic">helmet</code> package (CSP, X-Content-Type-Options, frame protection…). Limit body sizes (<code class="ic">express.json({ limit: '100kb' })</code>), timeouts on all sockets, rate limiting (<code class="ic">express-rate-limit</code>), and keep event-loop work short so a few bad requests can't stall everyone.</span></div>
+        <div class="kv"><span class="k">8 · Validation-first mindset</span><span class="v">Assume every input is hostile. Validate shape + types + lengths + ranges at the API boundary (zod, joi, fastify schema) <em>before</em> business logic. Reject early, respond 400, log the attempt.</span></div>
+      </div>
+      <div class="note"><span class="nt">Baseline</span><p>If you only do three things: <strong>parameterize queries, validate input with a schema, keep dependencies audited</strong> — you've eliminated the most common Node breach paths.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 15 PRODUCTION ===================== -->
+  <section class="panel" id="production">
+    <header class="panel-head">
+      <h2>15 · Production &amp; Performance<sup>(8)</sup></h2>
+      <p class="sub">From `node app.js` to something that survives the internet.</p>
+    </header>
+    <div class="block">
+      <div class="dl">
+        <div class="kv"><span class="k">NODE_ENV</span><span class="v"><code class="ic">NODE_ENV=production</code> — enables framework optimizations (Express caching, view caching), disables dev warnings. Never default it to production in code; set it in the environment (Docker/CI).</span></div>
+        <div class="kv"><span class="k">Process management</span><span class="v"><strong>PM2</strong> — cluster mode across cores, auto-restart, logs, health checks · <strong>systemd</strong> unit — the bare-metal standard · containers + orchestrator (Docker + K8s/EKS) — the modern default. Whatever you pick: crash = restart, always.</span></div>
+        <div class="kv"><span class="k">Logging</span><span class="v">Structured JSON logs (<code class="ic">pino</code> — fast, or <code class="ic">winston</code>) to stdout; the platform collects them. Include request id, latency, user id. Never log secrets/PII. <code class="ic">pino-pretty</code> for dev.</span></div>
+        <div class="kv"><span class="k">Observability</span><span class="v">Health endpoint (<code class="ic">/healthz</code>) for probes · metrics (Prometheus via <code class="ic">prom-client</code>: event loop delay, memory, request rate/latency) · traces (<code class="ic">OpenTelemetry</code>). Alert on: event loop lag, 5xx rate, memory growth, unhandled rejections.</span></div>
+        <div class="kv"><span class="k">Memory &amp; leaks</span><span class="v">Watch <code class="ic">heapUsed</code> trends. Common leaks: listeners added but never removed (<code class="ic">emitter.setMaxListeners</code> warnings), global caches without eviction, keeping references in closures. <code class="ic">--heapsnapshot-near-heap-limit=2</code> auto-captures on OOM.</span></div>
+        <div class="kv"><span class="k">Performance basics</span><span class="v">Cache with <code class="ic">Cache-Control</code>/ETags at the proxy; Redis for hot data; <code class="ic">Promise.all</code> parallel I/O; stream big responses; avoid blocking the loop; keep payloads small. <code class="ic">--max-old-space-size</code> if the heap grows beyond default.</span></div>
+        <div class="kv"><span class="k">Deployment</span><span class="v">Build → test → audit → image (multi-stage Docker: build deps, copy dist, <code class="ic">npm ci --omit=dev</code>, non-root user) → push → rolling deploy with readiness probes. Never run as root; never <code class="ic">npm install</code> in the final image.</span></div>
+        <div class="kv"><span class="k">Serverless</span><span class="v">Node is the #1 serverless language (AWS Lambda, Vercel, Cloudflare Workers). Mind: cold starts, bundle size, statelessness (no in-memory cache across invocations), and timeout limits. Great for spiky or event-driven workloads.</span></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head"><span>minimal production Dockerfile</span><span class="dots"><i></i><i></i><i></i></span></div>
+<pre><code class="lang-docker">FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+USER node
+EXPOSE 3000
+CMD ["node", "--enable-source-maps", "src/server.js"]</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 16 REFERENCE ===================== -->
+  <section class="panel" id="reference">
+    <header class="panel-head">
+      <h2>16 · API, Globals, npm &amp; CLI Reference<sup>(80+)</sup></h2>
+      <p class="sub">Filterable core-API reference — cells on the graph are clickable and jump to their row.</p>
+    </header>
+    <div class="block">
+      <div class="graph-box" id="apiGraph"></div>
+      <div class="legend" id="graphLegend"></div>
+
+      <h3 style="margin-top:22px">Core APIs</h3>
+      <div class="ref-tools">
+        <input type="search" id="apiFilter" placeholder="Filter APIs… e.g. readFile, pipe, createServer, join" aria-label="Filter APIs">
+        <span class="count" id="apiCount"></span>
+      </div>
+      <div id="apiGroups"></div>
+
+      <hr class="sep">
+      <h3>HTTP status codes cheat sheet</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Code</th><th>Meaning</th><th>Use when</th></tr></thead>
+          <tbody>
+            <tr><td><code>200</code></td><td>OK</td><td>Successful GET/PUT</td></tr>
+            <tr><td><code>201</code></td><td>Created</td><td>Resource created (POST)</td></tr>
+            <tr><td><code>204</code></td><td>No Content</td><td>Success, nothing to return</td></tr>
+            <tr><td><code>301 / 308</code></td><td>Moved Permanently</td><td>Permanent redirect (308 keeps method)</td></tr>
+            <tr><td><code>302 / 307</code></td><td>Found / Temporary Redirect</td><td>Temporary redirect</td></tr>
+            <tr><td><code>304</code></td><td>Not Modified</td><td>Cache validation (ETag)</td></tr>
+            <tr><td><code>400</code></td><td>Bad Request</td><td>Malformed input</td></tr>
+            <tr><td><code>401</code></td><td>Unauthorized</td><td>Missing/invalid credentials</td></tr>
+            <tr><td><code>403</code></td><td>Forbidden</td><td>Authenticated but not allowed</td></tr>
+            <tr><td><code>404</code></td><td>Not Found</td><td>Unknown route/resource</td></tr>
+            <tr><td><code>409</code></td><td>Conflict</td><td>State conflict (duplicate)</td></tr>
+            <tr><td><code>422</code></td><td>Unprocessable Content</td><td>Valid syntax, invalid semantics</td></tr>
+            <tr><td><code>429</code></td><td>Too Many Requests</td><td>Rate limited</td></tr>
+            <tr><td><code>500</code></td><td>Internal Server Error</td><td>Unexpected server failure</td></tr>
+            <tr><td><code>502 / 503 / 504</code></td><td>Bad Gateway / Unavailable / Timeout</td><td>Upstream / capacity / upstream timeout</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="sep">
+      <h3>CLI flags worth knowing</h3>
+      <div class="tbl-wrap">
+        <table class="ref">
+          <thead><tr><th>Flag</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>node --watch app.js</code></td><td>Restart on file change (dev)</td></tr>
+            <tr><td><code>node --env-file=.env app.js</code></td><td>Load environment file</td></tr>
+            <tr><td><code>node --inspect / --inspect-brk</code></td><td>Debugger; break on first line</td></tr>
+            <tr><td><code>node --test</code></td><td>Run the built-in test runner</td></tr>
+            <tr><td><code>node --cpu-prof / --heap-prof</code></td><td>Write performance profiles</td></tr>
+            <tr><td><code>node --trace-warnings</code></td><td>Stack traces for deprecations</td></tr>
+            <tr><td><code>node --max-old-space-size=4096</code></td><td>Raise heap limit (MB)</td></tr>
+            <tr><td><code>node --enable-source-maps</code></td><td>Maps stack traces through TS/bundlers</td></tr>
+            <tr><td><code>node -e / -p</code></td><td>Run inline / print inline expression</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="sitefoot">
+  <p>Complete Node.js reference notes — event loop, async, modules, core APIs, streams, HTTP, npm, concurrency, security &amp; more.</p>
+  <p>UI theme inspired by <a class="link" href="https://txt4nm4y.vercel.app/" target="_blank" rel="noopener noreferrer">txt4nm4y.vercel.app</a> · fonts: Geist &amp; Geist Mono · no frameworks, no tracking.</p>
+  <p>Built with HTML5 · CSS3 · Vanilla JS — © <span id="year">2026</span> · <a class="link" href="#top">back to top ↑</a></p>
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   Node.js // notes — theme, progress, scrollspy, syntax highlight,
+   event loop visualizer, ordering demo, path explorer, reference
+   ============================================================ */
+
+/* ---------- theme ---------- */
+(function theme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('node-theme');
+  const sysDark = (window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false);
+  root.dataset.theme = stored || (sysDark ? 'dark' : 'light');
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('node-theme', next);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+  });
+})();
+
+/* ---------- scroll progress ---------- */
+(function progress() {
+  const bar = document.getElementById('progressBar');
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+  update();
+})();
+
+/* ---------- scrollspy ---------- */
+(function scrollspy() {
+  const links = document.querySelectorAll('#navLinks a');
+  const panels = [...links].map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  const set = (id) => links.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) set(en.target.id); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  panels.forEach(p => io.observe(p));
+})();
+
+/* ---------- JS syntax highlight ---------- */
+(function highlight() {
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const KEYWORDS = /\b(?:const|let|var|function|return|if|else|for|while|do|switch|case|break|continue|new|class|extends|super|this|typeof|instanceof|in|of|try|catch|finally|throw|async|await|yield|import|export|from|default|delete|void|null|undefined|true|false)\b/;
+  const BUILTINS = /\b(?:require|module|exports|process|Buffer|console|global|globalThis|__dirname|__filename|fetch|Worker|parentPort)\b/;
+  const re = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|(`[^`]*`|"[^"\n]*"|'[^'\n]*')|(\b\d+(?:\.\d+)?(?:n)?\b)/gm;
+  function hl(code) {
+    return esc(code).replace(re, (m, c, s, num) => {
+      if (c) return '<span class="cb-com">' + c + '</span>';
+      if (s) return '<span class="cb-str">' + s + '</span>';
+      if (num) return '<span class="cb-str">' + num + '</span>';
+      return m;
+    }).replace(KEYWORDS, '<span class="cb-tag">$&</span>')
+      .replace(BUILTINS, '<span class="cb-attr">$&</span>')
+      .replace(/([a-zA-Z_$][\w$]*)(?=\s*\()/g, '<span class="cb-fn">$1</span>');
+  }
+  document.querySelectorAll('code.lang-js').forEach(el => {
+    el.innerHTML = hl(el.textContent);
+  });
+  document.querySelectorAll('code.lang-docker').forEach(el => {
+    el.innerHTML = esc(el.textContent);
+  });
+})();
+
+/* ---------- event loop visualizer ---------- */
+(function eventLoop() {
+  const PHASES = ['timers', 'pending callbacks', 'idle / prepare', 'poll', 'check', 'close callbacks'];
+  const ring = document.getElementById('elRing');
+  const dot = document.getElementById('elDot');
+  const log = document.getElementById('elLog');
+  const toggle = document.getElementById('elToggle');
+  const R = 132; // ring radius in px
+
+  // place phase labels around the ring
+  PHASES.forEach((name, i) => {
+    const el = document.createElement('div');
+    el.className = 'el-phase';
+    el.textContent = name;
+    el.dataset.i = i;
+    const angle = (-90 + i * 60) * Math.PI / 180;
+    el.style.transform = 'translate(-50%,-50%) translate(' + (Math.cos(angle) * R) + 'px,' + (Math.sin(angle) * R) + 'px)';
+    ring.appendChild(el);
+  });
+
+  const labels = [...ring.querySelectorAll('.el-phase')];
+  let idx = 0, timer = null, lines = 0;
+
+  function placeDot(i) {
+    const angle = (-90 + i * 60) * Math.PI / 180;
+    dot.style.transform = 'translate(' + (Math.cos(angle) * R) + 'px,' + (Math.sin(angle) * R) + 'px)';
+  }
+
+  function logLine(text) {
+    lines++;
+    const div = document.createElement('div');
+    div.innerHTML = '<span class="dim">loop →</span> ' + text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function step() {
+    labels.forEach((l, i) => l.classList.toggle('active', i === idx));
+    placeDot(idx);
+    if (lines < 8) logLine('<span class="ok">' + PHASES[idx] + '</span>' + (idx === 3 ? ' — I/O events &amp; waiting' : ''));
+    idx = (idx + 1) % PHASES.length;
+    // microtasks note between phases
+    if (idx === 0 && lines < 8) logLine('<span class="warn">microtasks drain between phases</span>');
+  }
+
+  function start() {
+    if (timer) return;
+    log.innerHTML = '';
+    lines = 0;
+    step();
+    timer = setInterval(step, 650);
+    toggle.textContent = '⏸ PAUSE';
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    toggle.textContent = '▶ PLAY';
+  }
+  toggle.addEventListener('click', () => (timer ? stop() : start()));
+
+  // initial placement without motion
+  placeDot(0);
+  labels[0].classList.add('active');
+  start();
+})();
+
+/* ---------- ordering demo (microtask vs macrotask) ---------- */
+(function orderDemo() {
+  const run = document.getElementById('orderRun');
+  const box = document.getElementById('orderConsole');
+  const line = (cls, txt) => { const d = document.createElement('div'); d.className = cls; d.textContent = txt; box.appendChild(d); box.scrollTop = box.scrollHeight; };
+
+  run.addEventListener('click', () => {
+    box.innerHTML = '';
+    line('dim', '$ node ordering-demo.js');
+    line('ok', '1 · sync — main script');
+
+    // schedule in the browser; comment mirrors Node's rules
+    Promise.resolve().then(() => line('ok', '3 · Promise.then — microtask'));
+    queueMicrotask(() => line('ok', '4 · queueMicrotask — microtask'));
+    // simulate process.nextTick (Node-only) at position 2 in the explanation:
+    setTimeout(() => line('warn', '5 · setTimeout(0) — macrotask (timers phase)'), 0);
+    setTimeout(() => line('warn', '6 · setTimeout(0) — second macrotask'), 0);
+    line('dim', '— in Node, process.nextTick would print at 2, before the microtasks —');
+  });
+})();
+
+/* ---------- path.parse explorer ---------- */
+(function pathExplorer() {
+  const input = document.getElementById('pathInput');
+  const el = (id, v) => document.getElementById(id).textContent = v;
+
+  // approximate Node's POSIX path.parse (verified against node:path)
+  function parsePath(p) {
+    if (p === '') return { root: '', dir: '', base: '', name: '', ext: '' };
+    let s = p;
+    while (s.length > 1 && s.endsWith('/')) s = s.slice(0, -1); // strip trailing slashes
+    const root = s.startsWith('/') ? '/' : '';
+    const rest = root ? s.slice(1) : s;
+    const lastSlash = rest.lastIndexOf('/');
+    let dir, base;
+    if (lastSlash === -1) {
+      dir = root;
+      base = rest;
+    } else {
+      dir = root + rest.slice(0, lastSlash);
+      base = rest.slice(lastSlash + 1);
+    }
+    let name = base, ext = '';
+    if (base.length > 1 && base !== '..') {      // Node: '..' has no ext, but '...' does
+      const lastDot = base.lastIndexOf('.');
+      if (lastDot > 0) { ext = base.slice(lastDot); name = base.slice(0, lastDot); }
+    }
+    return { root, dir, base, name, ext };
+  }
+
+  const render = () => {
+    const p = parsePath(input.value.trim() || '/');
+    el('ppRoot', p.root || '(none)');
+    el('ppDir', p.dir);
+    el('ppBase', p.base);
+    el('ppName', p.name);
+    el('ppExt', p.ext || '(none)');
+  };
+  input.addEventListener('input', render);
+  render();
+})();
+
+/* ---------- API reference data ---------- */
+const CATS = {
+  fs: 'File system', path: 'Path', http: 'HTTP & net', stream: 'Streams & buffer',
+  async: 'Async & events', proc: 'Process & globals', crypto: 'Crypto & security', misc: 'Misc'
+};
+
+const APIS = [
+  /* fs */
+  ['fs.readFile','fs','Read whole file: readFile(path, "utf8") — promises or callback'],
+  ['fs.readFileSync','fs','Synchronous read — startup/config only'],
+  ['fs.writeFile','fs','Write/overwrite a file'],
+  ['fs.appendFile','fs','Append to a file'],
+  ['fs.rm','fs','Delete file/dir — rm(path, { recursive: true, force: true })'],
+  ['fs.mkdir','fs','Create directory — mkdir(path, { recursive: true })'],
+  ['fs.copyFile','fs','Copy a file'],
+  ['fs.rename','fs','Move/rename'],
+  ['fs.stat','fs','Metadata: size, isFile(), mtime…'],
+  ['fs.access','fs','Check permissions: fs.constants.R_OK/W_OK'],
+  ['fs.readdir','fs','List directory — withFileTypes for Dirents'],
+  ['fs.watch','fs','Filesystem watcher (nodemon-style)'],
+  ['fs.createReadStream','fs','Readable stream from a file'],
+  ['fs.createWriteStream','fs','Writable stream to a file'],
+  ['fs/promises','fs','Promise API for all fs functions'],
+  /* path */
+  ['path.join','path','Normalize-join segments: path.join("a","b") → "a/b"'],
+  ['path.resolve','path','Absolute path from cwd'],
+  ['path.parse','path','→ { root, dir, base, name, ext }'],
+  ['path.basename','path','Last segment: basename("/a/b.js") → "b.js"'],
+  ['path.dirname','path','Directory: dirname("/a/b.js") → "/a"'],
+  ['path.extname','path','Extension: extname("b.js") → ".js"'],
+  ['path.posix / win32','path','Force a specific platform separator style'],
+  ['path.relative','path','Relative path between two absolute paths'],
+  /* http */
+  ['http.createServer','http','(req, res) =&gt; … — req is readable, res writable'],
+  ['server.listen','http','Bind port/host: listen(3000)'],
+  ['req.method / url / headers','http','Request metadata'],
+  ['req (async iteration)','http','Read the body: for await (const c of req)'],
+  ['res.writeHead','http','Status + headers'],
+  ['res.end','http','Finish the response'],
+  ['http.request','http','Low-level HTTP client'],
+  ['https','http','TLS variant of http'],
+  ['http2','http','HTTP/2 server & client'],
+  ['fetch','http','Global (Node 18+): outbound requests, undici-based'],
+  ['URL','http','WHATWG URL: new URL(req.url, base) — parse paths &amp; queries'],
+  ['URLSearchParams','http','Query-string read/write'],
+  /* stream */
+  ['stream.Readable','stream','Data source: createReadStream, process.stdin'],
+  ['stream.Writable','stream','Data sink: createWriteStream, res'],
+  ['stream.Duplex','stream','Both: net.Socket'],
+  ['stream.Transform','stream','Modify data: zlib, crypto cipher'],
+  ['stream.pipeline','stream','Chain + handle errors + backpressure'],
+  ['stream.pipeline (promises)','stream','await pipeline(src, dest)'],
+  ['readable.pipe','stream','Legacy chaining — prefer pipeline'],
+  ['for await (chunk of stream)','stream','Async iteration — cleanest reads'],
+  ['Buffer.from','stream','Bytes from string/array/arrayBuffer'],
+  ['buf.toString(enc)','stream','utf8 | hex | base64 | base64url…'],
+  ['Buffer.alloc','stream','Zeroed buffer (safe) vs allocUnsafe'],
+  ['zlib.createGzip','stream','gzip transform — compression'],
+  /* async */
+  ['events (EventEmitter)','async','emitter.on / once / emit / off'],
+  ['setTimeout / setInterval','async','Timers — timers phase'],
+  ['setImmediate','async','Check phase — after I/O'],
+  ['process.nextTick','async','Before microtasks — use sparingly'],
+  ['queueMicrotask','async','Defer to the next microtask checkpoint'],
+  ['Promise.all','async','Parallel await — fails fast'],
+  ['Promise.allSettled','async','Never rejects — per-result status'],
+  ['Promise.race','async','First to settle — timeout pattern'],
+  ['AbortSignal.timeout','async','Time-limit async work'],
+  ['timers/promises','async','setTimeout as promises: await setTimeout(1000)'],
+  ['util.promisify','async','Callback → promise wrapper'],
+  /* process */
+  ['process.argv','proc','CLI arguments'],
+  ['process.env','proc','Environment variables — config'],
+  ['process.cwd()','proc','Current working directory'],
+  ['process.exitCode','proc','Graceful exit code'],
+  ['process.on("SIGINT")','proc','Graceful shutdown hooks'],
+  ['process.memoryUsage','proc','heapUsed, rss…'],
+  ['process.hrtime.bigint','proc','High-resolution timing'],
+  ['__dirname / __filename','proc','CJS module paths'],
+  ['readline','proc','Line input for CLIs'],
+  ['globalThis','proc','Global object — cross-realm'],
+  /* crypto */
+  ['crypto.createHash','crypto','sha256 etc.: createHash("sha256").update(d).digest("hex")'],
+  ['crypto.randomUUID','crypto','V4 UUID (also on globalThis)'],
+  ['crypto.randomBytes','crypto','Secure random bytes'],
+  ['crypto.scrypt','crypto','Password hashing (slow, strong)'],
+  ['crypto.timingSafeEqual','crypto','Constant-time comparison'],
+  ['crypto.createCipheriv','crypto','Symmetric encryption'],
+  ['crypto.generateKeyPairSync','crypto','RSA/EC key pairs'],
+  /* misc */
+  ['os.cpus','misc','CPU info — worker count heuristics'],
+  ['os.totalmem / freemem','misc','Memory info'],
+  ['os.platform / release','misc','OS identification'],
+  ['child_process.spawn','misc','Run external programs (streams)'],
+  ['child_process.exec','misc','Run + buffer output (small)'],
+  ['child_process.fork','misc','Spawn a Node child with IPC'],
+  ['worker_threads.Worker','misc','Parallel JS — CPU-bound work'],
+  ['cluster','misc','Multi-process load balancing'],
+  ['assert','misc','Assertions for tests'],
+  ['node:test','misc','Built-in test runner'],
+  ['util.inspect','misc','Deep object formatting'],
+  ['perf_hooks','misc','performance.now(), monitors']
+];
+
+/* ---------- API graph ---------- */
+(function apiGraph() {
+  const box = document.getElementById('apiGraph');
+  box.innerHTML = APIS.map(([name, cat]) =>
+    '<button class="graph-cell g-' + cat + '" data-api="' + name + '" title="' + name + ' — ' + CATS[cat] + '"></button>'
+  ).join('');
+  document.getElementById('graphLegend').innerHTML =
+    Object.entries(CATS).map(([k, label]) => '<span><i class="g-' + k + '"></i>' + label + '</span>').join('');
+
+  box.addEventListener('click', (e) => {
+    const cell = e.target.closest('.graph-cell');
+    if (!cell) return;
+    const input = document.getElementById('apiFilter');
+    input.value = cell.dataset.api;
+    input.dispatchEvent(new Event('input'));
+    document.getElementById('reference').scrollIntoView({ behavior: 'smooth' });
+    input.focus();
+  });
+})();
+
+/* ---------- API reference ---------- */
+(function apiReference() {
+  const wrap = document.getElementById('apiGroups');
+  const input = document.getElementById('apiFilter');
+  const countEl = document.getElementById('apiCount');
+
+  const order = ['fs','path','http','stream','async','proc','crypto','misc'];
+  const groups = {};
+  APIS.forEach(([name, cat, desc]) => { (groups[cat] = groups[cat] || []).push({ name, desc }); });
+
+  wrap.innerHTML = order.map(cat =>
+    '<div class="el-group" data-group="' + cat + '"><h3>' + CATS[cat] + ' · ' + groups[cat].length + '</h3>' +
+    groups[cat].map(({ name, desc }) =>
+      '<div class="el-row" data-row="' + name + '"><span class="el-tag">' + name + '</span><span class="el-desc">' + desc + '</span></div>'
+    ).join('') + '</div>'
+  ).join('');
+
+  const visibleCount = () => {
+    const shown = wrap.querySelectorAll('.el-row:not(.hidden)').length;
+    countEl.textContent = shown + ' / ' + APIS.length + ' shown';
+  };
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    wrap.querySelectorAll('.el-group').forEach(g => {
+      let any = false;
+      g.querySelectorAll('.el-row').forEach(r => {
+        const match = !q || r.dataset.row.toLowerCase().includes(q) || r.querySelector('.el-desc').textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden', !match);
+        if (match) any = true;
+      });
+      g.classList.toggle('hidden', !any);
+    });
+    visibleCount();
+  });
+  visibleCount();
+})();
+
+/* ---------- year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
